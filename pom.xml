@@ -13,6 +13,12 @@
     <groupId>com.xiaoyang</groupId>
     <artifactId>frameworkjava</artifactId>
     <version>1.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+    <modules>
+        <module>xiaoyang-mstemplate</module>
+        <module>xiaoyang-mstemplate/xiaoyang-mstemplate-api</module>
+        <module>xiaoyang-mstemplate/xiaoyang-mstemplate-service</module>
+    </modules>
 
     <properties>
         <!-- 统一管理版本号、编号格式 -->
