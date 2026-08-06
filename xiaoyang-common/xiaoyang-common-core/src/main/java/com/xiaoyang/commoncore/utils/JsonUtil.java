@@ -2,15 +2,19 @@ package com.xiaoyang.commoncore.utils;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.DeserializationFeature;
-import com.fasterxml.jackson.databind.MapperFeature;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.SerializationFeature;
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.*;
 import com.fasterxml.jackson.databind.json.JsonMapper;
+import com.fasterxml.jackson.databind.type.MapType;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.util.StringUtils;
 
 import java.text.SimpleDateFormat;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
 
 /**
  * Json工具类
@@ -88,7 +92,67 @@ public class JsonUtil {
             return clazz.equals(String.class) ? (T) str : OBJECT_MAPPER.readValue(str, clazz);
         } catch (JsonProcessingException e) {
             log.warn("Parse String to Object error : {}", e.getMessage());
-            throw new RuntimeException(e);
+            return null;
+        }
+    }
+
+    /**
+     * 字符串转对象 支持复杂的泛型嵌套
+     * @param str
+     * @param valueTypeRef
+     * @return
+     * @param <T>
+     */
+    public static <T> T string2Obj(String str, TypeReference<T> valueTypeRef) {
+        if (StringUtils.isEmpty(str) || valueTypeRef == null) {
+            return null;
+        }
+        try {
+            return OBJECT_MAPPER.readValue(str, valueTypeRef);
+        } catch (Exception e) {
+            log.warn("Parse String to Object error : {}", e.getMessage());
+            return null;
+        }
+    }
+
+    /**
+     * 字符串转List对象
+     * @param str
+     * @param clazz
+     * @return
+     * @param <T>
+     */
+    public static <T> List<T> string2List(String str, Class<T> clazz) {
+        if (StringUtils.isEmpty(str) || clazz == null) {
+            return null;
+        }
+        JavaType javaType = OBJECT_MAPPER.getTypeFactory().constructParametricType(List.class, clazz);
+
+        try {
+            return OBJECT_MAPPER.readValue(str, javaType);
+        } catch (JsonProcessingException e) {
+            log.warn("Parse String to Object error : {}", e.getMessage());
+            return null;
+        }
+    }
+
+    /**
+     * 字符串转Map对象
+     * @param str
+     * @param clazz
+     * @return
+     * @param <T>
+     */
+    public static <T> Map<String, T> string2map(String str, Class<T> clazz) {
+        if (StringUtils.isEmpty(str) || clazz == null) {
+            return null;
+        }
+        JavaType javaType = OBJECT_MAPPER.getTypeFactory().constructMapType(LinkedHashMap.class, String.class, clazz);
+        try {
+            return OBJECT_MAPPER.readValue(str, javaType);
+        } catch (JsonProcessingException e) {
+            log.warn("Parse String to Object error : {}", e.getMessage());
+            return null;
         }
     }
 }
