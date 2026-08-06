@@ -1,4 +1,4 @@
-package com.xiaoyang.yskmstemplateservice;
+package com.xiaoyang.mstemplateservice;
 
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.SpringApplication;
@@ -6,8 +6,8 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @Slf4j
 @SpringBootApplication
-public class YskMstemplateServiceApplication {
+public class MstemplateServiceApplication {
     public static void main(String[] args) {
-        SpringApplication.run(YskMstemplateServiceApplication.class, args);
+        SpringApplication.run(MstemplateServiceApplication.class, args);
     }
 }

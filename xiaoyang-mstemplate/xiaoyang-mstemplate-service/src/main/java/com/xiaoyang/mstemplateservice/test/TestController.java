@@ -1,4 +1,4 @@
-package com.xiaoyang.yskmstemplateservice.test;
+package com.xiaoyang.mstemplateservice.test;
 
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.GetMapping;
