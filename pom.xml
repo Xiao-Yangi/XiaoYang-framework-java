@@ -19,6 +19,7 @@
         <module>xiaoyang-mstemplate/xiaoyang-mstemplate-api</module>
         <module>xiaoyang-mstemplate/xiaoyang-mstemplate-service</module>
         <module>xiaoyang-gateway</module>
+        <module>xiaoyang-common</module>
     </modules>
 
     <properties>
