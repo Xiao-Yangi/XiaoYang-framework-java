@@ -63,7 +63,7 @@ public class TestController {
         return 0;
     }
 
-    @GetMapping("/validated/a4{id}/{name}")
+    @GetMapping("/validated/a4/{id}/{name}")
     public int a4(@Min(value = 0, message = "id不能⼩于0")@PathVariable("id") int id,
                   @NotBlank(message = "姓名不能为空") @PathVariable("name") String name) {
         return 0;

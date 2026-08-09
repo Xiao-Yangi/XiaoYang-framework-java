@@ -5,12 +5,19 @@ import com.xiaoyang.commondomain.domain.ResultCode;
 import com.xiaoyang.commondomain.exception.ServiceException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.validation.ConstraintViolationException;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.collections4.CollectionUtils;
+import org.springframework.validation.ObjectError;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
+
+import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * 全局异常处理器
@@ -42,7 +49,7 @@ public class GlobalExceptionHandler {
                                                     HttpServletRequest request,
                                                     HttpServletResponse response) {
         String requestURI = request.getRequestURI();
-        log.error("请求地址'{}',不⽀持'{}'请求", requestURI, e.getMethod());
+        log.error("请求地址'{}',不支持'{}'请求", requestURI, e.getMethod());
         setResponseCode(response, ResultCode.REQUEST_METNHOD_NOT_SUPPORTED.getCode());
         return R.fail(ResultCode.REQUEST_METNHOD_NOT_SUPPORTED.getCode(), ResultCode.REQUEST_METNHOD_NOT_SUPPORTED.getMsg());
     }
@@ -87,7 +94,7 @@ public class GlobalExceptionHandler {
                                        HttpServletRequest request,
                                        HttpServletResponse response) {
         String requestURI = request.getRequestURI();
-        log.error("请求地址'{}',发⽣运⾏时异常.", requestURI, e);
+        log.error("请求地址'{}',发生运行时异常.", requestURI, e);
         setResponseCode(response, ResultCode.ERROR.getCode());
         return R.fail(ResultCode.ERROR.getCode(), ResultCode.ERROR.getMsg());
     }
@@ -103,9 +110,51 @@ public class GlobalExceptionHandler {
     public R<?> handleServiceException(ServiceException e, HttpServletRequest request,
                                        HttpServletResponse response) {
         String requestURI = request.getRequestURI();
-        log.error("请求地址'{}',发⽣业务异常", requestURI, e);
+        log.error("请求地址'{}',发生业务异常", requestURI, e);
         setResponseCode(response,e.getCode());
         return R.fail(e.getCode(), e.getMessage());
+    }
+
+    /**
+     * 参数校验异常
+     * @param e
+     * @param request
+     * @param response
+     * @return
+     */
+    @ExceptionHandler({MethodArgumentNotValidException.class})
+    public R<?> handleMethodArgumentNotValidException(MethodArgumentNotValidException e,
+                                          HttpServletRequest request,
+                                          HttpServletResponse response) {
+        String requestURI = request.getRequestURI();
+        log.error("请求地址'{}', 发⽣参数校验异常", requestURI, e);
+        setResponseCode(response, ResultCode.INVALID_PARA.getCode());
+        String message = joinMessage(e); // 核心异常信息
+        return R.fail(ResultCode.INVALID_PARA.getCode(), message);
+    }
+
+    @ExceptionHandler({ConstraintViolationException.class})
+    public R<Void> handleConstraintViolationException(ConstraintViolationException e,
+                                       HttpServletRequest request,
+                                       HttpServletResponse response) {
+        String requestURI = request.getRequestURI();
+        log.error("请求地址'{}', 发⽣参数校验异常",requestURI, e);
+        setResponseCode(response,ResultCode.INVALID_PARA.getCode());
+        String message = e.getMessage();
+        return R.fail(ResultCode.INVALID_PARA.getCode(),message);
+    }
+
+    /**
+     * 拼接异常信息
+     * @param e
+     * @return
+     */
+    private String joinMessage(MethodArgumentNotValidException e) {
+        List<ObjectError> allErrors = e.getAllErrors();
+        if (CollectionUtils.isEmpty(allErrors)) {
+            return "";
+        }
+        return allErrors.stream().map(ObjectError::getDefaultMessage).collect(Collectors.joining(", "));
     }
 
     /**
@@ -120,7 +169,7 @@ public class GlobalExceptionHandler {
                                 HttpServletRequest request,
                                 HttpServletResponse response) {
         String requestURI = request.getRequestURI();
-        log.error("请求地址'{}',发⽣异常.", requestURI, e);
+        log.error("请求地址'{}',发生异常", requestURI, e);
         setResponseCode(response, ResultCode.ERROR.getCode());
         return R.fail(ResultCode.ERROR.getCode(), ResultCode.ERROR.getMsg());
     }
