@@ -3,12 +3,14 @@ package com.xiaoyang.mstemplateservice.test;
 import com.xiaoyang.commondomain.domain.R;
 import com.xiaoyang.commondomain.domain.ResultCode;
 import com.xiaoyang.commondomain.exception.ServiceException;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.*;
 
 @Slf4j
+@Validated
 @RestController
 @RequestMapping("/test")
 public class TestController {
@@ -39,5 +41,31 @@ public class TestController {
         }
 
         return R.ok();
+    }
+
+    @PostMapping("/validated/a1")
+    public int a1(@RequestBody @Validated ValidationUserDTO userDto) {
+        System.out.println(userDto);
+        return 0;
+    }
+
+    @GetMapping("/validated/a2")
+    public int a2(@Validated ValidationUserDTO userDto) {
+        System.out.println(userDto);
+        return 0;
+    }
+
+    @GetMapping("/validated/a3")
+    public int a3(@Min(value = 0, message = "id不能⼩于0") int id,
+                  @NotBlank(message = "姓名不能为空") String name) {
+        System.out.println(id);
+        System.out.println(name);
+        return 0;
+    }
+
+    @GetMapping("/validated/a4{id}/{name}")
+    public int a4(@Min(value = 0, message = "id不能⼩于0")@PathVariable("id") int id,
+                  @NotBlank(message = "姓名不能为空") @PathVariable("name") String name) {
+        return 0;
     }
 }
