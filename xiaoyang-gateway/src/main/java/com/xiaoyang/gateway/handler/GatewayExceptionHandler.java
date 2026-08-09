@@ -3,6 +3,7 @@ package com.xiaoyang.gateway.handler;
 import com.xiaoyang.commoncore.utils.JsonUtil;
 import com.xiaoyang.commondomain.domain.R;
 import com.xiaoyang.commondomain.domain.ResultCode;
+import com.xiaoyang.commondomain.exception.ServiceException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.web.reactive.error.ErrorWebExceptionHandler;
 import org.springframework.context.annotation.Configuration;
@@ -38,12 +39,13 @@ public class GatewayExceptionHandler implements ErrorWebExceptionHandler {
             return Mono.error(ex);
         }
         int retCode = ResultCode.ERROR.getCode();
-        String retMsg;
+        String retMsg = ResultCode.ERROR.getMsg();
         if (ex instanceof NoResourceFoundException) {
             retCode = ResultCode.SERVICE_NOT_FOUND.getCode();
             retMsg = ResultCode.SERVICE_NOT_FOUND.getMsg();
-        } else {
-            retMsg = ResultCode.ERROR.getMsg();
+        } else if (ex instanceof ServiceException) {
+            retMsg = ex.getMessage();
+            retCode = ((ServiceException) ex).getCode();
         }
         // 按照统⼀状态码的特点，前三位是http状态码。从中截取http状态码
         int httpCode = Integer.parseInt(String.valueOf(retCode).substring(0,3));

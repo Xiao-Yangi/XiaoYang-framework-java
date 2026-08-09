@@ -2,6 +2,7 @@ package com.xiaoyang.commonsecurity.handler;
 
 import com.xiaoyang.commondomain.domain.R;
 import com.xiaoyang.commondomain.domain.ResultCode;
+import com.xiaoyang.commondomain.exception.ServiceException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.extern.slf4j.Slf4j;
@@ -89,6 +90,22 @@ public class GlobalExceptionHandler {
         log.error("请求地址'{}',发⽣运⾏时异常.", requestURI, e);
         setResponseCode(response, ResultCode.ERROR.getCode());
         return R.fail(ResultCode.ERROR.getCode(), ResultCode.ERROR.getMsg());
+    }
+
+    /**
+     * 业务异常
+     * @param e
+     * @param request
+     * @param response
+     * @return
+     */
+    @ExceptionHandler(ServiceException.class)
+    public R<?> handleServiceException(ServiceException e, HttpServletRequest request,
+                                       HttpServletResponse response) {
+        String requestURI = request.getRequestURI();
+        log.error("请求地址'{}',发⽣业务异常", requestURI, e);
+        setResponseCode(response,e.getCode());
+        return R.fail(e.getCode(), e.getMessage());
     }
 
     /**
