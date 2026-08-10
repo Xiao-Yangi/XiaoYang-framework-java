@@ -41,7 +41,9 @@
 
         <aliyun.oss.version>3.15.1</aliyun.oss.version>
 
+        <xiaoyang-common-core.version>1.0-SNAPSHOT</xiaoyang-common-core.version>
         <xiaoyang-common-domain.version>1.0-SNAPSHOT</xiaoyang-common-domain.version>
+        <xiaoyang-common-security.version>1.0-SNAPSHOT</xiaoyang-common-security.version>
     </properties>
 
     <dependencyManagement>

@@ -62,13 +62,13 @@
         <dependency>
             <groupId>com.xiaoyang</groupId>
             <artifactId>xiaoyang-common-domain</artifactId>
-            <version>1.0-SNAPSHOT</version>
+            <version>${xiaoyang-common-domain.version}</version>
         </dependency>
 
         <dependency>
             <groupId>com.xiaoyang</groupId>
             <artifactId>xiaoyang-common-security</artifactId>
-            <version>1.0-SNAPSHOT</version>
+            <version>${xiaoyang-common-security.version}</version>
         </dependency>
     </dependencies>
 
