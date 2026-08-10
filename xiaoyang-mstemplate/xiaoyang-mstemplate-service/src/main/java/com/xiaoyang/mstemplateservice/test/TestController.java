@@ -9,6 +9,9 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDate;
+import java.util.Date;
+
 @Slf4j
 @Validated
 @RestController
@@ -44,9 +47,11 @@ public class TestController {
     }
 
     @PostMapping("/validated/a1")
-    public int a1(@RequestBody @Validated ValidationUserDTO userDto) {
+    public R<ValidationUserDTO> a1(@RequestBody @Validated ValidationUserDTO userDto) {
         System.out.println(userDto);
-        return 0;
+        userDto.setEndDate(LocalDate.now());
+        userDto.setDate(new Date());
+        return R.ok(userDto);
     }
 
     @GetMapping("/validated/a2")

@@ -1,5 +1,6 @@
 package com.xiaoyang.commonsecurity.handler;
 
+import com.xiaoyang.commondomain.constants.CommonConstants;
 import com.xiaoyang.commondomain.domain.R;
 import com.xiaoyang.commondomain.domain.ResultCode;
 import com.xiaoyang.commondomain.exception.ServiceException;
@@ -154,7 +155,7 @@ public class GlobalExceptionHandler {
         if (CollectionUtils.isEmpty(allErrors)) {
             return "";
         }
-        return allErrors.stream().map(ObjectError::getDefaultMessage).collect(Collectors.joining(", "));
+        return allErrors.stream().map(ObjectError::getDefaultMessage).collect(Collectors.joining(CommonConstants.DEFAULT_DELIMITER));
     }
 
     /**

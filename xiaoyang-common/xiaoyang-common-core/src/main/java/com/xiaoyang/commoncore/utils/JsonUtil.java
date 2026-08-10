@@ -5,11 +5,17 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.*;
 import com.fasterxml.jackson.databind.json.JsonMapper;
+import com.fasterxml.jackson.databind.module.SimpleModule;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+import com.fasterxml.jackson.datatype.jsr310.deser.LocalDateTimeDeserializer;
+import com.fasterxml.jackson.datatype.jsr310.ser.LocalDateTimeSerializer;
+import com.xiaoyang.commondomain.constants.CommonConstants;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 
 import java.text.SimpleDateFormat;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -24,15 +30,23 @@ public class JsonUtil {
 
     static {
         OBJECT_MAPPER = JsonMapper.builder().configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false)
-                        .configure(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS, false)
-                        .configure(SerializationFeature.FAIL_ON_EMPTY_BEANS, false)
-                        .configure(DeserializationFeature.FAIL_ON_INVALID_SUBTYPE, false)
-                        .configure(SerializationFeature.WRITE_DATE_KEYS_AS_TIMESTAMPS, false)
-                        .configure(MapperFeature.USE_ANNOTATIONS, false)
-                        .addModule(new JavaTimeModule())
-                        .defaultDateFormat(new SimpleDateFormat("yyyy-MM-dd HH:mm:ss")) // todo 封装常量
-                        .serializationInclusion(JsonInclude.Include.NON_NULL)
-                        .build();
+                .configure(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS, false)
+                .configure(SerializationFeature.FAIL_ON_EMPTY_BEANS, false)
+                .configure(DeserializationFeature.FAIL_ON_INVALID_SUBTYPE, false)
+                // 不适用默认的dateTime进行序列化,使用JSR310的LocalDateTimeSerializer
+                .configure(SerializationFeature.WRITE_DATE_KEYS_AS_TIMESTAMPS, false)
+                .configure(MapperFeature.USE_ANNOTATIONS, false)
+                // 重点,这是序列化LocalDateTIme和LocalDate的必要配置,由Jackson-data-JSR310实现
+                .addModule(new JavaTimeModule())
+                .addModule(new SimpleModule()
+                        .addSerializer(LocalDateTime.class, new LocalDateTimeSerializer(DateTimeFormatter.ofPattern(CommonConstants.STANDARD_FORMAT)))
+                        .addDeserializer(LocalDateTime.class, new LocalDateTimeDeserializer(DateTimeFormatter.ofPattern(CommonConstants.STANDARD_FORMAT)))
+                )
+                // 所有的日期格式都统一为以下的样式，即yyyy-MM-dd HH:mm:ss
+                .defaultDateFormat(new SimpleDateFormat(CommonConstants.STANDARD_FORMAT))
+                // 只针对非空的值进行序列化
+                .serializationInclusion(JsonInclude.Include.NON_NULL)
+                .build();
     }
 
     /**
