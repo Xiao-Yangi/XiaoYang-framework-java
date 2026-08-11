@@ -15,6 +15,7 @@
         <module>xiaoyang-common-core</module>
         <module>xiaoyang-common-domain</module>
         <module>xiaoyang-common-security</module>
+        <module>xiaoyang-common-redis</module>
     </modules>
 
     <properties>
