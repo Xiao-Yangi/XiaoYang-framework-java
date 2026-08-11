@@ -1,4 +1,4 @@
-package com.xiaoyang.commonredis;
+package com.xiaoyang.commonredis.service;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.xiaoyang.commoncore.utils.JsonUtil;
