@@ -7,6 +7,7 @@ import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
+import java.util.Set;
 import java.util.concurrent.TimeUnit;
 
 @Component
@@ -262,5 +263,37 @@ public class RedisService {
     public long getCacheListSize(final String key) {
         Long size = redisTemplate.opsForList().size(key);
         return size == null ? 0L : size;
+    }
+
+    /**---------- set操作 ----------**/
+
+    /**
+     * 添加元素(单个或者多个元素)
+     * @param key
+     * @param member
+     */
+    public void addMember(final String key, Object... member) {
+        redisTemplate.opsForSet().add(key, member);
+    }
+
+    /**
+     * 删除元素(单个或者多个元素)
+     * @param key
+     * @param member
+     */
+    public void deleteMember(final String key, Object... member) {
+        redisTemplate.opsForSet().remove(key, member);
+    }
+
+    /**
+     * 获取set数据(支持复杂泛型嵌套)
+     * @param key
+     * @param typeReference
+     * @return
+     * @param <T>
+     */
+    public <T> Set<T> getCacheSet(final String key, TypeReference<Set<T>> typeReference) {
+        Set data = redisTemplate.opsForSet().members(key);
+        return JsonUtil.string2Obj(JsonUtil.obj2String(data), typeReference);
     }
 }
