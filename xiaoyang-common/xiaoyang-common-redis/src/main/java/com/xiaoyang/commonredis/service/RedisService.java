@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Component;
 
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.TimeUnit;
@@ -294,6 +295,61 @@ public class RedisService {
      */
     public <T> Set<T> getCacheSet(final String key, TypeReference<Set<T>> typeReference) {
         Set data = redisTemplate.opsForSet().members(key);
+        return JsonUtil.string2Obj(JsonUtil.obj2String(data), typeReference);
+    }
+
+    /**---------- zset操作 ----------**/
+
+    /**
+     * 添加元素
+     * @param key key
+     * @param value 值
+     * @param seqNo 分数
+     */
+    public void addMemberZSet(final String key, Object value, double seqNo) {
+        redisTemplate.opsForZSet().add(key, value, seqNo);
+    }
+
+    /**
+     * 删除元素
+     * @param key key
+     * @param value 值
+     */
+    public void delMemberZSet(final String key, Object value) {
+        redisTemplate.opsForZSet().remove(key, value);
+    }
+
+    /**
+     * 根据排序分值删除
+     * @param key
+     * @param minScore
+     * @param maxScore
+     */
+    public void removeZSetByScore(final String key, double minScore, double maxScore) {
+        redisTemplate.opsForZSet().removeRangeByScore(key, minScore, maxScore);
+    }
+
+    /**
+     * 获取有序集合数据（支持复杂的泛型嵌套）
+     * @param key
+     * @param typeReference
+     * @return
+     * @param <T>
+     */
+    public <T> Set<T> getCacheZSet(final String key, TypeReference<LinkedHashSet<T>> typeReference) {
+        Set data = redisTemplate.opsForZSet().range(key, 0, -1);
+        return JsonUtil.string2Obj(JsonUtil.obj2String(data), typeReference);
+    }
+
+    /**
+     * 降序获取有序集合（支持复杂的泛型嵌套）
+     * @param key
+     * @param typeReference
+     * @return
+     * @param <T>
+     */
+    public <T> Set<T> getCacheZSetDesc(final String key, TypeReference<LinkedHashSet<T>> typeReference) {
+        Set data = redisTemplate.opsForZSet().reverseRange(key, 0, -1);
         return JsonUtil.string2Obj(JsonUtil.obj2String(data), typeReference);
     }
 }
