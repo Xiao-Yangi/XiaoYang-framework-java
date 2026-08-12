@@ -22,6 +22,9 @@ import java.text.SimpleDateFormat;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
+/**
+ * redis序列化配置
+ */
 @Configuration
 public class RedisConfig {
 

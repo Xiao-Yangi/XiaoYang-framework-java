@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
 import java.util.concurrent.TimeUnit;
 
 @Component
@@ -94,5 +95,172 @@ public class RedisService {
         }
         // 将缓存的数据反序列化为指定类型返回
         return JsonUtil.string2Obj(JsonUtil.obj2String(o), typeReference);
+    }
+
+
+    /**---------- list操作 ----------**/
+
+    /**
+     * 缓存list数据(插入整个list数据, 并保持原顺序)
+     * @param key key
+     * @param dataList 缓存的list对象
+     * @return
+     * @param <T>
+     */
+    public <T> Long setCacheList(final String key, final List<T> dataList) {
+        Long count = redisTemplate.opsForList().rightPushAll(key, dataList); // 将数据插入到队列的右边
+//        if (count == null) {
+//            return 0L;
+//        }
+//        return count;
+        return count == null ? 0L : count;
+    }
+
+    /**
+     * 从List结构左侧插入数据（头插、入队）
+     * @param key key
+     * @param value 缓存的对象
+     * @param <T>
+     */
+    public <T> void leftPushForList(final String key, final T value) {
+        redisTemplate.opsForList().leftPush(key, value);
+    }
+
+    /**
+     * 从List结构右侧插入数据（尾插、插入单个数据）
+     * @param key key
+     * @param value 缓存的对象
+     * @param <T>
+     */
+    public <T> void rightPushForList(final String key, final T value) {
+        redisTemplate.opsForList().rightPush(key, value);
+    }
+
+    /**
+     * 删除左侧第一个数据 （头删）
+     * @param key key
+     * @param <T>
+     */
+    public <T> void leftPopForList(final String key) {
+        redisTemplate.opsForList().leftPop(key);
+    }
+
+    /**
+     * 删除右侧第一个数据 （尾删）
+     * @param key
+     * @param <T>
+     */
+    public <T> void rightPopForList(final String key) {
+        redisTemplate.opsForList().rightPop(key);
+    }
+
+    /**
+     * 移除List第一个匹配的元素
+     * @param key
+     * @param value
+     * @param <T>
+     */
+    public <T> void removeForList(final String key, final T value) {
+        // count 指定删除的数量
+        // 1: 删除第一个匹配的元素
+        // -1: 删除最后一个匹配的元素
+        // 0: 删除所有匹配的元素
+        redisTemplate.opsForList().remove(key, 1L, value);
+    }
+
+    /**
+     * 移除List所有匹配的元素
+     * @param key
+     * @param value
+     * @param <T>
+     */
+    public <T> void removeAllForList(final String key, final T value) {
+        redisTemplate.opsForList().remove(key,0, value);
+    }
+
+    /**
+     * 移除指定列表中的所有元素
+     * @param key
+     */
+    public void removeForAllList(final String key) {
+        redisTemplate.opsForList().trim(key, -1, 0);
+    }
+
+    /**
+     * 设置List指定下标位置的元素
+     * @param key key
+     * @param index 下标
+     * @param newValue 新的值
+     * @param <T>
+     */
+    public <T> void setElementAtIndex(final String key, int index, T newValue) {
+        redisTemplate.opsForList().set(key, index, newValue);
+    }
+
+    /**
+     * 获得缓存的list对象
+     * @param key
+     * @param clazz
+     * @return
+     * @param <T>
+     */
+    public <T> List<T> getCacheList(final String key, Class<T> clazz) {
+        List list = redisTemplate.opsForList().range(key, 0, -1);
+        return JsonUtil.string2List(JsonUtil.obj2String(list), clazz);
+        //key  : redis的key
+        //0 代表第一个元素  1 ：第二个元素  2 第三个元素 依次类推    -1 最后一个元素  -2 倒数第二个元素  依次类推
+        //start ： 起始索引（下标）
+        //end : 结束索引（下标）
+    }
+
+    /**
+     * 获得缓存的list对象 （支持复杂的泛型嵌套）
+     * @param key key
+     * @param typeReference 对应数据的类型
+     * @return
+     * @param <T>
+     */
+    public <T> List<T> getCacheList(final String key, TypeReference<List<T>> typeReference) {
+        List list = redisTemplate.opsForList().range(key, 0, -1);
+        List<T> res = JsonUtil.string2Obj(JsonUtil.obj2String(list), typeReference);
+        return res;
+    }
+
+    /**
+     * 根据范围获取List
+     * @param key key
+     * @param start 起始下标
+     * @param end 结束下标
+     * @param clazz 对应数据的类型
+     * @return
+     * @param <T>
+     */
+    public <T> List<T> getCacheListByRange(final String key, long start, long end, Class<T> clazz) {
+        List range = redisTemplate.opsForList().range(key, start, end);
+        return JsonUtil.string2List(JsonUtil.obj2String(range), clazz);
+    }
+
+    /**
+     * 根据范围获取List（支持复杂的泛型嵌套 ）
+     * @param key key
+     * @param start 起始下标
+     * @param end 结束下标
+     * @param typeReference 对应数据的类型
+     * @return
+     * @param <T>
+     */
+    public <T> List<T> getCacheListByRange(final String key, long start, long end, TypeReference<List<T>> typeReference) {
+        List range = redisTemplate.opsForList().range(key, start, end);
+        return JsonUtil.string2Obj(JsonUtil.obj2String(range), typeReference);
+    }
+
+    /**
+     * 获取指定列表长度
+     * @param key
+     * @return
+     */
+    public long getCacheListSize(final String key) {
+        Long size = redisTemplate.opsForList().size(key);
+        return size == null ? 0L : size;
     }
 }
