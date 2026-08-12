@@ -3,12 +3,11 @@ package com.xiaoyang.commonredis.service;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.xiaoyang.commoncore.utils.JsonUtil;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.redis.core.HashOperations;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Component;
 
-import java.util.LinkedHashSet;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 import java.util.concurrent.TimeUnit;
 
 @Component
@@ -350,6 +349,78 @@ public class RedisService {
      */
     public <T> Set<T> getCacheZSetDesc(final String key, TypeReference<LinkedHashSet<T>> typeReference) {
         Set data = redisTemplate.opsForZSet().reverseRange(key, 0, -1);
+        return JsonUtil.string2Obj(JsonUtil.obj2String(data), typeReference);
+    }
+
+    /**---------- hash操作 ----------**/
+
+    /**
+     * 缓存Map数据
+     * @param key key
+     * @param dataMap map
+     * @param <T>
+     */
+    public <T> void setCacheMap(final String key, final Map<String, T> dataMap) {
+        if (dataMap != null) {
+            redisTemplate.opsForHash().putAll(key, dataMap);
+        }
+    }
+
+    /**
+     * 储存单个数据
+     * @param key key
+     * @param hKey 数据key
+     * @param value 数据值
+     * @param <T>
+     */
+    public <T> void setCacheMapValue(final String key, final String hKey, final T value) {
+        redisTemplate.opsForHash().put(key, hKey, value);
+    }
+
+    /**
+     * 删除Hash中的某条数据
+     * @param key key
+     * @param hKey 数据key
+     * @return
+     */
+    public boolean deleteCacheMapValue(final String key, final String hKey) {
+        return redisTemplate.opsForHash().delete(key, hKey) > 0;
+    }
+
+    /**
+     * 获取缓存的map数据（支持复杂的泛型嵌套）
+     * @param key key
+     * @param typeReference 类型
+     * @return
+     * @param <T>
+     */
+    public <T> Map<String, T> getCacheMap(final String key, TypeReference<Map<String, T>> typeReference) {
+        Map data= redisTemplate.opsForHash().entries(key);
+        return JsonUtil.string2Obj(JsonUtil.obj2String(data), typeReference);
+    }
+
+    /**
+     * 获取Hash中的单个数据
+     * @param key key
+     * @param hKey 数据key
+     * @return
+     * @param <T>
+     */
+    public <T> T getCacheMapValue(final String key, final String hKey) {
+        HashOperations<String, String, T> opsForHash = redisTemplate.opsForHash();
+        return opsForHash.get(key, hKey);
+    }
+
+    /**
+     * 获取Hash中的多个数据
+     * @param key key
+     * @param hKeys 数据key集合
+     * @param typeReference 类型
+     * @return
+     * @param <T>
+     */
+    public <T> List<T> getMultiCacheMapValue(final String key, final Collection<String> hKeys, TypeReference<List<T>> typeReference) {
+        List data = redisTemplate.opsForHash().multiGet(key, hKeys);
         return JsonUtil.string2Obj(JsonUtil.obj2String(data), typeReference);
     }
 }
