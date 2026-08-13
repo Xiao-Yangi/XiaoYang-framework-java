@@ -18,6 +18,79 @@ public class RedisService {
 
     /**---------- 基本操作 ----------**/
 
+    /**
+     * redis设置数据有效时间(单位秒)
+     * @param key key
+     * @param timeout 过期时间
+     */
+    public void expire(final String key, final long timeout) {
+        redisTemplate.expire(key, timeout, TimeUnit.SECONDS);
+    }
+
+    /**
+     * redis设置数据有效时间(指定单位)
+     * @param key key
+     * @param timeout 过期时间
+     * @param timeUnit 时间单位
+     */
+    public void expire(final String key, final long timeout, final TimeUnit timeUnit) {
+        redisTemplate.expire(key, timeout, timeUnit);
+    }
+
+    /**
+     * 获取有效时间
+     * @param key
+     * @return
+     */
+    public Long getExpire(final String key) {
+        return redisTemplate.getExpire(key);
+    }
+
+    /**
+     * 判断key是否存在
+     * @param key
+     * @return
+     */
+    public Boolean hasKey(final String key) {
+        return redisTemplate.hasKey(key);
+    }
+
+    /**
+     * 重命名key
+     * @param key 旧key
+     * @param newKey 新key
+     */
+    public void renameKey(final String key, final String newKey) {
+        redisTemplate.rename(key, newKey);
+    }
+
+    /**
+     * 根据提供的键模式查找 Redis 中匹配的键
+     * @param pattern
+     * @return
+     */
+    public Collection<String> keys(final String pattern) {
+        return redisTemplate.keys(pattern);
+    }
+
+    /**
+     * 删除单个元素
+     * @param key
+     * @return
+     */
+    public Boolean deleteObject(final String key) {
+        return redisTemplate.delete(key);
+    }
+
+    /**
+     * 删除多个元素
+     * @param collection
+     * @return
+     */
+    public Boolean deleteObject(final Collection collection) {
+        return redisTemplate.delete(collection) > 0;
+    }
+
     /**---------- string操作 ----------**/
 
     /**
