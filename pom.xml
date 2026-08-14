@@ -45,6 +45,7 @@
         <xiaoyang-common-domain.version>1.0-SNAPSHOT</xiaoyang-common-domain.version>
         <xiaoyang-common-security.version>1.0-SNAPSHOT</xiaoyang-common-security.version>
         <xiaoyang-common-redis.version>1.0-SNAPSHOT</xiaoyang-common-redis.version>
+        <xiaoyang-common-cache.version>1.0-SNAPSHOT</xiaoyang-common-cache.version>
     </properties>
 
     <dependencyManagement>

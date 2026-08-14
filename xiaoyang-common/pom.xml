@@ -16,6 +16,7 @@
         <module>xiaoyang-common-domain</module>
         <module>xiaoyang-common-security</module>
         <module>xiaoyang-common-redis</module>
+        <module>xiaoyang-common-cache</module>
     </modules>
 
     <properties>
