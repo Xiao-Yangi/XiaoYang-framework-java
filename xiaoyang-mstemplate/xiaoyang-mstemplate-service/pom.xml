@@ -88,6 +88,11 @@
             <artifactId>xiaoyang-common-cache</artifactId>
             <version>${xiaoyang-common-cache.version}</version>
         </dependency>
+        <dependency>
+            <groupId>com.xiaoyang</groupId>
+            <artifactId>xiaoyang-common-rabbitmq</artifactId>
+            <version>${xiaoyang-common-rabbitmq.version}</version>
+        </dependency>
     </dependencies>
 
 

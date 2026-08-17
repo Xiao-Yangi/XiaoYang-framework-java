@@ -17,6 +17,7 @@
         <module>xiaoyang-common-security</module>
         <module>xiaoyang-common-redis</module>
         <module>xiaoyang-common-cache</module>
+        <module>xiaoyang-common-rabbitmq</module>
     </modules>
 
     <properties>

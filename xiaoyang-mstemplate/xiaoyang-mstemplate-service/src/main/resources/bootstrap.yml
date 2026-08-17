@@ -19,6 +19,7 @@ spring:
         shared-configs: # 共享配置
           - data-id: share-redis-${spring.profiles.active}.${spring.cloud.nacos.config.file-extension}
           - data-id: share-caffeine-${spring.profiles.active}.${spring.cloud.nacos.config.file-extension}
+          - data-id: share-rabbitmq-${spring.profiles.active}.${spring.cloud.nacos.config.file-extension}
 
 logging:
   pattern:
