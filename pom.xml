@@ -18,8 +18,12 @@
         <module>xiaoyang-mstemplate</module>
         <module>xiaoyang-mstemplate/xiaoyang-mstemplate-api</module>
         <module>xiaoyang-mstemplate/xiaoyang-mstemplate-service</module>
+        <!-- 网关服务 -->
         <module>xiaoyang-gateway</module>
+        <!-- 公共组件 -->
         <module>xiaoyang-common</module>
+        <!-- 文件服务 -->
+        <module>xiaoyang-file</module>
     </modules>
 
     <properties>
@@ -39,7 +43,7 @@
         <mybatis-plus.version>3.5.7</mybatis-plus.version>
         <commons-collections4.version>4.4</commons-collections4.version>
 
-        <aliyun.oss.version>3.15.1</aliyun.oss.version>
+        <aliyun.oss.version>3.17.4</aliyun.oss.version>
 
         <xiaoyang-common-core.version>1.0-SNAPSHOT</xiaoyang-common-core.version>
         <xiaoyang-common-domain.version>1.0-SNAPSHOT</xiaoyang-common-domain.version>
