@@ -9,5 +9,6 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class MstemplateServiceApplication {
     public static void main(String[] args) {
         SpringApplication.run(MstemplateServiceApplication.class, args);
+        log.info("模板服务启动成功");
     }
 }
