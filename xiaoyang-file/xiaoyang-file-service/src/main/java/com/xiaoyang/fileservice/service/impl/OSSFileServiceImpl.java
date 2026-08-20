@@ -184,9 +184,4 @@ public class OSSFileServiceImpl implements IFileService {
             throw new ServiceException(ResultCode.PRE_SIGN_URL_FAILED);
         }
     }
-
-    // todo 删
-    public static void main(String[] args) {
-        System.out.println(UUID.randomUUID());
-    }
 }
