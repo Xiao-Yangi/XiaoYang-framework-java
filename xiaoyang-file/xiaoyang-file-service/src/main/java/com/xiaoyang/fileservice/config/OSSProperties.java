@@ -58,6 +58,12 @@ public class OSSProperties {
      */
     private String pathPrefix;
 
+    private Integer expre;
+
+    private Integer minLen;
+
+    private Integer maxLen;
+
     /**
      * 获取访问URL
      *

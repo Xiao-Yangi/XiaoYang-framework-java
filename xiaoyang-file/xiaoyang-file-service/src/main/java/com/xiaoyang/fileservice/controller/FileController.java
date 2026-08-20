@@ -39,6 +39,10 @@ public class FileController {
         return R.ok(fileVO);
     }
 
+    /**
+     * 获取签名
+     * @return
+     */
     @GetMapping("/sign")
     public R<SignVO> getSign() {
         SignDTO signDTO = fileService.getSign();
