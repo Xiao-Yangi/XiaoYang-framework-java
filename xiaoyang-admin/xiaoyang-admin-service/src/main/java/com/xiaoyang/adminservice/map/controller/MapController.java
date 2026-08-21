@@ -10,7 +10,9 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 @Slf4j
 @RestController
@@ -29,5 +31,22 @@ public class MapController implements MapFeignClient {
         List<RegionDTO> reginList = mapService.getReginList();
         List<RegionVO> regionVOList = BeanCopyUtil.copyListProperties(reginList, RegionVO::new);
         return R.ok(regionVOList);
+    }
+
+    /**
+     * 按照A-Z归类的城市列表信息
+     * url: /admin/map/city_pinyin_list
+     * @return
+     */
+    @Override
+    public R<Map<String, List<RegionVO>>> getCityPyList() {
+
+        Map<String, List<RegionVO>> result = new LinkedHashMap<>();
+        Map<String, List<RegionDTO>> cityPyList = mapService.getCityPyList();
+        for (Map.Entry<String, List<RegionDTO>> entry : cityPyList.entrySet()) {
+            result.put(entry.getKey(), BeanCopyUtil.copyListProperties(entry.getValue(), RegionVO::new));
+        }
+
+        return R.ok(result);
     }
 }

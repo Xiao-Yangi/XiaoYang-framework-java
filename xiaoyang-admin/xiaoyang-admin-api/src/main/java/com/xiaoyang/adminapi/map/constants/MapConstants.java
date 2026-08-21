@@ -7,4 +7,7 @@ public class MapConstants {
 
     // 城市列表缓存key
     public static final String CACHE_MAP_CITY_KEY = "map:city:id";
+
+    // 按照A-Z归类的城市列表信息缓存key
+    public static final String CACHE_MAP_CITY_PY_KEY = "map:city:py";
 }

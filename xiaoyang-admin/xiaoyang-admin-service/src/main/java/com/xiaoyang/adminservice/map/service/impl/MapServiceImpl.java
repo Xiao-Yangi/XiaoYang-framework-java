@@ -17,6 +17,8 @@ import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
 import java.util.concurrent.TimeUnit;
 
 @Slf4j
@@ -34,15 +36,21 @@ public class MapServiceImpl implements IMapService {
 
     @PostConstruct
     public void init() {
-        // 初始化缓存
-        log.info("初始化缓存");
-        initCache();
-    }
-
-    private void initCache() {
-        List<RegionDTO> result = new ArrayList<>();
         // 查询数据库
         List<SysRegion> list = regionMapper.selectAllRegion();
+
+        // 初始化缓存
+        log.info("初始化缓存");
+        initCache(list);
+        loadCityPinyinInfo(list);
+    }
+
+    /**
+     * 初始化区域列表
+     * @param list
+     */
+    private void initCache(List<SysRegion> list) {
+        List<RegionDTO> result = new ArrayList<>();
         for (SysRegion sysRegion : list) {
             if (sysRegion.getLevel().equals(MapConstants.CITY_LEVEL)) {
                 RegionDTO regionDTO = new RegionDTO();
@@ -56,6 +64,33 @@ public class MapServiceImpl implements IMapService {
     }
 
     /**
+     * 加载城市拼音信息
+     * @param list
+     */
+    private void loadCityPinyinInfo(List<SysRegion> list) {
+        Map<String, List<RegionDTO>> map = new TreeMap<>();
+        for (SysRegion sysRegion : list) {
+            if (sysRegion.getLevel().equals(MapConstants.CITY_LEVEL)) {
+                RegionDTO regionDTO = new RegionDTO();
+                BeanCopyUtil.copyProperties(sysRegion, regionDTO);
+                // 首字母大写
+                String firsrChar = regionDTO.getPinyin().toUpperCase().substring(0, 1);
+                // 首字母出现过 直接加入列表中
+                if (map.containsKey(firsrChar)) {
+                    map.get(firsrChar).add(regionDTO);
+                } else {
+                    // 首字母 没有出现过
+                    List<RegionDTO> regionDTOList = new ArrayList<>();
+                    regionDTOList.add(regionDTO);
+                    map.put(firsrChar, regionDTOList);
+                }
+            }
+        }
+        // 设置缓存
+        CacheUtil.setL2Cache(redisService, MapConstants.CACHE_MAP_CITY_PY_KEY, map, caffeineCache, 120L, TimeUnit.MINUTES);
+    }
+
+    /**
      * 获取区域列表
      * @return
      */
@@ -65,6 +100,17 @@ public class MapServiceImpl implements IMapService {
         List<RegionDTO> result = CacheUtil.getL2Cache(redisService, MapConstants.CACHE_MAP_CITY_KEY,
                 new TypeReference<List<RegionDTO>>() {}, caffeineCache);
         return result;
+    }
+
+    /**
+     * 按照A-Z归类的城市列表信息
+     * @return
+     */
+    @Override
+    public Map<String, List<RegionDTO>> getCityPyList() {
+        Map<String, List<RegionDTO>> l2Cache = CacheUtil.getL2Cache(redisService, MapConstants.CACHE_MAP_CITY_PY_KEY, new TypeReference<Map<String, List<RegionDTO>>>() {
+        }, caffeineCache);
+        return l2Cache;
     }
 
 
