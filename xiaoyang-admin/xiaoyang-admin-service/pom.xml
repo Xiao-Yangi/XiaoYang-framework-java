@@ -73,6 +73,12 @@
             <artifactId>xiaoyang-admin-api</artifactId>
             <version>${xiaoyang-admin-api.version}</version>
         </dependency>
+
+        <dependency>
+            <groupId>com.xiaoyang</groupId>
+            <artifactId>xiaoyang-common-redis</artifactId>
+            <version>${xiaoyang-common-redis.version}</version>
+        </dependency>
     </dependencies>
 
     <build>
