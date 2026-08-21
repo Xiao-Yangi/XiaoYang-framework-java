@@ -10,4 +10,8 @@ public interface IMapService {
     List<RegionDTO> getReginList();
 
     Map<String, List<RegionDTO>> getCityPyList();
+
+    List<RegionDTO> regionChildren(Long parentId);
+
+//    List<RegionDTO> getHotCityList(Long parentId);
 }

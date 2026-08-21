@@ -10,6 +10,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -49,4 +50,28 @@ public class MapController implements MapFeignClient {
 
         return R.ok(result);
     }
+
+    /**
+     * 下级区划查询
+     * @param parentId
+     * @return
+     */
+    @Override
+    public R<List<RegionVO>> regionChildren(Long parentId) {
+        List<RegionDTO> regionDTOList = mapService.regionChildren(parentId);
+        List<RegionVO> result = BeanCopyUtil.copyListProperties(regionDTOList, RegionVO::new);
+        return R.ok(result);
+    }
+
+    /**
+     * 获取热⻔城市
+     * url: /admin/map/city_hot_list
+     * @return
+     */
+//    @Override
+//    public R<List<RegionVO>> getHotCityList(Long parentId) {
+//        List<RegionDTO> hotCityList = mapService.getHotCityList(parentId);
+//        List<RegionVO> result = BeanCopyUtil.copyListProperties(hotCityList, RegionVO::new);
+//        return R.ok(result);
+//    }
 }

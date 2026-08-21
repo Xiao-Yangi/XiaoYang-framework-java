@@ -4,6 +4,7 @@ import com.xiaoyang.adminapi.map.domain.vo.RegionVO;
 import com.xiaoyang.commondomain.domain.R;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.List;
 import java.util.Map;
@@ -27,4 +28,17 @@ public interface MapFeignClient {
      */
     @GetMapping("/map/city_pinyin_list")
     R<Map<String, List<RegionVO>>> getCityPyList();
+
+    /**
+     * 下级区划查询
+     */
+    @GetMapping("/map/region_children_list")
+    R<List<RegionVO>> regionChildren(@RequestParam Long parentId);
+
+//    /**
+//     * 获取热⻔城市
+//     * @return
+//     */
+//    @GetMapping("/map/city_hot_list")
+//    R<List<RegionVO>> getHotCityList(Long parentId);
 }

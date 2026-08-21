@@ -113,6 +113,57 @@ public class MapServiceImpl implements IMapService {
         return l2Cache;
     }
 
+    /**
+     * 根据 parentId 获取下级区划
+     * @param parentId
+     * @return
+     */
+    @Override
+    public List<RegionDTO> regionChildren(Long parentId) {
+        // 查询缓存
+        String key = MapConstants.CACHE_MAP_CITY_CHILDREN_KEY + parentId;
+        List<RegionDTO> cacheResult = CacheUtil.getL2Cache(redisService, key, new TypeReference<List<RegionDTO>>() {}, caffeineCache);
+        if (cacheResult != null) {
+            return cacheResult;
+        }
+        // 缓存没有数据库 查询数据库
+        List<RegionDTO> result = new ArrayList<>();
+
+        // 查询数据库
+        List<SysRegion> list = regionMapper.selectAllRegion();
+        for (SysRegion sysRegion : list) {
+            if (sysRegion.getParentId() != null && sysRegion.getParentId().equals(parentId)) {
+                RegionDTO regionDTO = new RegionDTO();
+                // 实体转 dto
+                BeanCopyUtil.copyProperties(sysRegion, regionDTO);
+                result.add(regionDTO);
+            }
+        }
+        // 设置缓存
+        CacheUtil.setL2Cache(redisService, key, result, caffeineCache, 120L, TimeUnit.MINUTES);
+        return result;
+    }
+
+    /**
+     * 获取热门城市列表
+     * @return
+     */
+//    @Override
+//    public List<RegionDTO> getHotCityList(Long parentId) {
+//        List<RegionDTO> result = new ArrayList<>();
+//        // 查询数据库
+//        List<SysRegion> list = regionMapper.selectAllRegion();
+//        for (SysRegion sysRegion : list) {
+//            if (sysRegion.getParentId() != null && sysRegion.getParentId().equals(parentId)) {
+//                RegionDTO regionDTO = new RegionDTO();
+//                // 实体转 dto
+//                BeanCopyUtil.copyProperties(sysRegion, regionDTO);
+//                result.add(regionDTO);
+//            }
+//        }
+//        return result;
+//    }
+
 
     /**
      * 获取区域列表V3版本
