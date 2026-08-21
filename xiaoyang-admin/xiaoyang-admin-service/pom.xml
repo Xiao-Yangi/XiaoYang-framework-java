@@ -68,6 +68,11 @@
             <version>${xiaoyang-common-core.version}</version>
         </dependency>
 
+        <dependency>
+            <groupId>com.xiaoyang</groupId>
+            <artifactId>xiaoyang-admin-api</artifactId>
+            <version>${xiaoyang-admin-api.version}</version>
+        </dependency>
     </dependencies>
 
     <build>

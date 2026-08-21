@@ -52,6 +52,8 @@
         <xiaoyang-common-redis.version>1.0-SNAPSHOT</xiaoyang-common-redis.version>
         <xiaoyang-common-cache.version>1.0-SNAPSHOT</xiaoyang-common-cache.version>
         <xiaoyang-common-rabbitmq.version>1.0-SNAPSHOT</xiaoyang-common-rabbitmq.version>
+
+        <xiaoyang-admin-api.version>1.0-SNAPSHOT</xiaoyang-admin-api.version>
     </properties>
 
     <dependencyManagement>
