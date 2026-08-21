@@ -68,10 +68,10 @@ public class MapController implements MapFeignClient {
      * url: /admin/map/city_hot_list
      * @return
      */
-//    @Override
-//    public R<List<RegionVO>> getHotCityList(Long parentId) {
-//        List<RegionDTO> hotCityList = mapService.getHotCityList(parentId);
-//        List<RegionVO> result = BeanCopyUtil.copyListProperties(hotCityList, RegionVO::new);
-//        return R.ok(result);
-//    }
+    @Override
+    public R<List<RegionVO>> getHotCityList() {
+        List<RegionDTO> hotCityList = mapService.getHotCityList();
+        List<RegionVO> result = BeanCopyUtil.copyListProperties(hotCityList, RegionVO::new);
+        return R.ok(result);
+    }
 }

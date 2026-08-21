@@ -148,21 +148,38 @@ public class MapServiceImpl implements IMapService {
      * 获取热门城市列表
      * @return
      */
-//    @Override
-//    public List<RegionDTO> getHotCityList(Long parentId) {
+    @Override
+    public List<RegionDTO> getHotCityList() {
+
+        // 查询缓存
+        List<RegionDTO> cacheResult = CacheUtil.getL2Cache(redisService, MapConstants.CACHE_MAP_CITY_HOT_KEY, new TypeReference<List<RegionDTO>>() {}, caffeineCache);
+        if (cacheResult != null) {
+            return cacheResult;
+        }
+
+        // 查询数据库
+        log.info("从数据库中获取数据");
+        String ids = "35, 108, 236, 122, 234, 109, 113, 203, 289, 288"; // 热门城市 ids 北京、上海、深圳、杭州、广州、南京、苏州、武汉、成都、重庆
+        List<Long> idList = new ArrayList<>();
+        for (String id : ids.split(", ")) {
+            idList.add(Long.valueOf(id));
+        }
+        // 查询结果
 //        List<RegionDTO> result = new ArrayList<>();
-//        // 查询数据库
-//        List<SysRegion> list = regionMapper.selectAllRegion();
-//        for (SysRegion sysRegion : list) {
-//            if (sysRegion.getParentId() != null && sysRegion.getParentId().equals(parentId)) {
-//                RegionDTO regionDTO = new RegionDTO();
-//                // 实体转 dto
-//                BeanCopyUtil.copyProperties(sysRegion, regionDTO);
-//                result.add(regionDTO);
-//            }
+//        for (SysRegion sysRegion : regionMapper.selectBatchIds(idList)) {
+//            RegionDTO regionDTO = new RegionDTO();
+//            // 实体转 dto
+//            BeanCopyUtil.copyProperties(sysRegion, regionDTO);
+//            result.add(regionDTO);
 //        }
-//        return result;
-//    }
+
+        List<SysRegion> sysRegions = regionMapper.selectBatchIds(idList);
+        List<RegionDTO> result = BeanCopyUtil.copyListProperties(sysRegions, RegionDTO::new);
+
+        // 设置缓存
+        CacheUtil.setL2Cache(redisService, MapConstants.CACHE_MAP_CITY_HOT_KEY, result, caffeineCache, 120L, TimeUnit.MINUTES);
+        return result;
+    }
 
 
     /**

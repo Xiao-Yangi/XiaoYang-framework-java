@@ -35,10 +35,10 @@ public interface MapFeignClient {
     @GetMapping("/map/region_children_list")
     R<List<RegionVO>> regionChildren(@RequestParam Long parentId);
 
-//    /**
-//     * 获取热⻔城市
-//     * @return
-//     */
-//    @GetMapping("/map/city_hot_list")
-//    R<List<RegionVO>> getHotCityList(Long parentId);
+    /**
+     * 获取热⻔城市
+     * @return
+     */
+    @GetMapping("/map/city_hot_list")
+    R<List<RegionVO>> getHotCityList();
 }

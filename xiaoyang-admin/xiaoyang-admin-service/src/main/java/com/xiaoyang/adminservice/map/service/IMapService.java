@@ -13,5 +13,5 @@ public interface IMapService {
 
     List<RegionDTO> regionChildren(Long parentId);
 
-//    List<RegionDTO> getHotCityList(Long parentId);
+    List<RegionDTO> getHotCityList();
 }

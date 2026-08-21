@@ -13,4 +13,7 @@ public class MapConstants {
 
     // 城市子级列表缓存key
     public static final String CACHE_MAP_CITY_CHILDREN_KEY = "map:city:children";
+
+    // 热门城市列表缓存key
+    public static final String CACHE_MAP_CITY_HOT_KEY = "map:city:hot";
 }
