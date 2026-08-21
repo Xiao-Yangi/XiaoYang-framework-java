@@ -79,6 +79,12 @@
             <artifactId>xiaoyang-common-redis</artifactId>
             <version>${xiaoyang-common-redis.version}</version>
         </dependency>
+
+        <dependency>
+            <groupId>com.xiaoyang</groupId>
+            <artifactId>xiaoyang-common-cache</artifactId>
+            <version>${xiaoyang-common-cache.version}</version>
+        </dependency>
     </dependencies>
 
     <build>
