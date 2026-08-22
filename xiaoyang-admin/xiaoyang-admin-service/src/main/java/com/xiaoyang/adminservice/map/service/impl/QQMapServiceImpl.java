@@ -2,6 +2,8 @@ package com.xiaoyang.adminservice.map.service.impl;
 
 import com.esotericsoftware.minlog.Log;
 import com.xiaoyang.adminapi.map.constants.MapConstants;
+import com.xiaoyang.adminservice.map.domain.dto.GeoResultDTO;
+import com.xiaoyang.adminservice.map.domain.dto.LocationDTO;
 import com.xiaoyang.adminservice.map.domain.dto.PoiListDTO;
 import com.xiaoyang.adminservice.map.domain.dto.SuggestSearchDTO;
 import com.xiaoyang.adminservice.map.service.IQQMapProvider;
@@ -61,6 +63,28 @@ public class QQMapServiceImpl implements IQQMapProvider {
         ResponseEntity<PoiListDTO> response = restTemplate.getForEntity(url, PoiListDTO.class);
         if (!response.getStatusCode().is2xxSuccessful()) {
             log.error("获取关键词查询结果异常", response);
+            throw new ServiceException(ResultCode.QQMAP_QUERY_FAILED);
+        }
+        return response.getBody();
+    }
+
+    /**
+     * 根据经纬度获取区划信息
+     * @param locationDTO
+     * @return
+     */
+    @Override
+    public GeoResultDTO getQQMapDistrictByLonLat(LocationDTO locationDTO) {
+        // 构建url
+        String url = String.format(apiServer + MapConstants.QQMAP_GEOCODER +
+                        "?key=%s" + key +
+                        "&location=" + locationDTO.formatInfo());
+        log.info("url: {}", url);
+
+        // 发送请求获取数据
+        ResponseEntity<GeoResultDTO> response = restTemplate.getForEntity(url, GeoResultDTO.class);
+        if (!response.getStatusCode().is2xxSuccessful()) {
+            log.error("根据经纬度获取区划信息结果异常", response);
             throw new ServiceException(ResultCode.QQMAP_QUERY_FAILED);
         }
         return response.getBody();

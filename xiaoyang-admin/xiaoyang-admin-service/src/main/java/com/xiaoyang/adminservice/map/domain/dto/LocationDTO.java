@@ -18,7 +18,7 @@ public class LocationDTO {
      * 格式化经纬度
      * @return
      */
-    public String formtInfo() {
+    public String formatInfo() {
         return lat + "," + lng;
     }
 }

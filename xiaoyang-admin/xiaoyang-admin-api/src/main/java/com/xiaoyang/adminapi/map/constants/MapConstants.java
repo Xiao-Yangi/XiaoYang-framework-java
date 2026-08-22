@@ -19,4 +19,7 @@ public class MapConstants {
 
     // 腾讯地图搜索地点列表接口
     public static final String QQMAP_API_PLACE_SUGGESTION = "/ws/place/v1/suggestion";
+
+    // 腾讯地图经纬度接口
+    public static final String QQMAP_GEOCODER = "/ws/geocoder/v1";
 }
