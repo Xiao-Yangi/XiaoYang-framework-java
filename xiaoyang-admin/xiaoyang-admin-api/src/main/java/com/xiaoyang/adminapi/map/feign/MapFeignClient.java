@@ -1,6 +1,8 @@
 package com.xiaoyang.adminapi.map.feign;
 
+import com.xiaoyang.adminapi.map.domain.dto.LocationReqDTO;
 import com.xiaoyang.adminapi.map.domain.dto.PlaceSearchReqDTO;
+import com.xiaoyang.adminapi.map.domain.vo.RegionCityVO;
 import com.xiaoyang.adminapi.map.domain.vo.RegionVO;
 import com.xiaoyang.adminapi.map.domain.vo.SearchPoiVO;
 import com.xiaoyang.commondomain.domain.R;
@@ -54,4 +56,12 @@ public interface MapFeignClient {
      */
     @PostMapping("/map/search")
     R<BasePageVO<SearchPoiVO>> searchSuggestOnMap(@RequestBody PlaceSearchReqDTO placeSearchDTO);
+
+    /**
+     * 根据经纬度获取城市信息
+     * @param location
+     * @return
+     */
+    @PostMapping("/map/locate_city_by_location")
+    R<RegionCityVO> locateCityByLocation(@RequestBody LocationReqDTO location);
 }

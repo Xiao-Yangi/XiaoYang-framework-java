@@ -1,6 +1,8 @@
 package com.xiaoyang.adminservice.map.controller;
 
+import com.xiaoyang.adminapi.map.domain.dto.LocationReqDTO;
 import com.xiaoyang.adminapi.map.domain.dto.PlaceSearchReqDTO;
+import com.xiaoyang.adminapi.map.domain.vo.RegionCityVO;
 import com.xiaoyang.adminapi.map.domain.vo.RegionVO;
 import com.xiaoyang.adminapi.map.domain.vo.SearchPoiVO;
 import com.xiaoyang.adminapi.map.feign.MapFeignClient;
@@ -92,6 +94,19 @@ public class MapController implements MapFeignClient {
         BasePageDTO<SearchPoiDTO> searchPoiDTOBasePageDTO = mapService.searchSuggestOnMap(placeSearchDTO);
         BasePageVO<SearchPoiVO> result = new BasePageVO<>();
         BeanCopyUtil.copyProperties(searchPoiDTOBasePageDTO, result);
+        return R.ok(result);
+    }
+
+    /**
+     * 根据经纬度获取城市信息
+     * @param location
+     * @return
+     */
+    @Override
+    public R<RegionCityVO> locateCityByLocation(LocationReqDTO location) {
+        RegionCityDTO regionCityDTO = mapService.locateCityByLocation(location);
+        RegionCityVO result = new RegionCityVO();
+        BeanCopyUtil.copyProperties(regionCityDTO, result);
         return R.ok(result);
     }
 }

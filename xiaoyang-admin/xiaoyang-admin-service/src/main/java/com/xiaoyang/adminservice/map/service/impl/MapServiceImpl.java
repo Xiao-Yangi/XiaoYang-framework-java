@@ -3,6 +3,7 @@ package com.xiaoyang.adminservice.map.service.impl;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.github.benmanes.caffeine.cache.Cache;
 import com.xiaoyang.adminapi.map.constants.MapConstants;
+import com.xiaoyang.adminapi.map.domain.dto.LocationReqDTO;
 import com.xiaoyang.adminapi.map.domain.dto.PlaceSearchReqDTO;
 import com.xiaoyang.adminservice.map.domain.dto.*;
 import com.xiaoyang.adminservice.map.domain.entity.SysRegion;
@@ -222,6 +223,41 @@ public class MapServiceImpl implements IMapService {
             pageRes.add(searchPoiDTO);
         }
         result.setList(pageRes);
+        return result;
+    }
+
+    /**
+     * 根据位置信息定位城市
+     * @param location
+     * @return
+     */
+    @Override
+    public RegionCityDTO locateCityByLocation(LocationReqDTO location) {
+        // 1. 构造腾讯地图请求参数
+        LocationDTO locationDTO = new LocationDTO();
+        BeanCopyUtil.copyProperties(location, locationDTO);
+        log.info("请求参数: {}", locationDTO);
+
+        RegionCityDTO result = new RegionCityDTO();
+
+        // 2. 调用腾讯地图接口
+        GeoResultDTO qqMapDistrictByLonLat = mapProvider.getQQMapDistrictByLonLat(locationDTO);
+        log.info("响应结果: {}", qqMapDistrictByLonLat.toString());
+        if (qqMapDistrictByLonLat != null
+                && qqMapDistrictByLonLat.getResult() != null
+                && qqMapDistrictByLonLat.getResult().getAd_info() != null) {
+            String cityName = qqMapDistrictByLonLat.getResult().getAd_info().getCity();
+
+            // 3. 查询缓存
+            List<RegionDTO> list = CacheUtil.getL2Cache(redisService, MapConstants.CACHE_MAP_CITY_KEY, new TypeReference<List<RegionDTO>>() {}, caffeineCache);
+            for (RegionDTO regionDTO : list) {
+                if (regionDTO.getFullName().equals(cityName)) {
+                    BeanCopyUtil.copyProperties(regionDTO, result);
+                    return result;
+                }
+            }
+        }
+
         return result;
     }
 

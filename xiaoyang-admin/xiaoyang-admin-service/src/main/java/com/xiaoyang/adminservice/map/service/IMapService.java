@@ -1,5 +1,6 @@
 package com.xiaoyang.adminservice.map.service;
 
+import com.xiaoyang.adminapi.map.domain.dto.LocationReqDTO;
 import com.xiaoyang.adminapi.map.domain.dto.PlaceSearchReqDTO;
 import com.xiaoyang.adminservice.map.domain.dto.RegionCityDTO;
 import com.xiaoyang.adminservice.map.domain.dto.RegionDTO;
@@ -20,4 +21,6 @@ public interface IMapService {
     List<RegionDTO> getHotCityList();
 
     BasePageDTO<SearchPoiDTO> searchSuggestOnMap(PlaceSearchReqDTO placeSearchDTO);
+
+    RegionCityDTO locateCityByLocation(LocationReqDTO location);
 }

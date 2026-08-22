@@ -76,7 +76,7 @@ public class QQMapServiceImpl implements IQQMapProvider {
     public GeoResultDTO getQQMapDistrictByLonLat(LocationDTO locationDTO) {
         // 构建url
         String url = String.format(apiServer + MapConstants.QQMAP_GEOCODER +
-                        "?key=%s" + key +
+                        "?key=" + key +
                         "&location=" + locationDTO.formatInfo());
         log.info("url: {}", url);
 
