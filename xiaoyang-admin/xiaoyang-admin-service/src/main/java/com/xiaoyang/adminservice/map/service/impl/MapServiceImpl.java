@@ -3,12 +3,17 @@ package com.xiaoyang.adminservice.map.service.impl;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.github.benmanes.caffeine.cache.Cache;
 import com.xiaoyang.adminapi.map.constants.MapConstants;
-import com.xiaoyang.adminservice.map.domain.dto.RegionDTO;
+import com.xiaoyang.adminapi.map.domain.dto.PlaceSearchReqDTO;
+import com.xiaoyang.adminservice.map.domain.dto.*;
 import com.xiaoyang.adminservice.map.domain.entity.SysRegion;
 import com.xiaoyang.adminservice.map.mapper.RegionMapper;
 import com.xiaoyang.adminservice.map.service.IMapService;
+import com.xiaoyang.adminservice.map.service.IQQMapProvider;
 import com.xiaoyang.commoncache.utils.CacheUtil;
+import com.xiaoyang.commoncore.domain.dto.BasePageDTO;
 import com.xiaoyang.commoncore.utils.BeanCopyUtil;
+import com.xiaoyang.commoncore.utils.PageUtil;
+import com.xiaoyang.commondomain.domain.dto.BasePageReqDTO;
 import com.xiaoyang.commonredis.service.RedisService;
 import jakarta.annotation.PostConstruct;
 import lombok.extern.slf4j.Slf4j;
@@ -33,6 +38,9 @@ public class MapServiceImpl implements IMapService {
 
     @Autowired
     private Cache<String, Object> caffeineCache;
+
+    @Autowired
+    private IQQMapProvider mapProvider;
 
     @PostConstruct
     public void init() {
@@ -178,6 +186,42 @@ public class MapServiceImpl implements IMapService {
 
         // 设置缓存
         CacheUtil.setL2Cache(redisService, MapConstants.CACHE_MAP_CITY_HOT_KEY, result, caffeineCache, 120L, TimeUnit.MINUTES);
+        return result;
+    }
+
+    /**
+     * 搜索区域
+     * @param placeSearchDTO
+     * @return
+     */
+    @Override
+    public BasePageDTO<SearchPoiDTO> searchSuggestOnMap(PlaceSearchReqDTO placeSearchDTO) {
+        // 1. 构造腾讯地图请求参数
+        SuggestSearchDTO suggestSearchDTO = new SuggestSearchDTO();
+        BeanCopyUtil.copyProperties(placeSearchDTO, suggestSearchDTO);
+        suggestSearchDTO.setPageIndex(placeSearchDTO.getPageNo());
+        suggestSearchDTO.setId(String.valueOf(placeSearchDTO.getId()));
+        log.info("请求参数: {}", suggestSearchDTO);
+
+        // 2. 调用腾讯地图接口
+        PoiListDTO poiListDTO = mapProvider.searchPoiList(suggestSearchDTO);
+        log.info("响应结果: {}", poiListDTO.toString());
+
+        // 3. 对象转换
+        List<PoiDTO> poiDTOList = poiListDTO.getData();
+        BasePageDTO<SearchPoiDTO> result = new BasePageDTO<>();
+        result.setTotals(poiListDTO.getCount());
+        result.setTotalPages(PageUtil.getTotalPages(poiListDTO.getCount(), placeSearchDTO.getPageSize()));
+
+        List<SearchPoiDTO> pageRes = new ArrayList<>();
+        for (PoiDTO poiDTO : poiDTOList) {
+            SearchPoiDTO searchPoiDTO = new SearchPoiDTO();
+            BeanCopyUtil.copyProperties(poiDTO, searchPoiDTO);
+            searchPoiDTO.setLongitude(poiDTO.getLocation().getLng());
+            searchPoiDTO.setLatitude(poiDTO.getLocation().getLat());
+            pageRes.add(searchPoiDTO);
+        }
+        result.setList(pageRes);
         return result;
     }
 

@@ -1,6 +1,5 @@
 package com.xiaoyang.adminservice.map.service.impl;
 
-import com.esotericsoftware.minlog.Log;
 import com.xiaoyang.adminapi.map.constants.MapConstants;
 import com.xiaoyang.adminservice.map.domain.dto.GeoResultDTO;
 import com.xiaoyang.adminservice.map.domain.dto.LocationDTO;
@@ -54,7 +53,7 @@ public class QQMapServiceImpl implements IQQMapProvider {
                 apiServer + MapConstants.QQMAP_API_PLACE_SUGGESTION +
                         "?key=" + key +
                         "&region=" + suggestSearchDTO.getId() +
-                        "&region_fix= +" + 1 +
+                        "&region_fix=" + 1 +
                         "&page_index=" + suggestSearchDTO.getPageIndex() +
                         "&page_size=" + suggestSearchDTO.getPageSize() +
                         "&keyword=" + suggestSearchDTO.getKeyword());

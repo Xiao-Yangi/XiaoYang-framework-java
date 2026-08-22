@@ -1,11 +1,18 @@
 package com.xiaoyang.adminservice.map.controller;
 
+import com.xiaoyang.adminapi.map.domain.dto.PlaceSearchReqDTO;
 import com.xiaoyang.adminapi.map.domain.vo.RegionVO;
+import com.xiaoyang.adminapi.map.domain.vo.SearchPoiVO;
 import com.xiaoyang.adminapi.map.feign.MapFeignClient;
+import com.xiaoyang.adminservice.map.domain.dto.RegionCityDTO;
 import com.xiaoyang.adminservice.map.domain.dto.RegionDTO;
+import com.xiaoyang.adminservice.map.domain.dto.SearchPoiDTO;
 import com.xiaoyang.adminservice.map.service.IMapService;
+import com.xiaoyang.commoncore.domain.dto.BasePageDTO;
 import com.xiaoyang.commoncore.utils.BeanCopyUtil;
 import com.xiaoyang.commondomain.domain.R;
+import com.xiaoyang.commondomain.domain.dto.BasePageReqDTO;
+import com.xiaoyang.commondomain.domain.vo.BasePageVO;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RestController;
@@ -72,6 +79,19 @@ public class MapController implements MapFeignClient {
     public R<List<RegionVO>> getHotCityList() {
         List<RegionDTO> hotCityList = mapService.getHotCityList();
         List<RegionVO> result = BeanCopyUtil.copyListProperties(hotCityList, RegionVO::new);
+        return R.ok(result);
+    }
+
+    /**
+     * 搜索区域
+     * @param placeSearchDTO
+     * @return
+     */
+    @Override
+    public R<BasePageVO<SearchPoiVO>> searchSuggestOnMap(PlaceSearchReqDTO placeSearchDTO) {
+        BasePageDTO<SearchPoiDTO> searchPoiDTOBasePageDTO = mapService.searchSuggestOnMap(placeSearchDTO);
+        BasePageVO<SearchPoiVO> result = new BasePageVO<>();
+        BeanCopyUtil.copyProperties(searchPoiDTOBasePageDTO, result);
         return R.ok(result);
     }
 }

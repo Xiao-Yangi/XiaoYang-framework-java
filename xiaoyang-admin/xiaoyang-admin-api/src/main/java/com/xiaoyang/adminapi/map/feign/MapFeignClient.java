@@ -1,9 +1,14 @@
 package com.xiaoyang.adminapi.map.feign;
 
+import com.xiaoyang.adminapi.map.domain.dto.PlaceSearchReqDTO;
 import com.xiaoyang.adminapi.map.domain.vo.RegionVO;
+import com.xiaoyang.adminapi.map.domain.vo.SearchPoiVO;
 import com.xiaoyang.commondomain.domain.R;
+import com.xiaoyang.commondomain.domain.vo.BasePageVO;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.List;
@@ -41,4 +46,12 @@ public interface MapFeignClient {
      */
     @GetMapping("/map/city_hot_list")
     R<List<RegionVO>> getHotCityList();
+
+    /**
+     * 搜索区域
+     * @param placeSearchDTO
+     * @return
+     */
+    @PostMapping("/map/search")
+    R<BasePageVO<SearchPoiVO>> searchSuggestOnMap(@RequestBody PlaceSearchReqDTO placeSearchDTO);
 }
