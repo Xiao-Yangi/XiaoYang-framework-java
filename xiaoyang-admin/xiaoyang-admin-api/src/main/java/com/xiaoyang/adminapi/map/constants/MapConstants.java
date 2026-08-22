@@ -16,4 +16,7 @@ public class MapConstants {
 
     // 热门城市列表缓存key
     public static final String CACHE_MAP_CITY_HOT_KEY = "map:city:hot";
+
+    // 腾讯地图搜索地点列表接口
+    public static final String QQMAP_API_PLACE_SUGGESTION = "/ws/place/v1/suggestion";
 }
