@@ -1,11 +1,15 @@
 package com.xiaoyang.adminservice.config.controller;
 
+import com.xiaoyang.adminapi.config.domain.dto.DictionaryTypeListReqDTO;
 import com.xiaoyang.adminapi.config.domain.dto.DictionaryTypeWriteReqDTO;
+import com.xiaoyang.adminapi.config.domain.vo.DictionaryTypeVO;
 import com.xiaoyang.adminservice.config.service.ISysDictionaryTypeService;
 import com.xiaoyang.commondomain.domain.R;
+import com.xiaoyang.commondomain.domain.vo.BasePageVO;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
@@ -31,5 +35,16 @@ public class SysDictionaryTypeController {
     public R<Long> addType(@RequestBody @Validated DictionaryTypeWriteReqDTO dictionaryTypeWriteReqDTO) {
         log.info("请求参数{}", dictionaryTypeWriteReqDTO);
         return R.ok(sysDictionaryTypeService.addType(dictionaryTypeWriteReqDTO));
+    }
+
+    /**
+     * 查询字典类型列表
+     * @param dictionaryTypeListReqDTO
+     * @return
+     */
+    @GetMapping("/dictionary_type/list")
+    public R<BasePageVO<DictionaryTypeVO>> listType(@Validated DictionaryTypeListReqDTO dictionaryTypeListReqDTO) {
+        log.info("请求参数{}", dictionaryTypeListReqDTO);
+        return R.ok(sysDictionaryTypeService.getTypeList(dictionaryTypeListReqDTO));
     }
 }

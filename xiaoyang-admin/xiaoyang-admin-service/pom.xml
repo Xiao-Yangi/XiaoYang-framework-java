@@ -91,12 +91,6 @@
             <artifactId>xiaoyang-common-domain</artifactId>
             <version>${xiaoyang-common-domain.version}</version>
         </dependency>
-
-        <dependency>
-            <groupId>com.xiaoyang</groupId>
-            <artifactId>xiaoyang-common-cache</artifactId>
-            <version>${xiaoyang-common-cache.version}</version>
-        </dependency>
     </dependencies>
 
     <build>

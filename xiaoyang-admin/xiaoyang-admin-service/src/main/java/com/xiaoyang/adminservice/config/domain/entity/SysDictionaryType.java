@@ -40,5 +40,5 @@ public class SysDictionaryType {
     /**
      * 字典类型状态 1正常 0停用
      */
-    private Boolean status;
+    private Integer status;
 }

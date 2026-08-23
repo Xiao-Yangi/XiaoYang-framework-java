@@ -1,14 +1,22 @@
 package com.xiaoyang.adminservice.config.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.xiaoyang.adminapi.config.domain.dto.DictionaryTypeListReqDTO;
 import com.xiaoyang.adminapi.config.domain.dto.DictionaryTypeWriteReqDTO;
+import com.xiaoyang.adminapi.config.domain.vo.DictionaryTypeVO;
 import com.xiaoyang.adminservice.config.domain.entity.SysDictionaryType;
 import com.xiaoyang.adminservice.config.mapper.SysDictionaryTypeMapper;
 import com.xiaoyang.adminservice.config.service.ISysDictionaryTypeService;
+import com.xiaoyang.commoncore.utils.BeanCopyUtil;
+import com.xiaoyang.commondomain.domain.vo.BasePageVO;
 import com.xiaoyang.commondomain.exception.ServiceException;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * 字典类型表 服务实现类
@@ -49,5 +57,42 @@ public class SysDictionaryTypeServiceImpl implements ISysDictionaryTypeService {
         sysDictionaryTypeMapper.insert(sysDictionaryType);
 
         return sysDictionaryType.getId();
+    }
+
+    /**
+     * 获取字典类型列表
+     * @param dictionaryTypeListReqDTO
+     * @return
+     */
+    @Override
+    public BasePageVO<DictionaryTypeVO> getTypeList(DictionaryTypeListReqDTO dictionaryTypeListReqDTO) {
+        BasePageVO<DictionaryTypeVO> result = new BasePageVO<>();
+
+        LambdaQueryWrapper<SysDictionaryType> lambdaQueryWrapper = new LambdaQueryWrapper<>();
+        if (StringUtils.isNotBlank(dictionaryTypeListReqDTO.getValue())) {
+            lambdaQueryWrapper.likeRight(SysDictionaryType::getValue, dictionaryTypeListReqDTO.getValue());
+        }
+
+        if (StringUtils.isNotBlank(dictionaryTypeListReqDTO.getTypeKey())) {
+            lambdaQueryWrapper.eq(SysDictionaryType::getTypeKey, dictionaryTypeListReqDTO.getTypeKey());
+        }
+
+        Page<SysDictionaryType> page = sysDictionaryTypeMapper.selectPage(
+                new Page<>(dictionaryTypeListReqDTO.getPageNo().longValue(), dictionaryTypeListReqDTO.getPageSize().longValue()),
+                lambdaQueryWrapper);
+
+        // 转换对象
+        result.setTotals(Integer.parseInt(String.valueOf(page.getTotal())));
+        result.setTotalPages(Integer.parseInt(String.valueOf(page.getPages())));
+        // 转换List
+        List<DictionaryTypeVO> list = new ArrayList<>();
+        for (SysDictionaryType sysDictionaryType : page.getRecords()) {
+            DictionaryTypeVO dictionaryTypeVO = new DictionaryTypeVO();
+            BeanCopyUtil.copyProperties(sysDictionaryType, dictionaryTypeVO);
+            list.add(dictionaryTypeVO);
+        }
+        result.setList(list);
+
+        return result;
     }
 }
