@@ -91,6 +91,12 @@
             <artifactId>xiaoyang-common-domain</artifactId>
             <version>${xiaoyang-common-domain.version}</version>
         </dependency>
+
+        <dependency>
+            <groupId>com.xiaoyang</groupId>
+            <artifactId>xiaoyang-common-mybatisplus</artifactId>
+            <version>${xiaoyang-common-mybatisplus.version}</version>
+        </dependency>
     </dependencies>
 
     <build>
