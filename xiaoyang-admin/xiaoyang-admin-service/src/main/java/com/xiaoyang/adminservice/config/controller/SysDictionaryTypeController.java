@@ -47,4 +47,15 @@ public class SysDictionaryTypeController {
         log.info("请求参数{}", dictionaryTypeListReqDTO);
         return R.ok(sysDictionaryTypeService.getTypeList(dictionaryTypeListReqDTO));
     }
+
+    /**
+     * 编辑字典类型
+     * @param dictionaryTypeWriteReqDTO
+     * @return
+     */
+    @PostMapping("/dictionary_type/edit")
+    public R<Long> editType(@RequestBody @Validated DictionaryTypeWriteReqDTO dictionaryTypeWriteReqDTO) {
+        log.info("请求参数{}", dictionaryTypeWriteReqDTO);
+        return R.ok(sysDictionaryTypeService.editType(dictionaryTypeWriteReqDTO));
+    }
 }

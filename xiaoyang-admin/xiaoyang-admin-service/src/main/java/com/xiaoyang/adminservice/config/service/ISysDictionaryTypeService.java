@@ -25,4 +25,6 @@ public interface ISysDictionaryTypeService {
      * @return
      */
     BasePageVO<DictionaryTypeVO> getTypeList(DictionaryTypeListReqDTO dictionaryTypeListReqDTO);
+
+    Long editType(DictionaryTypeWriteReqDTO dictionaryTypeWriteReqDTO);
 }

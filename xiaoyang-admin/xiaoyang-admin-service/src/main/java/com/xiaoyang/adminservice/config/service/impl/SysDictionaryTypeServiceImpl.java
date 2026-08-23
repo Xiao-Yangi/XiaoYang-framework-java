@@ -95,4 +95,32 @@ public class SysDictionaryTypeServiceImpl implements ISysDictionaryTypeService {
 
         return result;
     }
+
+    /**
+     * 修改字典类型
+     * @param dictionaryTypeWriteReqDTO
+     * @return
+     */
+    @Override
+    public Long editType(DictionaryTypeWriteReqDTO dictionaryTypeWriteReqDTO) {
+        SysDictionaryType sysDictionaryType = sysDictionaryTypeMapper.selectOne(new LambdaQueryWrapper<SysDictionaryType>()
+                        .eq(SysDictionaryType::getTypeKey, dictionaryTypeWriteReqDTO.getTypeKey()));
+
+        if (sysDictionaryType == null) {
+            throw new ServiceException("字典类型不存在");
+        }
+
+        if (sysDictionaryTypeMapper.selectOne(new LambdaQueryWrapper<SysDictionaryType>()
+                .ne(SysDictionaryType::getTypeKey, dictionaryTypeWriteReqDTO.getTypeKey()) // 字典类型键不等于传入的字典类型键
+                .eq(SysDictionaryType::getValue, dictionaryTypeWriteReqDTO.getValue())) != null) {
+            throw new ServiceException("字典类型名称有已存在");
+        }
+
+        // 更新数据
+        sysDictionaryType.setValue(dictionaryTypeWriteReqDTO.getValue());
+        sysDictionaryType.setRemark(dictionaryTypeWriteReqDTO.getRemark());
+        sysDictionaryTypeMapper.updateById(sysDictionaryType);
+
+        return sysDictionaryType.getId();
+    }
 }
