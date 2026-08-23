@@ -1,0 +1,35 @@
+package com.xiaoyang.adminservice.config.controller;
+
+import com.xiaoyang.adminapi.config.domain.dto.DictionaryTypeWriteReqDTO;
+import com.xiaoyang.adminservice.config.service.ISysDictionaryTypeService;
+import com.xiaoyang.commondomain.domain.R;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RestController;
+
+/**
+ * 字典服务相关接口
+ * @author xiaoyang
+ * @since 2026-08-23
+ */
+@Slf4j
+@RestController
+public class SysDictionaryTypeController {
+
+    @Autowired
+    private ISysDictionaryTypeService sysDictionaryTypeService;
+
+    /**
+     * 新增字典类型
+     * @param dictionaryTypeWriteReqDTO
+     * @return
+     */
+    @PostMapping("/dictionary_type/add")
+    public R<Long> addType(@RequestBody @Validated DictionaryTypeWriteReqDTO dictionaryTypeWriteReqDTO) {
+        log.info("请求参数{}", dictionaryTypeWriteReqDTO);
+        return R.ok(sysDictionaryTypeService.addType(dictionaryTypeWriteReqDTO));
+    }
+}
