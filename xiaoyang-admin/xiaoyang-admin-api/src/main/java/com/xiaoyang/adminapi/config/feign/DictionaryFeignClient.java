@@ -36,4 +36,12 @@ public interface DictionaryFeignClient {
      */
     @GetMapping("/dictionary_data/key")
     DictionaryDataDTO selectDictDataByKey(@RequestParam String dataKey);
+
+    /**
+     * 根据多个数据键获取多个字典数据
+     * @param dataKeys
+     * @return
+     */
+    @PostMapping("/dictionary_data/keys")
+    List<DictionaryDataDTO> selectDictDataByKeys(@RequestBody List<String> dataKeys);
 }

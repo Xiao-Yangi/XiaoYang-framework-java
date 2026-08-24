@@ -77,4 +77,11 @@ public interface ISysDictionaryTypeService {
      * @return
      */
     DictionaryDataDTO selectDictDataByKey(String dataKey);
+
+    /**
+     * 根据多个数据键获取多个字典数据
+     * @param dataKeys
+     * @return
+     */
+    List<DictionaryDataDTO> selectDictDataByKeys(List<String> dataKeys);
 }

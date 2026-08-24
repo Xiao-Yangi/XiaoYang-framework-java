@@ -122,4 +122,14 @@ public class SysDictionaryTypeController implements DictionaryFeignClient {
     public DictionaryDataDTO selectDictDataByKey(String dataKey) {
         return sysDictionaryTypeService.selectDictDataByKey(dataKey);
     }
+
+    /**
+     * 根据多个数据键获取多个字典数据
+     * @param dataKeys
+     * @return
+     */
+    @Override
+    public List<DictionaryDataDTO> selectDictDataByKeys(List<String> dataKeys) {
+        return sysDictionaryTypeService.selectDictDataByKeys(dataKeys);
+    }
 }

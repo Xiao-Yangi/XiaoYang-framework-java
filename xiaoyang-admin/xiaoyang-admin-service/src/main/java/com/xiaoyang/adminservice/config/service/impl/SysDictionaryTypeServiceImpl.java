@@ -287,4 +287,17 @@ public class SysDictionaryTypeServiceImpl implements ISysDictionaryTypeService {
 
         return result;
     }
+
+    /**
+     * 根据数据键列表获取字典数据列表
+     * @param dataKeys
+     * @return
+     */
+    @Override
+    public List<DictionaryDataDTO> selectDictDataByKeys(List<String> dataKeys) {
+        List<SysDictionaryData> sysDictionaryData = sysDictionaryDataMapper.selectList(new LambdaQueryWrapper<SysDictionaryData>()
+                .in(SysDictionaryData::getDataKey, dataKeys));
+        List<DictionaryDataDTO> result = BeanCopyUtil.copyListProperties(sysDictionaryData, DictionaryDataDTO::new);
+        return result;
+    }
 }
