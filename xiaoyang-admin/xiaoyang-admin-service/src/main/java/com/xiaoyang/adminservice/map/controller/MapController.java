@@ -24,6 +24,9 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * 地图服务相关接口
+ */
 @Slf4j
 @RestController
 public class MapController implements MapFeignClient {

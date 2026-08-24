@@ -3,8 +3,10 @@ package com.xiaoyang.adminservice.config.service.impl;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.xiaoyang.adminapi.config.domain.dto.DictionaryDataAddReqDTO;
+import com.xiaoyang.adminapi.config.domain.dto.DictionaryDataListReqDTO;
 import com.xiaoyang.adminapi.config.domain.dto.DictionaryTypeListReqDTO;
 import com.xiaoyang.adminapi.config.domain.dto.DictionaryTypeWriteReqDTO;
+import com.xiaoyang.adminapi.config.domain.vo.DictionaryDataVO;
 import com.xiaoyang.adminapi.config.domain.vo.DictionaryTypeVO;
 import com.xiaoyang.adminservice.config.domain.entity.SysDictionaryData;
 import com.xiaoyang.adminservice.config.domain.entity.SysDictionaryType;
@@ -12,8 +14,6 @@ import com.xiaoyang.adminservice.config.mapper.SysDictionaryDataMapper;
 import com.xiaoyang.adminservice.config.mapper.SysDictionaryTypeMapper;
 import com.xiaoyang.adminservice.config.service.ISysDictionaryTypeService;
 import com.xiaoyang.commoncore.utils.BeanCopyUtil;
-import com.xiaoyang.commondomain.domain.R;
-import com.xiaoyang.commondomain.domain.ResultCode;
 import com.xiaoyang.commondomain.domain.vo.BasePageVO;
 import com.xiaoyang.commondomain.exception.ServiceException;
 import org.apache.commons.lang3.StringUtils;
@@ -173,5 +173,31 @@ public class SysDictionaryTypeServiceImpl implements ISysDictionaryTypeService {
         sysDictionaryDataMapper.insert(sysDictionaryData);
 
         return sysDictionaryData.getId();
+    }
+
+    /**
+     * 获取字典数据列表
+     * @param dictionaryDataListReqDTO
+     * @return
+     */
+    @Override
+    public BasePageVO<DictionaryDataVO> getDataList(DictionaryDataListReqDTO dictionaryDataListReqDTO) {
+        BasePageVO<DictionaryDataVO> result = new BasePageVO<>();
+
+        LambdaQueryWrapper<SysDictionaryData> lambdaQueryWrapper = new LambdaQueryWrapper<>();
+        lambdaQueryWrapper.eq(SysDictionaryData::getTypeKey, dictionaryDataListReqDTO.getTypeKey());
+        if (StringUtils.isNotBlank(dictionaryDataListReqDTO.getValue())) {
+            lambdaQueryWrapper.likeRight(SysDictionaryData::getValue, dictionaryDataListReqDTO.getValue()); // 根据值查询
+        }
+        lambdaQueryWrapper.orderByAsc(SysDictionaryData::getSort); // 根据排序字段升序排序
+        lambdaQueryWrapper.orderByAsc(SysDictionaryData::getId); // 当排序字段相同时 根据id升序排序
+
+        Page<SysDictionaryData> page = sysDictionaryDataMapper.selectPage(new Page<>(dictionaryDataListReqDTO.getPageNo().longValue(),
+                dictionaryDataListReqDTO.getPageSize().longValue()), lambdaQueryWrapper);
+
+        result.setTotalPages(Integer.parseInt(String.valueOf(page.getPages()))); // 设置总页数
+        result.setTotals(Integer.parseInt(String.valueOf(page.getTotal()))); // 设置总记录数
+        result.setList(BeanCopyUtil.copyListProperties(page.getRecords(), DictionaryDataVO::new)); // 设置列表数据
+        return result;
     }
 }

@@ -1,8 +1,10 @@
 package com.xiaoyang.adminservice.config.controller;
 
 import com.xiaoyang.adminapi.config.domain.dto.DictionaryDataAddReqDTO;
+import com.xiaoyang.adminapi.config.domain.dto.DictionaryDataListReqDTO;
 import com.xiaoyang.adminapi.config.domain.dto.DictionaryTypeListReqDTO;
 import com.xiaoyang.adminapi.config.domain.dto.DictionaryTypeWriteReqDTO;
+import com.xiaoyang.adminapi.config.domain.vo.DictionaryDataVO;
 import com.xiaoyang.adminapi.config.domain.vo.DictionaryTypeVO;
 import com.xiaoyang.adminservice.config.service.ISysDictionaryTypeService;
 import com.xiaoyang.commondomain.domain.R;
@@ -69,5 +71,16 @@ public class SysDictionaryTypeController {
     public R<Long> addData(@RequestBody @Validated DictionaryDataAddReqDTO dictionaryDataAddReqDTO) {
         log.info("请求参数{}", dictionaryDataAddReqDTO);
         return R.ok(sysDictionaryTypeService.addData(dictionaryDataAddReqDTO));
+    }
+
+    /**
+     * 查询字典数据列表
+     * @param dictionaryDataListReqDTO
+     * @return
+     */
+    @GetMapping("/dictionary_data/list")
+    public R<BasePageVO<DictionaryDataVO>> listData(DictionaryDataListReqDTO dictionaryDataListReqDTO) {
+        log.info("请求参数{}", dictionaryDataListReqDTO);
+        return R.ok(sysDictionaryTypeService.getDataList(dictionaryDataListReqDTO));
     }
 }
