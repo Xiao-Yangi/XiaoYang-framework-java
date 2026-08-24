@@ -3,9 +3,12 @@ package com.xiaoyang.adminapi.config.feign;
 import com.xiaoyang.adminapi.config.domain.dto.DictionaryDataDTO;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.List;
+import java.util.Map;
 
 @FeignClient(contextId = "dictionaryFeignClient", value = "xiaoyang-admin")
 public interface DictionaryFeignClient {
@@ -17,4 +20,12 @@ public interface DictionaryFeignClient {
      */
     @GetMapping("/dictionary_data/type")
     List<DictionaryDataDTO> selectDictDataByType(@RequestParam String typeKey);
+
+    /**
+     * 根据类型列表获取字典数据列表
+     * @param typeKeys
+     * @return
+     */
+    @PostMapping("/dictionary_data/types")
+    Map<String, List<DictionaryDataDTO>> selectDictDataByTypes(@RequestBody List<String> typeKeys);
 }

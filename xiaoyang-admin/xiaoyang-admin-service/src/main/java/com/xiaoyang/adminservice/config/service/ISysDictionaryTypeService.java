@@ -6,6 +6,7 @@ import com.xiaoyang.adminapi.config.domain.vo.DictionaryTypeVO;
 import com.xiaoyang.commondomain.domain.vo.BasePageVO;
 
 import java.util.List;
+import java.util.Map;
 
 /**
  * 字典类型表 服务类
@@ -62,4 +63,11 @@ public interface ISysDictionaryTypeService {
      * @return
      */
     List<DictionaryDataDTO> selectDictDataByType(String typeKey);
+
+    /**
+     * 根据类型列表查询字典数据列表
+     * @param typeKeys
+     * @return
+     */
+    Map<String, List<DictionaryDataDTO>> selectDictDataByTypes(List<String> typeKeys);
 }

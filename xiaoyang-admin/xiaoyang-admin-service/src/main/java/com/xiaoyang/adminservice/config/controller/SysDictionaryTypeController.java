@@ -13,6 +13,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 
 /**
  * 字典服务相关接口
@@ -100,5 +101,15 @@ public class SysDictionaryTypeController implements DictionaryFeignClient {
     @Override
     public List<DictionaryDataDTO> selectDictDataByType(String typeKey) {
         return sysDictionaryTypeService.selectDictDataByType(typeKey);
+    }
+
+    /**
+     * 根据类型列表查询字典数据列表
+     * @param typeKeys
+     * @return
+     */
+    @Override
+    public Map<String, List<DictionaryDataDTO>> selectDictDataByTypes(List<String> typeKeys) {
+        return sysDictionaryTypeService.selectDictDataByTypes(typeKeys);
     }
 }

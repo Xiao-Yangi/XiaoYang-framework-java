@@ -1,5 +1,6 @@
 package com.xiaoyang.adminservice.config.service.impl;
 
+import com.alibaba.nacos.shaded.com.google.common.collect.Maps;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.xiaoyang.adminapi.config.domain.dto.*;
@@ -18,7 +19,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * 字典类型表 服务实现类
@@ -240,5 +243,33 @@ public class SysDictionaryTypeServiceImpl implements ISysDictionaryTypeService {
                 .eq(SysDictionaryData::getTypeKey, typeKey));
         List<DictionaryDataDTO> result = BeanCopyUtil.copyListProperties(list, DictionaryDataDTO::new);
         return result;
+    }
+
+    /**
+     * 根据字典类型键获取字典数据列表
+     * @param typeKeys
+     * @return
+     */
+    @Override
+    public Map<String, List<DictionaryDataDTO>> selectDictDataByTypes(List<String> typeKeys) {
+        List<SysDictionaryData> sysDictionaryData = sysDictionaryDataMapper.selectList(new LambdaQueryWrapper<SysDictionaryData>()
+                .in(SysDictionaryData::getTypeKey, typeKeys));
+        List<DictionaryDataDTO> result = BeanCopyUtil.copyListProperties(sysDictionaryData, DictionaryDataDTO::new);
+        Map<String, List<DictionaryDataDTO>> map = Maps.newHashMap();
+
+        for (DictionaryDataDTO dictionaryDataDTO : result) {
+            List<DictionaryDataDTO> value;
+            if (map.get(dictionaryDataDTO.getTypeKey()) == null) {
+                // key不存在
+                value = new ArrayList<>();
+                value.add(dictionaryDataDTO);
+                map.put(dictionaryDataDTO.getTypeKey(), value);
+            } else {
+                // key存在
+                value = map.get(dictionaryDataDTO.getTypeKey());
+                value.add(dictionaryDataDTO);
+            }
+        }
+        return map;
     }
 }
