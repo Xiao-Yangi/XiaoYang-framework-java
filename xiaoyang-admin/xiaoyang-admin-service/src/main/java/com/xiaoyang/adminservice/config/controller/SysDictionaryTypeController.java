@@ -1,9 +1,6 @@
 package com.xiaoyang.adminservice.config.controller;
 
-import com.xiaoyang.adminapi.config.domain.dto.DictionaryDataAddReqDTO;
-import com.xiaoyang.adminapi.config.domain.dto.DictionaryDataListReqDTO;
-import com.xiaoyang.adminapi.config.domain.dto.DictionaryTypeListReqDTO;
-import com.xiaoyang.adminapi.config.domain.dto.DictionaryTypeWriteReqDTO;
+import com.xiaoyang.adminapi.config.domain.dto.*;
 import com.xiaoyang.adminapi.config.domain.vo.DictionaryDataVO;
 import com.xiaoyang.adminapi.config.domain.vo.DictionaryTypeVO;
 import com.xiaoyang.adminservice.config.service.ISysDictionaryTypeService;
@@ -12,10 +9,7 @@ import com.xiaoyang.commondomain.domain.vo.BasePageVO;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 /**
  * 字典服务相关接口
@@ -82,5 +76,16 @@ public class SysDictionaryTypeController {
     public R<BasePageVO<DictionaryDataVO>> listData(DictionaryDataListReqDTO dictionaryDataListReqDTO) {
         log.info("请求参数{}", dictionaryDataListReqDTO);
         return R.ok(sysDictionaryTypeService.getDataList(dictionaryDataListReqDTO));
+    }
+
+    /**
+     * 编辑字典数据
+     * @param dictionaryDataEditReqDTO
+     * @return
+     */
+    @PutMapping("/dictionary_data/edit")
+    public R<Long> editData(@RequestBody @Validated DictionaryDataEditReqDTO dictionaryDataEditReqDTO) {
+        log.info("请求参数{}", dictionaryDataEditReqDTO);
+        return R.ok(sysDictionaryTypeService.editData(dictionaryDataEditReqDTO));
     }
 }

@@ -1,9 +1,6 @@
 package com.xiaoyang.adminservice.config.service;
 
-import com.xiaoyang.adminapi.config.domain.dto.DictionaryDataAddReqDTO;
-import com.xiaoyang.adminapi.config.domain.dto.DictionaryDataListReqDTO;
-import com.xiaoyang.adminapi.config.domain.dto.DictionaryTypeListReqDTO;
-import com.xiaoyang.adminapi.config.domain.dto.DictionaryTypeWriteReqDTO;
+import com.xiaoyang.adminapi.config.domain.dto.*;
 import com.xiaoyang.adminapi.config.domain.vo.DictionaryDataVO;
 import com.xiaoyang.adminapi.config.domain.vo.DictionaryTypeVO;
 import com.xiaoyang.commondomain.domain.vo.BasePageVO;
@@ -49,4 +46,11 @@ public interface ISysDictionaryTypeService {
      * @return
      */
     BasePageVO<DictionaryDataVO> getDataList(DictionaryDataListReqDTO dictionaryDataListReqDTO);
+
+    /**
+     * 编辑字典数据
+     * @param dictionaryDataEditReqDTO
+     * @return
+     */
+    Long editData(DictionaryDataEditReqDTO dictionaryDataEditReqDTO);
 }

@@ -2,10 +2,7 @@ package com.xiaoyang.adminservice.config.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.xiaoyang.adminapi.config.domain.dto.DictionaryDataAddReqDTO;
-import com.xiaoyang.adminapi.config.domain.dto.DictionaryDataListReqDTO;
-import com.xiaoyang.adminapi.config.domain.dto.DictionaryTypeListReqDTO;
-import com.xiaoyang.adminapi.config.domain.dto.DictionaryTypeWriteReqDTO;
+import com.xiaoyang.adminapi.config.domain.dto.*;
 import com.xiaoyang.adminapi.config.domain.vo.DictionaryDataVO;
 import com.xiaoyang.adminapi.config.domain.vo.DictionaryTypeVO;
 import com.xiaoyang.adminservice.config.domain.entity.SysDictionaryData;
@@ -199,5 +196,36 @@ public class SysDictionaryTypeServiceImpl implements ISysDictionaryTypeService {
         result.setTotals(Integer.parseInt(String.valueOf(page.getTotal()))); // 设置总记录数
         result.setList(BeanCopyUtil.copyListProperties(page.getRecords(), DictionaryDataVO::new)); // 设置列表数据
         return result;
+    }
+
+    /**
+     * 编辑字典数据
+     * @param dictionaryDataEditReqDTO
+     * @return
+     */
+    @Override
+    public Long editData(DictionaryDataEditReqDTO dictionaryDataEditReqDTO) {
+        SysDictionaryData sysDictionaryData = sysDictionaryDataMapper.selectOne(new LambdaQueryWrapper<SysDictionaryData>()
+                .eq(SysDictionaryData::getDataKey, dictionaryDataEditReqDTO.getDataKey()));
+        if (sysDictionaryData == null) {
+            throw new ServiceException("字典数据不存在");
+        }
+
+        if (sysDictionaryDataMapper.selectOne(new LambdaQueryWrapper<SysDictionaryData>()
+                .ne(SysDictionaryData::getDataKey, dictionaryDataEditReqDTO.getDataKey())
+                .eq(SysDictionaryData::getValue, dictionaryDataEditReqDTO.getValue()))
+                != null) {
+            throw new ServiceException("字典数据键或值已存在");
+        }
+        sysDictionaryData.setDataKey(dictionaryDataEditReqDTO.getDataKey());
+        sysDictionaryData.setValue(dictionaryDataEditReqDTO.getValue());
+        if (dictionaryDataEditReqDTO.getSort() != null) {
+            sysDictionaryData.setSort(dictionaryDataEditReqDTO.getSort());
+        }
+        if (StringUtils.isNotBlank(dictionaryDataEditReqDTO.getRemark())) {
+            sysDictionaryData.setRemark(dictionaryDataEditReqDTO.getRemark());
+        }
+        sysDictionaryDataMapper.updateById(sysDictionaryData);
+        return sysDictionaryData.getId();
     }
 }
