@@ -28,4 +28,12 @@ public interface DictionaryFeignClient {
      */
     @PostMapping("/dictionary_data/types")
     Map<String, List<DictionaryDataDTO>> selectDictDataByTypes(@RequestBody List<String> typeKeys);
+
+    /**
+     * 根据数据键获取字典数据
+     * @param dataKey
+     * @return
+     */
+    @GetMapping("/dictionary_data/key")
+    DictionaryDataDTO selectDictDataByKey(@RequestParam String dataKey);
 }
