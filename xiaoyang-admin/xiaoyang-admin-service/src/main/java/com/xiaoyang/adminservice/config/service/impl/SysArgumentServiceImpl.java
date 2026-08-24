@@ -3,6 +3,7 @@ package com.xiaoyang.adminservice.config.service.impl;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.xiaoyang.adminapi.config.domain.dto.ArgumentAddReqDTO;
+import com.xiaoyang.adminapi.config.domain.dto.ArgumentEditReqDTO;
 import com.xiaoyang.adminapi.config.domain.dto.ArgumentListReqDTO;
 import com.xiaoyang.adminapi.config.domain.vo.ArgumentVO;
 import com.xiaoyang.adminservice.config.domain.entity.SysArgument;
@@ -77,5 +78,30 @@ public class SysArgumentServiceImpl implements ISysArgumentService {
         result.setList(BeanCopyUtil.copyListProperties(page.getRecords(), ArgumentVO::new));
 
         return result;
+    }
+
+    /**
+     * 编辑参数
+     * @param argumentEditReqDTO
+     * @return
+     */
+    @Override
+    public Long edit(ArgumentEditReqDTO argumentEditReqDTO) {
+        SysArgument sysArgument = sysArgumentMapper.selectOne(new LambdaQueryWrapper<SysArgument>()
+                .eq(SysArgument::getConfigKey, argumentEditReqDTO.getConfigKey())); // 根据参数键名查询
+        if (sysArgument == null) {
+            throw new ServiceException(ResultCode.ERROR.getCode(), "参数不存在");
+        }
+
+        if (sysArgumentMapper.selectOne(new LambdaQueryWrapper<SysArgument>()
+                .eq(SysArgument::getName, argumentEditReqDTO.getName())
+                .ne(SysArgument::getConfigKey, argumentEditReqDTO.getConfigKey())) != null) {
+            throw new ServiceException(ResultCode.ERROR.getCode(), "参数已冲突");
+        }
+
+        BeanCopyUtil.copyProperties(argumentEditReqDTO, sysArgument);
+        sysArgumentMapper.updateById(sysArgument);
+
+        return sysArgument.getId();
     }
 }

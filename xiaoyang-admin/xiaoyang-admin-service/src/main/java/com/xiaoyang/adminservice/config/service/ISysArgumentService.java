@@ -1,6 +1,7 @@
 package com.xiaoyang.adminservice.config.service;
 
 import com.xiaoyang.adminapi.config.domain.dto.ArgumentAddReqDTO;
+import com.xiaoyang.adminapi.config.domain.dto.ArgumentEditReqDTO;
 import com.xiaoyang.adminapi.config.domain.dto.ArgumentListReqDTO;
 import com.xiaoyang.adminapi.config.domain.vo.ArgumentVO;
 import com.xiaoyang.adminservice.config.domain.entity.SysArgument;
@@ -27,4 +28,11 @@ public interface ISysArgumentService {
      * @return
      */
     BasePageVO<ArgumentVO> list(ArgumentListReqDTO argumentListReqDTO);
+
+    /**
+     * 编辑参数
+     * @param argumentEditReqDTO
+     * @return
+     */
+    Long edit(ArgumentEditReqDTO argumentEditReqDTO);
 }

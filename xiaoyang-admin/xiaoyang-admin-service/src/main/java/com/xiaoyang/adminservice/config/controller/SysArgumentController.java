@@ -1,6 +1,7 @@
 package com.xiaoyang.adminservice.config.controller;
 
 import com.xiaoyang.adminapi.config.domain.dto.ArgumentAddReqDTO;
+import com.xiaoyang.adminapi.config.domain.dto.ArgumentEditReqDTO;
 import com.xiaoyang.adminapi.config.domain.dto.ArgumentListReqDTO;
 import com.xiaoyang.adminapi.config.domain.vo.ArgumentVO;
 import com.xiaoyang.adminservice.config.service.ISysArgumentService;
@@ -44,5 +45,16 @@ public class SysArgumentController {
     public R<BasePageVO<ArgumentVO>> list(@Validated ArgumentListReqDTO argumentListReqDTO) {
         log.info("请求参数{}", argumentListReqDTO);
         return R.ok(sysArgumentService.list(argumentListReqDTO));
+    }
+
+    /**
+     * 编辑参数
+     * @param argumentEditReqDTO
+     * @return
+     */
+    @PutMapping("/edit")
+    public R<Long> edit(@RequestBody @Validated ArgumentEditReqDTO argumentEditReqDTO) {
+        log.info("请求参数{}", argumentEditReqDTO);
+        return R.ok(sysArgumentService.edit(argumentEditReqDTO));
     }
 }
