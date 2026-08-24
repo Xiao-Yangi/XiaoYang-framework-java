@@ -3,6 +3,7 @@ package com.xiaoyang.adminservice.config.controller;
 import com.xiaoyang.adminapi.config.domain.dto.*;
 import com.xiaoyang.adminapi.config.domain.vo.DictionaryDataVO;
 import com.xiaoyang.adminapi.config.domain.vo.DictionaryTypeVO;
+import com.xiaoyang.adminapi.config.feign.DictionaryFeignClient;
 import com.xiaoyang.adminservice.config.service.ISysDictionaryTypeService;
 import com.xiaoyang.commondomain.domain.R;
 import com.xiaoyang.commondomain.domain.vo.BasePageVO;
@@ -11,6 +12,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 /**
  * 字典服务相关接口
  * @author xiaoyang
@@ -18,7 +21,7 @@ import org.springframework.web.bind.annotation.*;
  */
 @Slf4j
 @RestController
-public class SysDictionaryTypeController {
+public class SysDictionaryTypeController implements DictionaryFeignClient {
 
     @Autowired
     private ISysDictionaryTypeService sysDictionaryTypeService;
@@ -87,5 +90,15 @@ public class SysDictionaryTypeController {
     public R<Long> editData(@RequestBody @Validated DictionaryDataEditReqDTO dictionaryDataEditReqDTO) {
         log.info("请求参数{}", dictionaryDataEditReqDTO);
         return R.ok(sysDictionaryTypeService.editData(dictionaryDataEditReqDTO));
+    }
+
+    /**
+     * 根据类型查询字典数据列表
+     * @param typeKey
+     * @return
+     */
+    @Override
+    public List<DictionaryDataDTO> selectDictDataByType(String typeKey) {
+        return sysDictionaryTypeService.selectDictDataByType(typeKey);
     }
 }

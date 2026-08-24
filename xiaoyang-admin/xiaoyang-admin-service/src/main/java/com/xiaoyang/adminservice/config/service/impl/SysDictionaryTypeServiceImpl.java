@@ -228,4 +228,17 @@ public class SysDictionaryTypeServiceImpl implements ISysDictionaryTypeService {
         sysDictionaryDataMapper.updateById(sysDictionaryData);
         return sysDictionaryData.getId();
     }
+
+    /**
+     * 根据字典类型键获取字典数据列表
+     * @param typeKey
+     * @return
+     */
+    @Override
+    public List<DictionaryDataDTO> selectDictDataByType(String typeKey) {
+        List<SysDictionaryData> list = sysDictionaryDataMapper.selectList(new LambdaQueryWrapper<SysDictionaryData>()
+                .eq(SysDictionaryData::getTypeKey, typeKey));
+        List<DictionaryDataDTO> result = BeanCopyUtil.copyListProperties(list, DictionaryDataDTO::new);
+        return result;
+    }
 }

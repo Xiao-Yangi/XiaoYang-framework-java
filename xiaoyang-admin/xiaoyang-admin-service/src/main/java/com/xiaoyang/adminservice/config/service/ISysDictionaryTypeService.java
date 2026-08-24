@@ -5,6 +5,8 @@ import com.xiaoyang.adminapi.config.domain.vo.DictionaryDataVO;
 import com.xiaoyang.adminapi.config.domain.vo.DictionaryTypeVO;
 import com.xiaoyang.commondomain.domain.vo.BasePageVO;
 
+import java.util.List;
+
 /**
  * 字典类型表 服务类
  * @author xiaoyang
@@ -53,4 +55,11 @@ public interface ISysDictionaryTypeService {
      * @return
      */
     Long editData(DictionaryDataEditReqDTO dictionaryDataEditReqDTO);
+
+    /**
+     * 根据类型查询字典数据列表
+     * @param typeKey
+     * @return
+     */
+    List<DictionaryDataDTO> selectDictDataByType(String typeKey);
 }
