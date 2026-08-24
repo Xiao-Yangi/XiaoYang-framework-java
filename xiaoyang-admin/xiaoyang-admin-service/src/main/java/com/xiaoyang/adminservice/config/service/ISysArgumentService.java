@@ -1,8 +1,11 @@
 package com.xiaoyang.adminservice.config.service;
 
 import com.xiaoyang.adminapi.config.domain.dto.ArgumentAddReqDTO;
+import com.xiaoyang.adminapi.config.domain.dto.ArgumentListReqDTO;
+import com.xiaoyang.adminapi.config.domain.vo.ArgumentVO;
 import com.xiaoyang.adminservice.config.domain.entity.SysArgument;
 import com.baomidou.mybatisplus.extension.service.IService;
+import com.xiaoyang.commondomain.domain.vo.BasePageVO;
 
 /**
  * 系统参数表 服务类
@@ -17,4 +20,11 @@ public interface ISysArgumentService {
      * @return
      */
     Long add(ArgumentAddReqDTO argumentAddReqDTO);
+
+    /**
+     * 获取参数列表
+     * @param argumentListReqDTO
+     * @return
+     */
+    BasePageVO<ArgumentVO> list(ArgumentListReqDTO argumentListReqDTO);
 }

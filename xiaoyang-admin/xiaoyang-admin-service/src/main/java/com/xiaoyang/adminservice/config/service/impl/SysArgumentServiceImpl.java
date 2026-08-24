@@ -1,14 +1,19 @@
 package com.xiaoyang.adminservice.config.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.xiaoyang.adminapi.config.domain.dto.ArgumentAddReqDTO;
+import com.xiaoyang.adminapi.config.domain.dto.ArgumentListReqDTO;
+import com.xiaoyang.adminapi.config.domain.vo.ArgumentVO;
 import com.xiaoyang.adminservice.config.domain.entity.SysArgument;
 import com.xiaoyang.adminservice.config.mapper.SysArgumentMapper;
 import com.xiaoyang.adminservice.config.service.ISysArgumentService;
 import com.xiaoyang.commoncore.utils.BeanCopyUtil;
 import com.xiaoyang.commondomain.domain.ResultCode;
+import com.xiaoyang.commondomain.domain.vo.BasePageVO;
 import com.xiaoyang.commondomain.exception.ServiceException;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -46,5 +51,31 @@ public class SysArgumentServiceImpl implements ISysArgumentService {
         sysArgumentMapper.insert(sysArgument);
 
         return sysArgument.getId();
+    }
+
+    /**
+     * 获取参数列表
+     * @param argumentListReqDTO
+     * @return
+     */
+    @Override
+    public BasePageVO<ArgumentVO> list(ArgumentListReqDTO argumentListReqDTO) {
+        BasePageVO<ArgumentVO> result = new BasePageVO<>();
+
+        LambdaQueryWrapper<SysArgument> lambdaQueryWrapper = new LambdaQueryWrapper<>();
+        if (StringUtils.isNotBlank(argumentListReqDTO.getConfigKey())) {
+            lambdaQueryWrapper.eq(SysArgument::getConfigKey, argumentListReqDTO.getConfigKey());
+        }
+        if (StringUtils.isNotBlank(argumentListReqDTO.getName())) {
+            lambdaQueryWrapper.likeRight(SysArgument::getName, argumentListReqDTO.getName());
+        }
+        Page<SysArgument> page = sysArgumentMapper.selectPage(new Page<>(argumentListReqDTO.getPageNo().longValue(),
+                argumentListReqDTO.getPageSize().longValue()), lambdaQueryWrapper);
+
+        result.setTotals((int) page.getTotal());
+        result.setTotalPages((int) page.getPages());
+        result.setList(BeanCopyUtil.copyListProperties(page.getRecords(), ArgumentVO::new));
+
+        return result;
     }
 }

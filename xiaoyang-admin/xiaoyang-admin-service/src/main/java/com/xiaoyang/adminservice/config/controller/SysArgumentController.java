@@ -1,17 +1,15 @@
 package com.xiaoyang.adminservice.config.controller;
 
-
 import com.xiaoyang.adminapi.config.domain.dto.ArgumentAddReqDTO;
+import com.xiaoyang.adminapi.config.domain.dto.ArgumentListReqDTO;
+import com.xiaoyang.adminapi.config.domain.vo.ArgumentVO;
 import com.xiaoyang.adminservice.config.service.ISysArgumentService;
 import com.xiaoyang.commondomain.domain.R;
+import com.xiaoyang.commondomain.domain.vo.BasePageVO;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-
-import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.*;
 
 /**
  * 系统参数相关接口
@@ -35,5 +33,16 @@ public class SysArgumentController {
     public R<Long> add(@RequestBody ArgumentAddReqDTO argumentAddReqDTO) {
         log.info("请求参数{}", argumentAddReqDTO);
         return R.ok(sysArgumentService.add(argumentAddReqDTO));
+    }
+
+    /**
+     * 获取参数列表
+     * @param argumentListReqDTO
+     * @return
+     */
+    @GetMapping("/list")
+    public R<BasePageVO<ArgumentVO>> list(@Validated ArgumentListReqDTO argumentListReqDTO) {
+        log.info("请求参数{}", argumentListReqDTO);
+        return R.ok(sysArgumentService.list(argumentListReqDTO));
     }
 }
