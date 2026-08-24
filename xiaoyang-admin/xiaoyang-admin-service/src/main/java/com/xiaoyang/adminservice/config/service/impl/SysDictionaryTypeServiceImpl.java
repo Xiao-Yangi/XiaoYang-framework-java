@@ -2,13 +2,18 @@ package com.xiaoyang.adminservice.config.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.xiaoyang.adminapi.config.domain.dto.DictionaryDataAddReqDTO;
 import com.xiaoyang.adminapi.config.domain.dto.DictionaryTypeListReqDTO;
 import com.xiaoyang.adminapi.config.domain.dto.DictionaryTypeWriteReqDTO;
 import com.xiaoyang.adminapi.config.domain.vo.DictionaryTypeVO;
+import com.xiaoyang.adminservice.config.domain.entity.SysDictionaryData;
 import com.xiaoyang.adminservice.config.domain.entity.SysDictionaryType;
+import com.xiaoyang.adminservice.config.mapper.SysDictionaryDataMapper;
 import com.xiaoyang.adminservice.config.mapper.SysDictionaryTypeMapper;
 import com.xiaoyang.adminservice.config.service.ISysDictionaryTypeService;
 import com.xiaoyang.commoncore.utils.BeanCopyUtil;
+import com.xiaoyang.commondomain.domain.R;
+import com.xiaoyang.commondomain.domain.ResultCode;
 import com.xiaoyang.commondomain.domain.vo.BasePageVO;
 import com.xiaoyang.commondomain.exception.ServiceException;
 import org.apache.commons.lang3.StringUtils;
@@ -28,6 +33,9 @@ public class SysDictionaryTypeServiceImpl implements ISysDictionaryTypeService {
 
     @Autowired
     private SysDictionaryTypeMapper sysDictionaryTypeMapper;
+
+    @Autowired
+    private SysDictionaryDataMapper sysDictionaryDataMapper;
 
     /**
      * 添加字典类型
@@ -122,5 +130,48 @@ public class SysDictionaryTypeServiceImpl implements ISysDictionaryTypeService {
         sysDictionaryTypeMapper.updateById(sysDictionaryType);
 
         return sysDictionaryType.getId();
+    }
+
+    /**
+     * 添加字典数据
+     * 步骤
+     * 1. 判断字典类型存不存在 返回结果
+     * 2. 字典类型存在时，判断字典数据存不存在 返回结果
+     * 3. 字典数据不存在时，添加字典数据 返回结果
+     * @param dictionaryDataAddReqDTO
+     * @return
+     */
+    @Override
+    public Long addData(DictionaryDataAddReqDTO dictionaryDataAddReqDTO) {
+        // 查询字典类型存不存在
+        SysDictionaryType sysDictionaryType = sysDictionaryTypeMapper.selectOne(new LambdaQueryWrapper<SysDictionaryType>()
+                .eq(SysDictionaryType::getTypeKey, dictionaryDataAddReqDTO.getTypeKey()));
+        if (sysDictionaryType == null) {
+            throw new ServiceException("字典类型不存在");
+        }
+
+        // 查询字典数据存不存在
+        SysDictionaryData sysDictionaryData = sysDictionaryDataMapper.selectOne(new LambdaQueryWrapper<SysDictionaryData>()
+                .eq(SysDictionaryData::getDataKey, dictionaryDataAddReqDTO.getTypeKey())
+                .or()
+                .eq(SysDictionaryData::getValue, dictionaryDataAddReqDTO.getValue()));
+        if (sysDictionaryData != null) {
+            throw new ServiceException("字典数据键或值已存在");
+        }
+
+        // 新增数据
+        sysDictionaryData = new SysDictionaryData();
+        sysDictionaryData.setDataKey(dictionaryDataAddReqDTO.getDataKey());
+        sysDictionaryData.setTypeKey(dictionaryDataAddReqDTO.getTypeKey());
+        sysDictionaryData.setValue(dictionaryDataAddReqDTO.getValue());
+        if (dictionaryDataAddReqDTO.getSort() != null) {
+            sysDictionaryData.setSort(dictionaryDataAddReqDTO.getSort());
+        }
+        if (StringUtils.isNotBlank(dictionaryDataAddReqDTO.getRemark())) {
+            sysDictionaryData.setRemark(dictionaryDataAddReqDTO.getRemark());
+        }
+        sysDictionaryDataMapper.insert(sysDictionaryData);
+
+        return sysDictionaryData.getId();
     }
 }

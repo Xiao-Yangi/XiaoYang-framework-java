@@ -1,5 +1,6 @@
 package com.xiaoyang.adminservice.config.controller;
 
+import com.xiaoyang.adminapi.config.domain.dto.DictionaryDataAddReqDTO;
 import com.xiaoyang.adminapi.config.domain.dto.DictionaryTypeListReqDTO;
 import com.xiaoyang.adminapi.config.domain.dto.DictionaryTypeWriteReqDTO;
 import com.xiaoyang.adminapi.config.domain.vo.DictionaryTypeVO;
@@ -57,5 +58,16 @@ public class SysDictionaryTypeController {
     public R<Long> editType(@RequestBody @Validated DictionaryTypeWriteReqDTO dictionaryTypeWriteReqDTO) {
         log.info("请求参数{}", dictionaryTypeWriteReqDTO);
         return R.ok(sysDictionaryTypeService.editType(dictionaryTypeWriteReqDTO));
+    }
+
+    /**
+     * 新增字典数据
+     * @param dictionaryDataAddReqDTO
+     * @return
+     */
+    @PostMapping("/dictionary_data/add")
+    public R<Long> addData(@RequestBody @Validated DictionaryDataAddReqDTO dictionaryDataAddReqDTO) {
+        log.info("请求参数{}", dictionaryDataAddReqDTO);
+        return R.ok(sysDictionaryTypeService.addData(dictionaryDataAddReqDTO));
     }
 }
