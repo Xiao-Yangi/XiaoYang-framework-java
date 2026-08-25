@@ -22,4 +22,7 @@ public class MapConstants {
 
     // 腾讯地图经纬度接口
     public static final String QQMAP_GEOCODER = "/ws/geocoder/v1";
+
+    // 热门城市列表缓存key
+    public static final String CACHE_MAP_HOT_CITY = "sys_hot_city";
 }

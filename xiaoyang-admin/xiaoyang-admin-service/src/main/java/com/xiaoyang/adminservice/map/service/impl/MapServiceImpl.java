@@ -2,9 +2,11 @@ package com.xiaoyang.adminservice.map.service.impl;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.github.benmanes.caffeine.cache.Cache;
+import com.xiaoyang.adminapi.config.domain.dto.ArgumentDTO;
 import com.xiaoyang.adminapi.map.constants.MapConstants;
 import com.xiaoyang.adminapi.map.domain.dto.LocationReqDTO;
 import com.xiaoyang.adminapi.map.domain.dto.PlaceSearchReqDTO;
+import com.xiaoyang.adminservice.config.service.ISysArgumentService;
 import com.xiaoyang.adminservice.map.domain.dto.*;
 import com.xiaoyang.adminservice.map.domain.entity.SysRegion;
 import com.xiaoyang.adminservice.map.mapper.RegionMapper;
@@ -42,6 +44,9 @@ public class MapServiceImpl implements IMapService {
 
     @Autowired
     private IQQMapProvider mapProvider;
+
+    @Autowired
+    private ISysArgumentService sysArgumentService;
 
     @PostConstruct
     public void init() {
@@ -168,7 +173,8 @@ public class MapServiceImpl implements IMapService {
 
         // 查询数据库
         log.info("从数据库中获取数据");
-        String ids = "35, 108, 236, 122, 234, 109, 113, 203, 289, 288"; // 热门城市 ids 北京、上海、深圳、杭州、广州、南京、苏州、武汉、成都、重庆
+        // String ids = "35, 108, 236, 122, 234, 109, 113, 203, 289, 288"; // 热门城市 ids 北京、上海、深圳、杭州、广州、南京、苏州、武汉、成都、重庆
+        String ids = sysArgumentService.getByConfigKey(MapConstants.CACHE_MAP_HOT_CITY).getValue();
         List<Long> idList = new ArrayList<>();
         for (String id : ids.split(", ")) {
             idList.add(Long.valueOf(id));
