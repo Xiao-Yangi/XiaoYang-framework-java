@@ -19,6 +19,9 @@ import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * 系统参数表 服务实现类
  * @author xiaoyang
@@ -121,5 +124,23 @@ public class SysArgumentServiceImpl implements ISysArgumentService {
             return argumentDTO;
         }
         return null;
+    }
+
+    /**
+     * 根据参数键名列表获取参数
+     * @param configKeys
+     * @return
+     */
+    @Override
+    public List<ArgumentDTO> getByConfigKeys(List<String> configKeys) {
+        List<ArgumentDTO> result = new ArrayList<>();
+        List<SysArgument> sysArguments = sysArgumentMapper.selectList(new LambdaQueryWrapper<SysArgument>()
+                .in(SysArgument::getConfigKey, configKeys));
+//        if (!sysArguments.isEmpty()) {
+//            result = BeanCopyUtil.copyListProperties(sysArguments, ArgumentDTO::new);
+//            return result;
+//        }
+        result = BeanCopyUtil.copyListProperties(sysArguments, ArgumentDTO::new);
+        return result;
     }
 }

@@ -9,6 +9,8 @@ import com.xiaoyang.adminservice.config.domain.entity.SysArgument;
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.xiaoyang.commondomain.domain.vo.BasePageVO;
 
+import java.util.List;
+
 /**
  * 系统参数表 服务类
  * @author xiaoyang
@@ -38,4 +40,11 @@ public interface ISysArgumentService {
     Long edit(ArgumentEditReqDTO argumentEditReqDTO);
 
     ArgumentDTO getByConfigKey(String configKey);
+
+    /**
+     * 根据键名列表获取参数列表
+     * @param configKeys
+     * @return
+     */
+    List<ArgumentDTO> getByConfigKeys(List<String> configKeys);
 }

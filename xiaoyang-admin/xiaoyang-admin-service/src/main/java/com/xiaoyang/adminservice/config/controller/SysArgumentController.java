@@ -14,6 +14,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 /**
  * 系统参数相关接口
  * @author xiaoyang
@@ -69,5 +71,16 @@ public class SysArgumentController implements ArgumentFeignClient {
     public ArgumentDTO getByConfigKey(String configKey) {
         log.info("请求参数{}", configKey);
         return sysArgumentService.getByConfigKey(configKey);
+    }
+
+    /**
+     * 根据键名列表获取参数列表
+     * @param configKeys
+     * @return
+     */
+    @Override
+    public List<ArgumentDTO> getByConfigKeys(List<String> configKeys) {
+        log.info("请求参数{}", configKeys);
+        return sysArgumentService.getByConfigKeys(configKeys);
     }
 }
