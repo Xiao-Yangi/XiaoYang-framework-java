@@ -3,6 +3,7 @@ package com.xiaoyang.adminservice.config.service.impl;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.xiaoyang.adminapi.config.domain.dto.ArgumentAddReqDTO;
+import com.xiaoyang.adminapi.config.domain.dto.ArgumentDTO;
 import com.xiaoyang.adminapi.config.domain.dto.ArgumentEditReqDTO;
 import com.xiaoyang.adminapi.config.domain.dto.ArgumentListReqDTO;
 import com.xiaoyang.adminapi.config.domain.vo.ArgumentVO;
@@ -103,5 +104,22 @@ public class SysArgumentServiceImpl implements ISysArgumentService {
         sysArgumentMapper.updateById(sysArgument);
 
         return sysArgument.getId();
+    }
+
+    /**
+     * 根据参数键名获取参数
+     * @param configKey
+     * @return
+     */
+    @Override
+    public ArgumentDTO getByConfigKey(String configKey) {
+        ArgumentDTO argumentDTO = new ArgumentDTO();
+        SysArgument sysArgument = sysArgumentMapper.selectOne(new LambdaQueryWrapper<SysArgument>()
+                .eq(SysArgument::getConfigKey, configKey));
+        if (sysArgument != null) {
+            BeanCopyUtil.copyProperties(sysArgument, argumentDTO);
+            return argumentDTO;
+        }
+        return null;
     }
 }

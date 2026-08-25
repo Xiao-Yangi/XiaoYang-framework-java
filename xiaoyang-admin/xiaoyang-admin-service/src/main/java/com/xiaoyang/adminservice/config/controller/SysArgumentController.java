@@ -1,9 +1,11 @@
 package com.xiaoyang.adminservice.config.controller;
 
 import com.xiaoyang.adminapi.config.domain.dto.ArgumentAddReqDTO;
+import com.xiaoyang.adminapi.config.domain.dto.ArgumentDTO;
 import com.xiaoyang.adminapi.config.domain.dto.ArgumentEditReqDTO;
 import com.xiaoyang.adminapi.config.domain.dto.ArgumentListReqDTO;
 import com.xiaoyang.adminapi.config.domain.vo.ArgumentVO;
+import com.xiaoyang.adminapi.config.feign.ArgumentFeignClient;
 import com.xiaoyang.adminservice.config.service.ISysArgumentService;
 import com.xiaoyang.commondomain.domain.R;
 import com.xiaoyang.commondomain.domain.vo.BasePageVO;
@@ -20,7 +22,7 @@ import org.springframework.web.bind.annotation.*;
 @Slf4j
 @RestController
 @RequestMapping("/argument")
-public class SysArgumentController {
+public class SysArgumentController implements ArgumentFeignClient {
 
     @Autowired
     private ISysArgumentService sysArgumentService;
@@ -56,5 +58,16 @@ public class SysArgumentController {
     public R<Long> edit(@RequestBody @Validated ArgumentEditReqDTO argumentEditReqDTO) {
         log.info("请求参数{}", argumentEditReqDTO);
         return R.ok(sysArgumentService.edit(argumentEditReqDTO));
+    }
+
+    /**
+     * 根据键名获取参数
+     * @param configKey
+     * @return
+     */
+    @Override
+    public ArgumentDTO getByConfigKey(String configKey) {
+        log.info("请求参数{}", configKey);
+        return sysArgumentService.getByConfigKey(configKey);
     }
 }
