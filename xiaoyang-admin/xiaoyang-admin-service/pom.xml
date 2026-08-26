@@ -97,6 +97,12 @@
             <artifactId>xiaoyang-common-mybatisplus</artifactId>
             <version>${xiaoyang-common-mybatisplus.version}</version>
         </dependency>
+
+        <dependency>
+            <groupId>com.xiaoyang</groupId>
+            <artifactId>xiaoyang-common-security</artifactId>
+            <version>${xiaoyang-common-security.version}</version>
+        </dependency>
     </dependencies>
 
     <build>
