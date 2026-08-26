@@ -3,6 +3,7 @@ package com.xiaoyang.adminservice.config.domain.entity;
 import com.baomidou.mybatisplus.annotation.TableName;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
+import com.xiaoyang.commoncore.domain.entity.BaseDO;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -14,13 +15,7 @@ import lombok.Setter;
 @Getter
 @Setter
 @TableName("sys_dictionary_type")
-public class SysDictionaryType {
-
-    /**
-     * 自增主键
-     */
-    @TableId(value = "id", type = IdType.AUTO)
-    private Long id;
+public class SysDictionaryType extends BaseDO {
 
     /**
      * 字典类型键

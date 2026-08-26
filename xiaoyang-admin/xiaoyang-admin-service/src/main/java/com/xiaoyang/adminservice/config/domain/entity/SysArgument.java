@@ -4,6 +4,8 @@ import com.baomidou.mybatisplus.annotation.TableName;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
 import java.io.Serializable;
+
+import com.xiaoyang.commoncore.domain.entity.BaseDO;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.experimental.Accessors;
@@ -15,13 +17,7 @@ import lombok.experimental.Accessors;
  */
 @Data
 @TableName("sys_argument")
-public class SysArgument {
-
-    /**
-     * 自增主键
-     */
-    @TableId(value = "id", type = IdType.AUTO)
-    private Long id;
+public class SysArgument extends BaseDO {
 
     /**
      * 参数名称
