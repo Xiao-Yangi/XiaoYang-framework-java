@@ -96,6 +96,8 @@ public enum ResultCode {
 
     URL_NOT_FOUND(404001, "url未找到"),
 
+    USER_NOT_FOUND(404002, "用户不存在"),
+
     //405
 
     /**
@@ -155,6 +157,8 @@ public enum ResultCode {
      * 地图区划特性未开启
      */
     MAP_REGION_NOT_ENABLED(500009, "地图区划特性未开启,开启方式参考使用手册"),
+
+    PASSWORD_ERROR(500010, "密码错误"),
 
 
     //---------------------枚举占位

@@ -2,6 +2,7 @@ package com.xiaoyang.commoncore.utils;
 
 import cn.hutool.crypto.SecureUtil;
 import cn.hutool.crypto.digest.DigestUtil;
+import com.xiaoyang.commondomain.exception.ServiceException;
 import org.apache.commons.lang3.StringUtils;
 
 import java.nio.charset.StandardCharsets;
@@ -20,9 +21,14 @@ public class AESUtil {
      * @return
      */
     public static String encryptHex(String data) {
-        if (StringUtils.isNotEmpty(data)) {
-            return SecureUtil.aes(KEYS).encryptHex(data);
+        try {
+            if (StringUtils.isNotEmpty(data)) {
+                return SecureUtil.aes(KEYS).encryptHex(data);
+            }
+        } catch (Exception e) {
+            throw new ServiceException("加密失败");
         }
+
         return null;
     }
 
@@ -32,9 +38,14 @@ public class AESUtil {
      * @return
      */
     public static String decryptStr(String data) {
-        if (StringUtils.isNotEmpty(data)) {
-            return SecureUtil.aes(KEYS).decryptStr(data);
+        try {
+            if (StringUtils.isNotEmpty(data)) {
+                return SecureUtil.aes(KEYS).decryptStr(data);
+            }
+        } catch (Exception e) {
+            throw new ServiceException("解密失败");
         }
+
         return null;
     }
 
@@ -49,6 +60,6 @@ public class AESUtil {
         String password = "123456";
         String s2 = encryptHex(password);
         System.out.println(s2); // 加密传输
-        System.out.println(DigestUtil.sha256Hex(s2)); // 加密存储
+        System.out.println(DigestUtil.sha256Hex(password)); // 加密存储
     }
 }
