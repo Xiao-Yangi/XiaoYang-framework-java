@@ -2,17 +2,16 @@ package com.xiaoyang.adminservice.user.service.impl;
 
 import cn.hutool.crypto.digest.DigestUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.xiaoyang.adminapi.config.domain.dto.DictionaryDataDTO;
-import com.xiaoyang.adminservice.config.service.ISysArgumentService;
 import com.xiaoyang.adminservice.config.service.ISysDictionaryTypeService;
 import com.xiaoyang.adminservice.user.domain.dto.PasswordLoginDTO;
 import com.xiaoyang.adminservice.user.domain.dto.UserDTO;
+import com.xiaoyang.adminservice.user.domain.dto.UserListReqDTO;
 import com.xiaoyang.adminservice.user.domain.entity.User;
 import com.xiaoyang.adminservice.user.mapper.UserMapper;
 import com.xiaoyang.adminservice.user.service.IUserService;
 import com.xiaoyang.commoncore.utils.AESUtil;
+import com.xiaoyang.commoncore.utils.BeanCopyUtil;
 import com.xiaoyang.commondomain.constants.CommonConstants;
-import com.xiaoyang.commondomain.domain.R;
 import com.xiaoyang.commondomain.domain.ResultCode;
 import com.xiaoyang.commondomain.exception.ServiceException;
 import com.xiaoyang.commonsecurity.domain.dto.LoginUserDTO;
@@ -22,6 +21,9 @@ import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * 管理端⼈员表 服务实现类
@@ -127,5 +129,30 @@ public class UserServiceImpl implements IUserService {
         }
 
         return user.getId();
+    }
+
+    /**
+     * 获取用户列表
+     * @param userListReqDTO
+     * @return
+     */
+    @Override
+    public List<UserDTO> getUserList(UserListReqDTO userListReqDTO) {
+        User userEntity = new User();
+        userEntity.setId(userListReqDTO.getUserId());
+        userEntity.setPhoneNumber(AESUtil.encryptHex(userListReqDTO.getPhoneNumber()));
+        userEntity.setStatus(userListReqDTO.getStatus());
+
+        List<User> list = userMapper.selectUserList(userEntity);
+        List<UserDTO> userDTOList = new ArrayList<>();
+
+        for (User user : list) {
+            UserDTO userDTO = new UserDTO();
+            BeanCopyUtil.copyProperties(user, userDTO);
+            userDTO.setUserId(user.getId());
+            userDTO.setPhoneNumber(AESUtil.decryptStr(user.getPhoneNumber()));
+            userDTOList.add(userDTO);
+        }
+        return userDTOList;
     }
 }

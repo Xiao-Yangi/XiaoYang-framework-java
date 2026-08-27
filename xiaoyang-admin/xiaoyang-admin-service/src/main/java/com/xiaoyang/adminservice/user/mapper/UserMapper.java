@@ -4,6 +4,8 @@ import com.xiaoyang.adminservice.user.domain.entity.User;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import org.apache.ibatis.annotations.Mapper;
 
+import java.util.List;
+
 /**
  * 管理端⼈员表 Mapper 接口
  * @author xiaoyang
@@ -12,4 +14,5 @@ import org.apache.ibatis.annotations.Mapper;
 @Mapper
 public interface UserMapper extends BaseMapper<User> {
 
+    List<User> selectUserList(User user);
 }

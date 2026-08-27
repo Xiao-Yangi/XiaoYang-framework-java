@@ -2,7 +2,10 @@ package com.xiaoyang.adminservice.user.service;
 
 import com.xiaoyang.adminservice.user.domain.dto.PasswordLoginDTO;
 import com.xiaoyang.adminservice.user.domain.dto.UserDTO;
+import com.xiaoyang.adminservice.user.domain.dto.UserListReqDTO;
 import com.xiaoyang.commonsecurity.domain.dto.TokenDTO;
+
+import java.util.List;
 
 /**
  * 管理端⼈员表 服务类
@@ -24,4 +27,11 @@ public interface IUserService {
      * @return
      */
     Long addOrEditUser(UserDTO userDTO);
+
+    /**
+     * 获取用户列表
+     * @param userListReqDTO
+     * @return
+     */
+    List<UserDTO> getUserList(UserListReqDTO userListReqDTO);
 }

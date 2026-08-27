@@ -2,6 +2,8 @@ package com.xiaoyang.adminservice.user.controller;
 
 import com.xiaoyang.adminservice.user.domain.dto.PasswordLoginDTO;
 import com.xiaoyang.adminservice.user.domain.dto.UserDTO;
+import com.xiaoyang.adminservice.user.domain.dto.UserListReqDTO;
+import com.xiaoyang.adminservice.user.domain.vo.UserVO;
 import com.xiaoyang.commondomain.domain.vo.TokenVO;
 import com.xiaoyang.adminservice.user.service.IUserService;
 import com.xiaoyang.commoncore.utils.BeanCopyUtil;
@@ -14,6 +16,9 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * 用户服务相关接口
@@ -52,5 +57,23 @@ public class UserController {
     @PostMapping("/add_enit")
     public R<Long> addOrEditUser(@RequestBody @Validated UserDTO userDTO) {
         return R.ok(userService.addOrEditUser(userDTO));
+    }
+
+    /**
+     * 获取用户列表
+     * @param userListReqDTO
+     * @return
+     */
+    @PostMapping("list")
+    public R<List<UserVO>> getUserList(@RequestBody UserListReqDTO userListReqDTO) {
+        List<UserDTO> userDTOList = userService.getUserList(userListReqDTO);
+        List<UserVO> result = new ArrayList<>();
+        for (UserDTO userDTO : userDTOList) {
+            UserVO userVO = new UserVO();
+            BeanCopyUtil.copyProperties(userDTO, userVO);
+            userVO.setId(userDTO.getUserId());
+            result.add(userVO);
+        }
+        return R.ok(result);
     }
 }
