@@ -54,6 +54,18 @@
             <artifactId>xiaoyang-common-core</artifactId>
             <version>${xiaoyang-common-core.version}</version>
         </dependency>
+
+        <dependency>
+            <groupId>com.xiaoyang</groupId>
+            <artifactId>xiaoyang-common-security</artifactId>
+            <version>${xiaoyang-common-security.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>com.xiaoyang</groupId>
+            <artifactId>xiaoyang-common-redis</artifactId>
+            <version>${xiaoyang-common-redis.version}</version>
+        </dependency>
     </dependencies>
 
     <build>

@@ -3,6 +3,9 @@ spring:
     name: xiaoyang-gateway
   profiles:
     active: ${RUN_ENV:dev}
+  main:
+    web-application-type: reactive
+    allow-bean-definition-overriding: true
   cloud:
     nacos:
       discovery:
@@ -16,6 +19,10 @@ spring:
         namespace: frameworkjava-${RUN_ENV:dev}
         server-addr: ${NACOS_ADDR:127.0.0.1:8848}
         file-extension: yaml
+        # 共享配置
+        shared-configs:
+          - data-id: share-common-${spring.profiles.active}.${spring.cloud.nacos.config.file-extension}
+          - data-id: share-redis-${spring.profiles.active}.${spring.cloud.nacos.config.file-extension}
 
 logging:
   pattern:
