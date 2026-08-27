@@ -16,4 +16,12 @@ public class CommonConstants {
 
     // 空字符串
     public final static String EMPTY_STR = "";
+
+    // 用户状态-禁用
+    public final static String USER_STATUS_DISABLE = "disable";
+
+    // 用户状态-启用
+    public final static String USER_STATUS_ENABLE = "enable";
+
+    public final static String USER_FROM_SYS = "sys";
 }

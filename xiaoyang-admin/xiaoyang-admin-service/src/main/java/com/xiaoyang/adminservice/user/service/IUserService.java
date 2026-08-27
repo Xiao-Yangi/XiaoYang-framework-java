@@ -1,6 +1,7 @@
 package com.xiaoyang.adminservice.user.service;
 
 import com.xiaoyang.adminservice.user.domain.dto.PasswordLoginDTO;
+import com.xiaoyang.adminservice.user.domain.dto.UserDTO;
 import com.xiaoyang.commonsecurity.domain.dto.TokenDTO;
 
 /**
@@ -16,4 +17,11 @@ public interface IUserService {
      * @return
      */
     TokenDTO login(PasswordLoginDTO loginDTO);
+
+    /**
+     * 添加或编辑用户
+     * @param userDTO
+     * @return
+     */
+    Long addOrEditUser(UserDTO userDTO);
 }

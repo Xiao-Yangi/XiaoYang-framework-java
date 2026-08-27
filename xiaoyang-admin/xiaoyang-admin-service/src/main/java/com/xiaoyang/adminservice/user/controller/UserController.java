@@ -1,6 +1,7 @@
 package com.xiaoyang.adminservice.user.controller;
 
 import com.xiaoyang.adminservice.user.domain.dto.PasswordLoginDTO;
+import com.xiaoyang.adminservice.user.domain.dto.UserDTO;
 import com.xiaoyang.commondomain.domain.vo.TokenVO;
 import com.xiaoyang.adminservice.user.service.IUserService;
 import com.xiaoyang.commoncore.utils.BeanCopyUtil;
@@ -40,5 +41,16 @@ public class UserController {
         BeanCopyUtil.copyProperties(tokenDTO, tokenVO);
 
         return R.ok(tokenVO);
+    }
+
+    /**
+     * 添加或编辑用户
+     * 超级管理员操作
+     * @param userDTO
+     * @return
+     */
+    @PostMapping("/add_enit")
+    public R<Long> addOrEditUser(@RequestBody @Validated UserDTO userDTO) {
+        return R.ok(userService.addOrEditUser(userDTO));
     }
 }

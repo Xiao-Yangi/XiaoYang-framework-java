@@ -47,7 +47,7 @@ public class SysArgumentServiceImpl implements ISysArgumentService {
                 .eq(SysArgument::getName, argumentAddReqDTO.getName()));
         if (sysArgument != null) {
             // 参数已存在
-            throw new ServiceException(ResultCode.ERROR.getCode(), "参数已存在");
+            throw new ServiceException("参数已存在", ResultCode.ERROR.getCode());
         }
 
         sysArgument = new SysArgument();
@@ -94,13 +94,13 @@ public class SysArgumentServiceImpl implements ISysArgumentService {
         SysArgument sysArgument = sysArgumentMapper.selectOne(new LambdaQueryWrapper<SysArgument>()
                 .eq(SysArgument::getConfigKey, argumentEditReqDTO.getConfigKey())); // 根据参数键名查询
         if (sysArgument == null) {
-            throw new ServiceException(ResultCode.ERROR.getCode(), "参数不存在");
+            throw new ServiceException("参数不存在", ResultCode.ERROR.getCode());
         }
 
         if (sysArgumentMapper.selectOne(new LambdaQueryWrapper<SysArgument>()
                 .eq(SysArgument::getName, argumentEditReqDTO.getName())
                 .ne(SysArgument::getConfigKey, argumentEditReqDTO.getConfigKey())) != null) {
-            throw new ServiceException(ResultCode.ERROR.getCode(), "参数已冲突");
+            throw new ServiceException("参数已冲突", ResultCode.ERROR.getCode());
         }
 
         BeanCopyUtil.copyProperties(argumentEditReqDTO, sysArgument);

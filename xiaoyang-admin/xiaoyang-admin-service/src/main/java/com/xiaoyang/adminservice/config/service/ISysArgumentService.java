@@ -39,6 +39,11 @@ public interface ISysArgumentService {
      */
     Long edit(ArgumentEditReqDTO argumentEditReqDTO);
 
+    /**
+     * 根据键名获取参数
+     * @param configKey
+     * @return
+     */
     ArgumentDTO getByConfigKey(String configKey);
 
     /**

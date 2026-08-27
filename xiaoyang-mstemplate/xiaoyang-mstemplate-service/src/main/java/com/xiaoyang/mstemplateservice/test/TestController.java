@@ -40,7 +40,7 @@ public class TestController {
         } else if (id == 0) {
             throw new ServiceException("id不能等于0");
         } else if (id == 1) {
-            throw new ServiceException(ResultCode.SEND_MSG_OVERLIMIT.getCode(), "id不能等于1");
+            throw new ServiceException("id不能等于1", ResultCode.SEND_MSG_OVERLIMIT.getCode());
         }
 
         return R.ok();

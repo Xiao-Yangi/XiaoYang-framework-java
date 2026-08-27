@@ -282,6 +282,9 @@ public class SysDictionaryTypeServiceImpl implements ISysDictionaryTypeService {
     public DictionaryDataDTO selectDictDataByKey(String dataKey) {
         SysDictionaryData sysDictionaryData = sysDictionaryDataMapper.selectOne(new LambdaQueryWrapper<SysDictionaryData>()
                 .eq(SysDictionaryData::getDataKey, dataKey));
+        if (null == sysDictionaryData) {
+            return null;
+        }
         DictionaryDataDTO result = new DictionaryDataDTO();
         BeanCopyUtil.copyProperties(sysDictionaryData, result);
 
