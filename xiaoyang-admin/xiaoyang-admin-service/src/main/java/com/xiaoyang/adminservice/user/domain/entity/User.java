@@ -9,7 +9,7 @@ import com.xiaoyang.commoncore.domain.entity.BaseDO;
 import lombok.Data;
 
 /**
- * 管理端⼈员表
+ * 管理端人员表
  * @author xiaoyang
  * @since 2026-08-26
  */

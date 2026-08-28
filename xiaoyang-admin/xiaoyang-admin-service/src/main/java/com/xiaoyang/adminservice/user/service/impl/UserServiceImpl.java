@@ -6,6 +6,7 @@ import com.xiaoyang.adminservice.config.service.ISysDictionaryTypeService;
 import com.xiaoyang.adminservice.user.domain.dto.PasswordLoginDTO;
 import com.xiaoyang.adminservice.user.domain.dto.UserDTO;
 import com.xiaoyang.adminservice.user.domain.dto.UserListReqDTO;
+import com.xiaoyang.adminservice.user.domain.dto.UserLoginDTO;
 import com.xiaoyang.adminservice.user.domain.entity.User;
 import com.xiaoyang.adminservice.user.mapper.UserMapper;
 import com.xiaoyang.adminservice.user.service.IUserService;
@@ -154,5 +155,28 @@ public class UserServiceImpl implements IUserService {
             userDTOList.add(userDTO);
         }
         return userDTOList;
+    }
+
+    /**
+     * 获取当前登录用户
+     * @return
+     */
+    @Override
+    public UserLoginDTO getLoginUser() {
+        LoginUserDTO loginUser = tokenService.getLoginUser();
+        if (null == loginUser && loginUser.getUserId() == null) {
+            throw new ServiceException("用户token有误！", ResultCode.INVALID_PARA.getCode());
+        }
+
+        User user = userMapper.selectById(loginUser.getUserId());
+        if (null == user) {
+            throw new ServiceException("用户不存在！", ResultCode.INVALID_PARA.getCode());
+        }
+
+        UserLoginDTO userLoginDTO = new UserLoginDTO();
+        BeanCopyUtil.copyProperties(loginUser, userLoginDTO);
+        BeanCopyUtil.copyProperties(user, userLoginDTO);
+
+        return userLoginDTO;
     }
 }

@@ -3,6 +3,8 @@ package com.xiaoyang.adminservice.user.controller;
 import com.xiaoyang.adminservice.user.domain.dto.PasswordLoginDTO;
 import com.xiaoyang.adminservice.user.domain.dto.UserDTO;
 import com.xiaoyang.adminservice.user.domain.dto.UserListReqDTO;
+import com.xiaoyang.adminservice.user.domain.dto.UserLoginDTO;
+import com.xiaoyang.adminservice.user.domain.vo.UserLoginVO;
 import com.xiaoyang.adminservice.user.domain.vo.UserVO;
 import com.xiaoyang.commondomain.domain.vo.TokenVO;
 import com.xiaoyang.adminservice.user.service.IUserService;
@@ -12,10 +14,7 @@ import com.xiaoyang.commonsecurity.domain.dto.TokenDTO;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -74,6 +73,18 @@ public class UserController {
             userVO.setId(userDTO.getUserId());
             result.add(userVO);
         }
+        return R.ok(result);
+    }
+
+    /**
+     * 获取当前登录用户信息
+     * @return
+     */
+    @GetMapping("/login_info/get")
+    public R<UserLoginVO> getLoginUser() {
+        UserLoginDTO userLoginDTO = userService.getLoginUser();
+        UserLoginVO result = new UserLoginVO();
+        BeanCopyUtil.copyProperties(userLoginDTO, result);
         return R.ok(result);
     }
 }

@@ -3,6 +3,7 @@ package com.xiaoyang.adminservice.user.service;
 import com.xiaoyang.adminservice.user.domain.dto.PasswordLoginDTO;
 import com.xiaoyang.adminservice.user.domain.dto.UserDTO;
 import com.xiaoyang.adminservice.user.domain.dto.UserListReqDTO;
+import com.xiaoyang.adminservice.user.domain.dto.UserLoginDTO;
 import com.xiaoyang.commonsecurity.domain.dto.TokenDTO;
 
 import java.util.List;
@@ -34,4 +35,10 @@ public interface IUserService {
      * @return
      */
     List<UserDTO> getUserList(UserListReqDTO userListReqDTO);
+
+    /**
+     * 获取当前登录用户信息
+     * @return
+     */
+    UserLoginDTO getLoginUser();
 }
