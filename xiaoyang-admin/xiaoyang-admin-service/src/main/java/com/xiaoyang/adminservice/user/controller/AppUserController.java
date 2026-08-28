@@ -1,15 +1,16 @@
 package com.xiaoyang.adminservice.user.controller;
 
 import com.xiaoyang.adminapi.appuser.domain.dto.AppUserDTO;
+import com.xiaoyang.adminapi.appuser.domain.dto.AppUserListReqDTO;
 import com.xiaoyang.adminapi.appuser.domain.dto.UserEditReqDTO;
 import com.xiaoyang.adminapi.appuser.domain.vo.AppUserVO;
 import com.xiaoyang.adminapi.appuser.feign.AppUserFeignClient;
 import com.xiaoyang.adminservice.user.service.IAppUserService;
 import com.xiaoyang.commoncore.utils.BeanCopyUtil;
 import com.xiaoyang.commondomain.domain.R;
+import com.xiaoyang.commondomain.domain.vo.BasePageVO;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 /**
  * C端用户相关接口
@@ -60,5 +61,18 @@ public class AppUserController implements AppUserFeignClient {
     public R<Void> edit(UserEditReqDTO userEditReqDTO) {
         appUserService.edit(userEditReqDTO);
         return R.ok();
+    }
+
+    /**
+     * 查询用户列表
+     * @param appUserListReqDTO
+     * @return
+     */
+    @GetMapping("/list/search")
+    public R<BasePageVO<AppUserVO>> list(AppUserListReqDTO appUserListReqDTO) {
+        BasePageVO<AppUserVO> result = new BasePageVO<>();
+        BasePageVO<AppUserDTO> appUserDTOBasePageVO = appUserService.list(appUserListReqDTO);
+        BeanCopyUtil.copyProperties(appUserDTOBasePageVO, result);
+        return R.ok(result);
     }
 }

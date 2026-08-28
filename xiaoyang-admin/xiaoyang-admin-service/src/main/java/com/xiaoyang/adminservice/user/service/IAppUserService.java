@@ -1,7 +1,9 @@
 package com.xiaoyang.adminservice.user.service;
 
 import com.xiaoyang.adminapi.appuser.domain.dto.AppUserDTO;
+import com.xiaoyang.adminapi.appuser.domain.dto.AppUserListReqDTO;
 import com.xiaoyang.adminapi.appuser.domain.dto.UserEditReqDTO;
+import com.xiaoyang.commondomain.domain.vo.BasePageVO;
 
 /**
  * c端用户相关接口
@@ -29,4 +31,11 @@ public interface IAppUserService {
      * @param userEditReqDTO
      */
     void edit(UserEditReqDTO userEditReqDTO);
+
+    /**
+     * 查询用户列表
+     * @param appUserListReqDTO
+     * @return
+     */
+    BasePageVO<AppUserDTO> list(AppUserListReqDTO appUserListReqDTO);
 }

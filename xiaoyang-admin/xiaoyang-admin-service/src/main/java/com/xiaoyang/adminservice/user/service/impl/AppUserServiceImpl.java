@@ -2,14 +2,18 @@ package com.xiaoyang.adminservice.user.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.xiaoyang.adminapi.appuser.domain.dto.AppUserDTO;
+import com.xiaoyang.adminapi.appuser.domain.dto.AppUserListReqDTO;
 import com.xiaoyang.adminapi.appuser.domain.dto.UserEditReqDTO;
 import com.xiaoyang.adminservice.user.config.RabbitConfig;
 import com.xiaoyang.adminservice.user.domain.entity.AppUser;
 import com.xiaoyang.adminservice.user.mapper.AppUserMapper;
 import com.xiaoyang.adminservice.user.service.IAppUserService;
+import com.xiaoyang.commoncore.domain.dto.BasePageDTO;
 import com.xiaoyang.commoncore.utils.AESUtil;
 import com.xiaoyang.commoncore.utils.BeanCopyUtil;
 import com.xiaoyang.commondomain.domain.ResultCode;
+import com.xiaoyang.commondomain.domain.dto.BasePageReqDTO;
+import com.xiaoyang.commondomain.domain.vo.BasePageVO;
 import com.xiaoyang.commondomain.exception.ServiceException;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
@@ -18,6 +22,12 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.cloud.context.config.annotation.RefreshScope;
 import org.springframework.stereotype.Component;
+import org.springframework.util.CollectionUtils;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * c端用户相关操作实现类
@@ -113,5 +123,49 @@ public class AppUserServiceImpl implements IAppUserService {
         } catch (Exception e) {
             log.error("发送广播消息失败：{}", userDTO.getUserId(), e);
         }
+    }
+
+    /**
+     * 查询用户列表
+     * @param appUserListReqDTO
+     * @return
+     */
+    @Override
+    public BasePageVO<AppUserDTO> list(AppUserListReqDTO appUserListReqDTO) {
+        AppUserListReqDTO reqDTO = new AppUserListReqDTO();
+        BeanCopyUtil.copyProperties(appUserListReqDTO, reqDTO);
+        reqDTO.setPhoneNumber(AESUtil.encryptHex(appUserListReqDTO.getPhoneNumber()));
+        BasePageVO<AppUserDTO> result = new BasePageVO<>();
+
+        Long totals = appUserMapper.selectTotals(reqDTO);
+        if (totals == 0) {
+            log.info("查询用户列表为空：{}", appUserListReqDTO);
+            result.setTotals(0);
+            result.setTotalPages(0);
+            result.setList(new ArrayList<>());
+            return result;
+        }
+
+        List<AppUser> appUserList = appUserMapper.selectPage(reqDTO);
+        result.setTotals(totals.intValue());
+        result.setTotalPages(BasePageDTO.calculateTotalPages(totals, appUserListReqDTO.getPageSize()));
+        // 超页
+        if (CollectionUtils.isEmpty(appUserList)) {
+            log.info("超出查询⼈员列表范围，totals:{}, totalPages:{}, pageNo:{}, pageSize:{}",
+                    result.getTotals(), result.getTotalPages(), reqDTO.getPageNo(), reqDTO.getPageSize());
+            result.setList(Arrays.asList());
+            return result;
+        }
+
+        result.setList(appUserList.stream()
+                .map(appUser -> {
+                    AppUserDTO userDTO = new AppUserDTO();
+                    BeanCopyUtil.copyProperties(appUser, userDTO);
+                    userDTO.setUserId(appUser.getId());
+                    userDTO.setPhoneNumber(AESUtil.decryptStr(appUser.getPhoneNumber()));
+                    return userDTO;
+        }).collect(Collectors.toList()));
+
+        return result;
     }
 }
