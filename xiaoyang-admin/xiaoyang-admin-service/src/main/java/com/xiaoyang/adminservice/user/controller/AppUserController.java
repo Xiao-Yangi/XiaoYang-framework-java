@@ -1,9 +1,9 @@
 package com.xiaoyang.adminservice.user.controller;
 
 import com.xiaoyang.adminapi.appuser.domain.dto.AppUserDTO;
+import com.xiaoyang.adminapi.appuser.domain.dto.UserEditReqDTO;
 import com.xiaoyang.adminapi.appuser.domain.vo.AppUserVO;
 import com.xiaoyang.adminapi.appuser.feign.AppUserFeignClient;
-import com.xiaoyang.adminservice.user.domain.entity.AppUser;
 import com.xiaoyang.adminservice.user.service.IAppUserService;
 import com.xiaoyang.commoncore.utils.BeanCopyUtil;
 import com.xiaoyang.commondomain.domain.R;
@@ -49,5 +49,16 @@ public class AppUserController implements AppUserFeignClient {
 
         BeanCopyUtil.copyProperties(appUserDTO, result);
         return R.ok(result);
+    }
+
+    /**
+     * 编辑用户
+     * @param userEditReqDTO
+     * @return
+     */
+    @Override
+    public R<Void> edit(UserEditReqDTO userEditReqDTO) {
+        appUserService.edit(userEditReqDTO);
+        return R.ok();
     }
 }

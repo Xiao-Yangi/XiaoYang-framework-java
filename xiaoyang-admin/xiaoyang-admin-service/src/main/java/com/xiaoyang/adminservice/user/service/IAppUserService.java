@@ -1,6 +1,7 @@
 package com.xiaoyang.adminservice.user.service;
 
 import com.xiaoyang.adminapi.appuser.domain.dto.AppUserDTO;
+import com.xiaoyang.adminapi.appuser.domain.dto.UserEditReqDTO;
 
 /**
  * c端用户相关接口
@@ -22,4 +23,10 @@ public interface IAppUserService {
      * @return
      */
     AppUserDTO findByOpenId(String openId);
+
+    /**
+     * 编辑用户
+     * @param userEditReqDTO
+     */
+    void edit(UserEditReqDTO userEditReqDTO);
 }

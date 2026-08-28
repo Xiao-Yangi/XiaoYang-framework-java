@@ -1,10 +1,12 @@
 package com.xiaoyang.portalservice.user.service.impl;
 
+import com.xiaoyang.adminapi.appuser.domain.dto.UserEditReqDTO;
 import com.xiaoyang.adminapi.appuser.domain.vo.AppUserVO;
 import com.xiaoyang.adminapi.appuser.feign.AppUserFeignClient;
 import com.xiaoyang.commondomain.constants.CommonConstants;
 import com.xiaoyang.commondomain.domain.R;
 import com.xiaoyang.commondomain.domain.ResultCode;
+import com.xiaoyang.commondomain.exception.ServiceException;
 import com.xiaoyang.commonsecurity.domain.dto.LoginUserDTO;
 import com.xiaoyang.commonsecurity.domain.dto.TokenDTO;
 import com.xiaoyang.commonsecurity.service.TokenService;
@@ -44,6 +46,18 @@ public class UserServiceImpl implements IUserService {
         loginUserDTO.setUserFrom(CommonConstants.USER_FROM_APP);
 
         return tokenService.createToken(loginUserDTO);
+    }
+
+    /**
+     * 编辑用户
+     * @param userEditReqDTO
+     */
+    @Override
+    public void edit(UserEditReqDTO userEditReqDTO) {
+        R<Void> result = appUserFeignClient.edit(userEditReqDTO);
+        if (null == result || result.getCode() != ResultCode.SUCCESS.getCode()) {
+            throw new ServiceException("编辑用户失败");
+        }
     }
 
     /**

@@ -1,11 +1,11 @@
 package com.xiaoyang.adminapi.appuser.feign;
 
+import com.xiaoyang.adminapi.appuser.domain.dto.UserEditReqDTO;
 import com.xiaoyang.adminapi.appuser.domain.vo.AppUserVO;
 import com.xiaoyang.commondomain.domain.R;
 import org.springframework.cloud.openfeign.FeignClient;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.*;
 
 /**
  * C端用户远程调用
@@ -28,4 +28,12 @@ public interface AppUserFeignClient {
      */
     @GetMapping("/open_id_find")
     R<AppUserVO> findByOpenId(@RequestParam String openId);
+
+    /**
+     * 编辑用户
+     * @param userEditReqDTO
+     * @return
+     */
+    @PutMapping("/edit")
+    R<Void> edit(@RequestBody @Validated UserEditReqDTO userEditReqDTO);
 }
