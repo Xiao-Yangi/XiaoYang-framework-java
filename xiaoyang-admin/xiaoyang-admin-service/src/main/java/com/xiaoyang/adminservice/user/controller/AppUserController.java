@@ -1,0 +1,53 @@
+package com.xiaoyang.adminservice.user.controller;
+
+import com.xiaoyang.adminapi.appuser.domain.dto.AppUserDTO;
+import com.xiaoyang.adminapi.appuser.domain.vo.AppUserVO;
+import com.xiaoyang.adminapi.appuser.feign.AppUserFeignClient;
+import com.xiaoyang.adminservice.user.domain.entity.AppUser;
+import com.xiaoyang.adminservice.user.service.IAppUserService;
+import com.xiaoyang.commoncore.utils.BeanCopyUtil;
+import com.xiaoyang.commondomain.domain.R;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+/**
+ * C端用户相关接口
+ * @author xiaoyang
+ * @since 2026-08-28
+ */
+@RestController
+@RequestMapping("/app_user")
+public class AppUserController implements AppUserFeignClient {
+
+    @Autowired
+    private IAppUserService appUserService;
+
+    /**
+     * 根据openId注册用户
+     * @param openId
+     * @return
+     */
+    @Override
+    public R<AppUserVO> registerByOpenId(String openId) {
+        AppUserVO result = new AppUserVO();
+        AppUserDTO appUserDTO = appUserService.registerByOpenId(openId);
+        BeanCopyUtil.copyProperties(appUserDTO, result);
+        return R.ok(result);
+    }
+
+    /**
+     * 根据openId查询用户
+     * @param openId
+     * @return
+     */
+    @Override
+    public R<AppUserVO> findByOpenId(String openId) {
+        AppUserVO result = new AppUserVO();
+        AppUserDTO appUserDTO = appUserService.findByOpenId(openId);
+        if (appUserDTO == null) return null;
+
+        BeanCopyUtil.copyProperties(appUserDTO, result);
+        return R.ok(result);
+    }
+}

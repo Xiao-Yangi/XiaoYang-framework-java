@@ -25,6 +25,7 @@
         <!-- 文件服务 -->
         <module>xiaoyang-file</module>
         <module>xiaoyang-admin</module>
+        <module>xiaoyang-portal</module>
     </modules>
 
     <properties>

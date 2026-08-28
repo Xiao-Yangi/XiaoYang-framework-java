@@ -1,0 +1,87 @@
+package com.xiaoyang.portalservice.user.service.impl;
+
+import com.xiaoyang.adminapi.appuser.domain.vo.AppUserVO;
+import com.xiaoyang.adminapi.appuser.feign.AppUserFeignClient;
+import com.xiaoyang.commondomain.constants.CommonConstants;
+import com.xiaoyang.commondomain.domain.R;
+import com.xiaoyang.commondomain.domain.ResultCode;
+import com.xiaoyang.commonsecurity.domain.dto.LoginUserDTO;
+import com.xiaoyang.commonsecurity.domain.dto.TokenDTO;
+import com.xiaoyang.commonsecurity.service.TokenService;
+import com.xiaoyang.portalservice.user.domain.dto.LoginDTO;
+import com.xiaoyang.portalservice.user.domain.dto.WechatLoginDTO;
+import com.xiaoyang.portalservice.user.service.IUserService;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+@Slf4j
+@Service
+public class UserServiceImpl implements IUserService {
+
+    @Autowired
+    private AppUserFeignClient appUserFeignClient;
+
+    @Autowired
+    private TokenService tokenService;
+
+    /**
+     * 微信登录
+     * @param loginDTO
+     * @return
+     */
+    @Override
+    public TokenDTO login(LoginDTO loginDTO) {
+        LoginUserDTO loginUserDTO = new LoginUserDTO();
+
+        // 判断登录类型
+        if (loginDTO instanceof WechatLoginDTO wechatLoginDTO) {
+            // 微信登录
+            loginByWechat(wechatLoginDTO, loginUserDTO);
+        }
+
+        log.info("登录用户: {}", loginUserDTO);
+        loginUserDTO.setUserFrom(CommonConstants.USER_FROM_APP);
+
+        return tokenService.createToken(loginUserDTO);
+    }
+
+    /**
+     * 微信登录
+     * @param wechatLoginDTO
+     * @param loginUserDTO
+     */
+    private void loginByWechat(WechatLoginDTO wechatLoginDTO, LoginUserDTO loginUserDTO) {
+        log.info("微信登录, openId: {}", wechatLoginDTO.getOpenId());
+        // 根据openId查询用户信息
+        AppUserVO appUserVO = null;
+        R<AppUserVO> result = appUserFeignClient.findByOpenId(wechatLoginDTO.getOpenId());
+        if (null == result || result.getCode() != ResultCode.SUCCESS.getCode() || result.getData() == null) {
+            log.info("用户不存在，开始注册用户");
+            appUserVO = register(wechatLoginDTO);
+        } else {
+            appUserVO = result.getData();
+        }
+        log.info("用户存在，开始登录");
+        loginUserDTO.setUserId(appUserVO.getUserId());
+        loginUserDTO.setUserName(appUserVO.getNickName());
+    }
+
+    /**
+     * 注册用户
+     * @param loginDTO
+     * @return
+     */
+    private AppUserVO register(LoginDTO loginDTO) {
+        R<AppUserVO> result = null;
+        if (loginDTO instanceof WechatLoginDTO wechatLoginDTO) {
+            // 微信注册逻辑
+            result = appUserFeignClient.registerByOpenId(wechatLoginDTO.getOpenId());
+            if (result == null || result.getCode() != ResultCode.SUCCESS.getCode() || result.getData() == null) {
+                log.info("微信注册失败");
+                return null;
+            }
+        }
+        return null == result ? null : result.getData();
+    }
+}

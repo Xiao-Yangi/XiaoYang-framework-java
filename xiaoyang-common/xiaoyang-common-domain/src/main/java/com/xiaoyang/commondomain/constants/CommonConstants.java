@@ -24,4 +24,6 @@ public class CommonConstants {
     public final static String USER_STATUS_ENABLE = "enable";
 
     public final static String USER_FROM_SYS = "sys";
+
+    public final static String USER_FROM_APP = "app";
 }
