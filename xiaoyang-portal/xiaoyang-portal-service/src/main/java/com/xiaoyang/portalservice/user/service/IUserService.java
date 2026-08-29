@@ -25,4 +25,10 @@ public interface IUserService {
      * @return
      */
     AppUserLoginDTO getLoginUser();
+
+    /**
+     * 用户退出登录
+     * @return
+     */
+    void logout();
 }

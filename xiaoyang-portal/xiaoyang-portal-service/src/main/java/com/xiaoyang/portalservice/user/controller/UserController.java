@@ -58,4 +58,14 @@ public class UserController {
         BeanCopyUtil.copyProperties(appUserLoginDTO, result);
         return R.ok(result);
     }
+
+    /**
+     * 用户退出登录
+     * @return
+     */
+    @DeleteMapping("/logout")
+    public R<Void> logout() {
+        userService.logout();
+        return R.ok();
+    }
 }

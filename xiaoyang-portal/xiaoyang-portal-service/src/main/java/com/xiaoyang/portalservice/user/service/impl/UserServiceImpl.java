@@ -4,6 +4,7 @@ import com.xiaoyang.adminapi.appuser.domain.dto.UserEditReqDTO;
 import com.xiaoyang.adminapi.appuser.domain.vo.AppUserVO;
 import com.xiaoyang.adminapi.appuser.feign.AppUserFeignClient;
 import com.xiaoyang.commoncore.utils.BeanCopyUtil;
+import com.xiaoyang.commoncore.utils.ServletUtil;
 import com.xiaoyang.commondomain.constants.CommonConstants;
 import com.xiaoyang.commondomain.domain.R;
 import com.xiaoyang.commondomain.domain.ResultCode;
@@ -11,11 +12,14 @@ import com.xiaoyang.commondomain.exception.ServiceException;
 import com.xiaoyang.commonsecurity.domain.dto.LoginUserDTO;
 import com.xiaoyang.commonsecurity.domain.dto.TokenDTO;
 import com.xiaoyang.commonsecurity.service.TokenService;
+import com.xiaoyang.commonsecurity.util.JwtUtils;
+import com.xiaoyang.commonsecurity.util.SecurityUtil;
 import com.xiaoyang.portalservice.user.domain.dto.AppUserLoginDTO;
 import com.xiaoyang.portalservice.user.domain.dto.LoginDTO;
 import com.xiaoyang.portalservice.user.domain.dto.WechatLoginDTO;
 import com.xiaoyang.portalservice.user.service.IUserService;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -85,6 +89,24 @@ public class UserServiceImpl implements IUserService {
         BeanCopyUtil.copyProperties(loginUser, appUserLoginDTO);
         BeanCopyUtil.copyProperties(result.getData(), appUserLoginDTO);
         return appUserLoginDTO;
+    }
+
+    /**
+     * 用户退出登录
+     * @return
+     */
+    @Override
+    public void logout() {
+        // 在请求头中获取token
+        String token = SecurityUtil.getToken();
+        if (StringUtils.isEmpty(token)) {
+            throw new ServiceException("用户未登录");
+        }
+        // 在缓存中删除用户信息
+        String userId = JwtUtils.getUserId(token);
+        String userName = JwtUtils.getUserName(token);
+        log.info("{}退出了，用户id:{}", userName, userId);
+        tokenService.delLoginUser(token);
     }
 
     /**
