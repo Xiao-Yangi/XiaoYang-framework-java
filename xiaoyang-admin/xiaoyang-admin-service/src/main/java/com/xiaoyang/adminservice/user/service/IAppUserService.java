@@ -5,6 +5,8 @@ import com.xiaoyang.adminapi.appuser.domain.dto.AppUserListReqDTO;
 import com.xiaoyang.adminapi.appuser.domain.dto.UserEditReqDTO;
 import com.xiaoyang.commondomain.domain.vo.BasePageVO;
 
+import java.util.List;
+
 /**
  * c端用户相关接口
  * @author xiaoyang
@@ -38,4 +40,18 @@ public interface IAppUserService {
      * @return
      */
     BasePageVO<AppUserDTO> list(AppUserListReqDTO appUserListReqDTO);
+
+    /**
+     * 根据用户id查询用户
+     * @param userId
+     * @return
+     */
+    AppUserDTO findById(Long userId);
+
+    /**
+     * 根据用户ID列表查询用户列表
+     * @param userIds
+     * @return
+     */
+    List<AppUserDTO> list(List<Long> userIds);
 }

@@ -7,6 +7,8 @@ import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 /**
  * C端用户远程调用
  */
@@ -36,4 +38,20 @@ public interface AppUserFeignClient {
      */
     @PutMapping("/edit")
     R<Void> edit(@RequestBody @Validated UserEditReqDTO userEditReqDTO);
+
+    /**
+     * 根据用户ID查询用户
+     * @param userId
+     * @return
+     */
+    @GetMapping("/find_by_id")
+    R<AppUserVO> findById(@RequestParam Long userId);
+
+    /**
+     * 根据用户ID列表查询用户列表
+     * @param userIds
+     * @return
+     */
+    @GetMapping("/list")
+    R<List<AppUserVO>> list(@RequestParam List<Long> userIds);
 }

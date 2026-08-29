@@ -12,8 +12,11 @@ import com.xiaoyang.commondomain.domain.vo.BasePageVO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
- * C端用户相关接口
+ * 远程调用--C端用户相关接口
  * @author xiaoyang
  * @since 2026-08-28
  */
@@ -61,6 +64,32 @@ public class AppUserController implements AppUserFeignClient {
     public R<Void> edit(UserEditReqDTO userEditReqDTO) {
         appUserService.edit(userEditReqDTO);
         return R.ok();
+    }
+
+    /**
+     * 根据用户ID查询用户
+     * @param userId
+     * @return
+     */
+    @Override
+    public R<AppUserVO> findById(Long userId) {
+        AppUserDTO appUserDTO = appUserService.findById(userId);
+        AppUserVO result = new AppUserVO();
+        BeanCopyUtil.copyProperties(appUserDTO, result);
+
+        return R.ok(result);
+    }
+
+    /**
+     * 根据用户ID列表查询用户列表
+     * @param userIds
+     * @return
+     */
+    @Override
+    public R<List<AppUserVO>> list(List<Long> userIds) {
+        List<AppUserDTO> appUserDTOS = appUserService.list(userIds);
+        List<AppUserVO> result = BeanCopyUtil.copyListProperties(appUserDTOS, AppUserVO::new);
+        return R.ok(result);
     }
 
     /**

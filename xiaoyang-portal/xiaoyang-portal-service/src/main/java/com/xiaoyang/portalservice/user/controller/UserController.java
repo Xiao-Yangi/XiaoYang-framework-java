@@ -5,6 +5,8 @@ import com.xiaoyang.commoncore.utils.BeanCopyUtil;
 import com.xiaoyang.commondomain.domain.R;
 import com.xiaoyang.commondomain.domain.vo.TokenVO;
 import com.xiaoyang.commonsecurity.domain.dto.TokenDTO;
+import com.xiaoyang.portalservice.user.domain.dto.AppUserLoginDTO;
+import com.xiaoyang.portalservice.user.domain.vo.AppUserLoginVO;
 import com.xiaoyang.portalservice.user.domain.dto.WechatLoginDTO;
 import com.xiaoyang.portalservice.user.service.IUserService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -12,7 +14,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 /**
- * 用户控制器
+ * C端用户相关接口
  */
 @RestController
 @RequestMapping("/user")
@@ -43,5 +45,17 @@ public class UserController {
     public R<Void> edit(@RequestBody @Validated UserEditReqDTO userEditReqDTO) {
         userService.edit(userEditReqDTO);
         return R.ok();
+    }
+
+    /**
+     * 获取当前登录用户信息
+     * @return
+     */
+    @GetMapping("/login_info/get")
+    public R<AppUserLoginVO> getLoginUser() {
+        AppUserLoginDTO appUserLoginDTO = userService.getLoginUser();
+        AppUserLoginVO result = new AppUserLoginVO();
+        BeanCopyUtil.copyProperties(appUserLoginDTO, result);
+        return R.ok(result);
     }
 }

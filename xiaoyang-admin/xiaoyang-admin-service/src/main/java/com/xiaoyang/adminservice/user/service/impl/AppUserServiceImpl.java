@@ -168,4 +168,53 @@ public class AppUserServiceImpl implements IAppUserService {
 
         return result;
     }
+
+    /**
+     * 根据id查询用户
+     * @param userId
+     * @return
+     */
+    @Override
+    public AppUserDTO findById(Long userId) {
+        if (null == userId) {
+            log.info("userId不能为空：{}", userId);
+            return null;
+        }
+        AppUser appUser = appUserMapper.selectById(userId);
+        if (null == appUser) {
+            log.info("用户不存在：{}", userId);
+            return null;
+        }
+        AppUserDTO userDTO = new AppUserDTO();
+        BeanCopyUtil.copyProperties(appUser, userDTO);
+        userDTO.setUserId(appUser.getId());
+        userDTO.setPhoneNumber(AESUtil.decryptStr(appUser.getPhoneNumber())); // 解密
+        return userDTO;
+    }
+
+    /**
+     * 根据id列表查询用户列表
+     * @param userIds
+     * @return
+     */
+    @Override
+    public List<AppUserDTO> list(List<Long> userIds) {
+        if (CollectionUtils.isEmpty(userIds)) {
+            log.info("userIds不能为空：{}", userIds);
+            return null;
+        }
+        List<AppUser> appUserList = appUserMapper.selectBatchIds(userIds);
+        if (CollectionUtils.isEmpty(appUserList)) {
+            log.info("用户列表为空：{}", userIds);
+            return null;
+        }
+        return appUserList.stream()
+                .map(appUser -> {
+                    AppUserDTO userDTO = new AppUserDTO();
+                    BeanCopyUtil.copyProperties(appUser, userDTO);
+                    userDTO.setUserId(appUser.getId());
+                    userDTO.setPhoneNumber(AESUtil.decryptStr(appUser.getPhoneNumber())); // 解密
+                    return userDTO;
+                }).collect(Collectors.toList());
+    }
 }

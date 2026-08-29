@@ -3,6 +3,7 @@ package com.xiaoyang.portalservice.user.service.impl;
 import com.xiaoyang.adminapi.appuser.domain.dto.UserEditReqDTO;
 import com.xiaoyang.adminapi.appuser.domain.vo.AppUserVO;
 import com.xiaoyang.adminapi.appuser.feign.AppUserFeignClient;
+import com.xiaoyang.commoncore.utils.BeanCopyUtil;
 import com.xiaoyang.commondomain.constants.CommonConstants;
 import com.xiaoyang.commondomain.domain.R;
 import com.xiaoyang.commondomain.domain.ResultCode;
@@ -10,6 +11,7 @@ import com.xiaoyang.commondomain.exception.ServiceException;
 import com.xiaoyang.commonsecurity.domain.dto.LoginUserDTO;
 import com.xiaoyang.commonsecurity.domain.dto.TokenDTO;
 import com.xiaoyang.commonsecurity.service.TokenService;
+import com.xiaoyang.portalservice.user.domain.dto.AppUserLoginDTO;
 import com.xiaoyang.portalservice.user.domain.dto.LoginDTO;
 import com.xiaoyang.portalservice.user.domain.dto.WechatLoginDTO;
 import com.xiaoyang.portalservice.user.service.IUserService;
@@ -58,6 +60,31 @@ public class UserServiceImpl implements IUserService {
         if (null == result || result.getCode() != ResultCode.SUCCESS.getCode()) {
             throw new ServiceException("编辑用户失败");
         }
+    }
+
+    /**
+     * 获取当前登录用户信息
+     * @return
+     */
+    @Override
+    public AppUserLoginDTO getLoginUser() {
+        LoginUserDTO loginUser = tokenService.getLoginUser();
+        log.info("当前登录用户: {}", loginUser.getUserId());
+        if (null == loginUser) {
+            throw new ServiceException("用户未登录");
+        }
+        // 远程调用--根据id查询用户
+        R<AppUserVO> result = appUserFeignClient.findById(loginUser.getUserId());
+        log.info("根据id查询用户: {}", result.getData());
+        if (result == null || result.getCode() != ResultCode.SUCCESS.getCode() || result.getData() == null) {
+            throw new ServiceException("用户不存在");
+        }
+
+        // 对象转换
+        AppUserLoginDTO appUserLoginDTO = new AppUserLoginDTO();
+        BeanCopyUtil.copyProperties(loginUser, appUserLoginDTO);
+        BeanCopyUtil.copyProperties(result.getData(), appUserLoginDTO);
+        return appUserLoginDTO;
     }
 
     /**
