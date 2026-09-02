@@ -41,6 +41,19 @@ public class AppUserController implements AppUserFeignClient {
     }
 
     /**
+     * 根据邮箱号注册用户
+     * @param email
+     * @return
+     */
+    @Override
+    public R<AppUserVO> registerByEmail(String email) {
+        AppUserVO result = new AppUserVO();
+        AppUserDTO appUserDTO = appUserService.registerByEmail(email);
+        BeanCopyUtil.copyProperties(appUserDTO, result);
+        return R.ok(result);
+    }
+
+    /**
      * 根据openId查询用户
      * @param openId
      * @return
@@ -49,6 +62,21 @@ public class AppUserController implements AppUserFeignClient {
     public R<AppUserVO> findByOpenId(String openId) {
         AppUserVO result = new AppUserVO();
         AppUserDTO appUserDTO = appUserService.findByOpenId(openId);
+        if (appUserDTO == null) return null;
+
+        BeanCopyUtil.copyProperties(appUserDTO, result);
+        return R.ok(result);
+    }
+
+    /**
+     * 根据邮箱查询用户
+     * @param email
+     * @return
+     */
+    @Override
+    public R<AppUserVO> findByEmail(String email) {
+        AppUserVO result = new AppUserVO();
+        AppUserDTO appUserDTO = appUserService.findByEmail(email);
         if (appUserDTO == null) return null;
 
         BeanCopyUtil.copyProperties(appUserDTO, result);

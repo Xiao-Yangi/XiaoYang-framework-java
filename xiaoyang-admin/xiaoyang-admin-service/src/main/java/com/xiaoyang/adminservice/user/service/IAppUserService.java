@@ -29,6 +29,20 @@ public interface IAppUserService {
     AppUserDTO findByOpenId(String openId);
 
     /**
+     * 根据邮箱号注册用户
+     * @param email
+     * @return
+     */
+    AppUserDTO registerByEmail(String email);
+
+    /**
+     * 根据邮箱查询用户
+     * @param email
+     * @return
+     */
+    AppUserDTO findByEmail(String email);
+
+    /**
      * 编辑用户
      * @param userEditReqDTO
      */

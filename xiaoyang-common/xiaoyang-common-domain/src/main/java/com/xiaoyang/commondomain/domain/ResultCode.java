@@ -169,6 +169,8 @@ public enum ResultCode {
 
     ERROR_SEND_LIMIT(500011, "发送频率过高，请稍后重试"),
 
+    ERROR_CODE_EXPIRE(500012, "验证码已过期"),
+
 
     //---------------------枚举占位
     /**

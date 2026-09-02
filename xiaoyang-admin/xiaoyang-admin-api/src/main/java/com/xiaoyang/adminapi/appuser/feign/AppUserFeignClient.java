@@ -24,12 +24,28 @@ public interface AppUserFeignClient {
     R<AppUserVO> registerByOpenId(@RequestParam String openId);
 
     /**
+     * 根据email注册用户
+     * @param email
+     * @return
+     */
+    @GetMapping("/register/email")
+    R<AppUserVO> registerByEmail(@RequestParam String email);
+
+    /**
      * 根据openId查询用户
      * @param openId
      * @return
      */
     @GetMapping("/open_id_find")
     R<AppUserVO> findByOpenId(@RequestParam String openId);
+
+    /**
+     * 根据email查询用户
+     * @param email
+     * @return
+     */
+    @GetMapping("/email_find")
+    R<AppUserVO> findByEmail(@RequestParam String email);
 
     /**
      * 编辑用户

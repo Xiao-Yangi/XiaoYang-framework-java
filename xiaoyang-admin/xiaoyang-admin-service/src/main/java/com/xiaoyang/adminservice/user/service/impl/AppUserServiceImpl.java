@@ -217,4 +217,52 @@ public class AppUserServiceImpl implements IAppUserService {
                     return userDTO;
                 }).collect(Collectors.toList());
     }
+
+    /**
+     * 根据邮箱注册用户
+     * @param email
+     * @return
+     */
+    @Override
+    public AppUserDTO registerByEmail(String email) {
+        if (StringUtils.isEmpty(email)) {
+            throw new ServiceException("email不能为空", ResultCode.INVALID_PARA.getCode());
+        }
+        log.info("根据邮箱注册用户：{}", email);
+
+        AppUser user = new AppUser();
+        user.setEmail(email);
+        user.setNickName("用户" + email);
+        user.setAvatar(defaultAvatar);
+
+        appUserMapper.insert(user);
+        log.info("注册用户成功：{}", user.getId());
+        AppUserDTO userDTO = new AppUserDTO();
+        BeanCopyUtil.copyProperties(user, userDTO);
+        userDTO.setUserId(user.getId());
+        return userDTO;
+    }
+
+    /**
+     * 根据邮箱查询用户
+     * @param email
+     * @return
+     */
+    @Override
+    public AppUserDTO findByEmail(String email) {
+        if (StringUtils.isEmpty(email)) {
+            log.info("email不能为空：{}", email);
+            return null;
+        }
+        AppUser appUser = appUserMapper.selectOne(new LambdaQueryWrapper<AppUser>().eq(AppUser::getEmail, email));
+        if (null == appUser) {
+            log.info("用户不存在：{}", email);
+            return null;
+        }
+        AppUserDTO appUserDTO = new AppUserDTO();
+        BeanCopyUtil.copyProperties(appUser, appUserDTO);
+        appUserDTO.setUserId(appUser.getId());
+
+        return appUserDTO;
+    }
 }

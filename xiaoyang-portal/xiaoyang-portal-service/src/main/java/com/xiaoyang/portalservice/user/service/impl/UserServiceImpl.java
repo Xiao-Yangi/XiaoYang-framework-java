@@ -19,6 +19,7 @@ import com.xiaoyang.commonsecurity.util.JwtUtils;
 import com.xiaoyang.commonsecurity.util.SecurityUtil;
 import com.xiaoyang.portalservice.user.constants.EmailConstants;
 import com.xiaoyang.portalservice.user.domain.dto.AppUserLoginDTO;
+import com.xiaoyang.portalservice.user.domain.dto.EmaileLoginDTO;
 import com.xiaoyang.portalservice.user.domain.dto.LoginDTO;
 import com.xiaoyang.portalservice.user.domain.dto.WechatLoginDTO;
 import com.xiaoyang.portalservice.user.service.IUserService;
@@ -64,6 +65,9 @@ public class UserServiceImpl implements IUserService {
         if (loginDTO instanceof WechatLoginDTO wechatLoginDTO) {
             // 微信登录
             loginByWechat(wechatLoginDTO, loginUserDTO);
+        } else if (loginDTO instanceof EmaileLoginDTO emaileLoginDTO) {
+            // 邮箱验证码登录
+            loginByEmail(emaileLoginDTO, loginUserDTO);
         }
 
         log.info("登录用户: {}", loginUserDTO);
@@ -84,9 +88,9 @@ public class UserServiceImpl implements IUserService {
             throw new ServiceException("邮箱格式不正确", ResultCode.ERROR_EMAIL_FORMAT.getCode());
         }
 
-        Integer cacheObject = redisService.getCacheObject(EmailConstants.USER_EMAIL_CODE + email, Integer.class);
+        Integer cacheObject = redisService.getCacheObject(EmailConstants.USER_EMAIL_LIMIT + email, Integer.class);
         int count = cacheObject == null ? 0 : cacheObject;
-        if (count > sendLimit) {
+        if (count >= sendLimit) {
             throw new ServiceException("今日发送验证码次数已达到上限", ResultCode.ERROR_SEND_LIMIT.getCode());
         }
 
@@ -104,7 +108,7 @@ public class UserServiceImpl implements IUserService {
         // 获取当前时间到第二天的0点0分0秒的秒数
         long seconds = ChronoUnit.SECONDS.between(LocalDateTime.now(),
                 LocalDateTime.now().plusDays(1).withHour(0).withMinute(0).withSecond(0).withNano(0));
-        redisService.setCacheObject(EmailConstants.USER_EMAIL_CODE + email, count + 1,
+        redisService.setCacheObject(EmailConstants.USER_EMAIL_LIMIT + email, count + 1,
                 seconds, TimeUnit.SECONDS);
 
         return verificationCode;
@@ -187,6 +191,41 @@ public class UserServiceImpl implements IUserService {
     }
 
     /**
+     * 邮箱验证码登录
+     * @param emaileLoginDTO
+     * @param loginUserDTO
+     */
+    private void loginByEmail(EmaileLoginDTO emaileLoginDTO, LoginUserDTO loginUserDTO) {
+        log.info("邮箱验证码登录, email: {}", emaileLoginDTO.getEmail());
+        // 根据邮箱查询用户信息
+        AppUserVO appUserVO = null;
+
+        R<AppUserVO> result = appUserFeignClient.findByEmail(emaileLoginDTO.getEmail());
+        if (result == null || result.getCode() != ResultCode.SUCCESS.getCode() || result.getData() == null) {
+            log.info("用户不存在，开始注册用户");
+            appUserVO = register(emaileLoginDTO);
+        } else {
+            appUserVO = result.getData();
+        }
+
+        log.info("用户存在，开始登录");
+        // 校验验证码
+        String cacheCode = redisService.getCacheObject(EmailConstants.USER_EMAIL_KEY + emaileLoginDTO.getEmail(), String.class);
+        if (cacheCode == null) {
+            throw new ServiceException("验证码已过期", ResultCode.ERROR_CODE_EXPIRE.getCode());
+        }
+        if (!cacheCode.equals(emaileLoginDTO.getCode())) {
+            throw new ServiceException("验证码错误", ResultCode.ERROR_CODE.getCode());
+        }
+        // 验证码正确，删除验证码
+        redisService.deleteObject(EmailConstants.USER_EMAIL_KEY + emaileLoginDTO.getEmail());
+
+        // 设置登录用户信息
+        loginUserDTO.setUserId(appUserVO.getUserId());
+        loginUserDTO.setUserName(appUserVO.getNickName());
+    }
+
+    /**
      * 注册用户
      * @param loginDTO
      * @return
@@ -198,6 +237,13 @@ public class UserServiceImpl implements IUserService {
             result = appUserFeignClient.registerByOpenId(wechatLoginDTO.getOpenId());
             if (result == null || result.getCode() != ResultCode.SUCCESS.getCode() || result.getData() == null) {
                 log.info("微信注册失败");
+                return null;
+            }
+        } else if (loginDTO instanceof EmaileLoginDTO emaileLoginDTO) {
+            // 邮箱注册逻辑
+            result = appUserFeignClient.registerByEmail(emaileLoginDTO.getEmail());
+            if (result == null || result.getCode() != ResultCode.SUCCESS.getCode() || result.getData() == null) {
+                log.info("邮箱注册失败");
                 return null;
             }
         }
