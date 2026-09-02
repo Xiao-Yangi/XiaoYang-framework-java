@@ -57,6 +57,7 @@
         <xiaoyang-common-cache.version>1.0-SNAPSHOT</xiaoyang-common-cache.version>
         <xiaoyang-common-rabbitmq.version>1.0-SNAPSHOT</xiaoyang-common-rabbitmq.version>
         <xiaoyang-common-mybatisplus.version>1.0-SNAPSHOT</xiaoyang-common-mybatisplus.version>
+        <xiaoyang-common-email.version>1.0-SNAPSHOT</xiaoyang-common-email.version>
 
         <xiaoyang-admin-api.version>1.0-SNAPSHOT</xiaoyang-admin-api.version>
     </properties>

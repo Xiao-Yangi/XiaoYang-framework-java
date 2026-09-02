@@ -37,6 +37,16 @@ public class UserController {
     }
 
     /**
+     * 发送验证码
+     * @param email 邮箱
+     * @return 验证码
+     */
+    @GetMapping("/send_code")
+    public R<String> sendCode(@RequestParam String email) {
+        return R.ok(userService.sendCode(email));
+    }
+
+    /**
      * 编辑用户
      * @param userEditReqDTO
      * @return

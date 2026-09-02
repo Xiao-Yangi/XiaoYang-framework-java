@@ -3,6 +3,8 @@ package com.xiaoyang.commondomain.domain;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 
+import javax.management.loading.MLetContent;
+
 /**
  * 响应码
  */
@@ -40,24 +42,29 @@ public enum ResultCode {
     ERROR_PHONE_FORMAT(400003, "手机号格式错误"),
 
     /**
+     * 邮箱格式错误
+     */
+    ERROR_EMAIL_FORMAT(400004, "邮箱格式错误"),
+
+    /**
      * 超过每日发送次数限制
      */
-    SEND_MSG_OVERLIMIT(400004, "超过每日发送次数限制"),
+    SEND_MSG_OVERLIMIT(400005, "超过每日发送次数限制"),
 
     /**
      * 无效的区划
      */
-    INVALID_REGION(400005, "无效的区划"),
+    INVALID_REGION(400006, "无效的区划"),
 
     /**
      * 参数类型不匹配
      */
-    PARA_TYPE_MISMATCH(400006, "参数类型不匹配"),
+    PARA_TYPE_MISMATCH(400007, "参数类型不匹配"),
 
     /**
      * 账号已停用，登录失败
      */
-    USER_DISABLE(400007, "账号已停用，登录失败"),
+    USER_DISABLE(400008, "账号已停用，登录失败"),
 
     //401
 
@@ -159,6 +166,8 @@ public enum ResultCode {
     MAP_REGION_NOT_ENABLED(500009, "地图区划特性未开启,开启方式参考使用手册"),
 
     PASSWORD_ERROR(500010, "密码错误"),
+
+    ERROR_SEND_LIMIT(500011, "发送频率过高，请稍后重试"),
 
 
     //---------------------枚举占位

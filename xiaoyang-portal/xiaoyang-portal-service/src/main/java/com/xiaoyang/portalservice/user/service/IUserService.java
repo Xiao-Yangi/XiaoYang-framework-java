@@ -15,6 +15,13 @@ public interface IUserService {
     TokenDTO login(LoginDTO loginDTO);
 
     /**
+     * 发送验证码
+     * @param email
+     * @return
+     */
+    String sendCode(String email);
+
+    /**
      * 编辑用户
      * @param userEditReqDTO
      */

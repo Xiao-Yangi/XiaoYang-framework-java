@@ -19,6 +19,7 @@
         <module>xiaoyang-common-cache</module>
         <module>xiaoyang-common-rabbitmq</module>
         <module>xiaoyang-common-mybatisplus</module>
+        <module>xiaoyang-common-email</module>
     </modules>
 
     <properties>

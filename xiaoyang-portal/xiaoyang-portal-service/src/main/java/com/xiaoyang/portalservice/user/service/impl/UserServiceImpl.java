@@ -1,19 +1,23 @@
 package com.xiaoyang.portalservice.user.service.impl;
 
+import cn.hutool.core.util.RandomUtil;
 import com.xiaoyang.adminapi.appuser.domain.dto.UserEditReqDTO;
 import com.xiaoyang.adminapi.appuser.domain.vo.AppUserVO;
 import com.xiaoyang.adminapi.appuser.feign.AppUserFeignClient;
 import com.xiaoyang.commoncore.utils.BeanCopyUtil;
-import com.xiaoyang.commoncore.utils.ServletUtil;
 import com.xiaoyang.commondomain.constants.CommonConstants;
 import com.xiaoyang.commondomain.domain.R;
 import com.xiaoyang.commondomain.domain.ResultCode;
 import com.xiaoyang.commondomain.exception.ServiceException;
+import com.xiaoyang.commonemail.service.MailService;
+import com.xiaoyang.commonemail.util.RegexUtil;
+import com.xiaoyang.commonredis.service.RedisService;
 import com.xiaoyang.commonsecurity.domain.dto.LoginUserDTO;
 import com.xiaoyang.commonsecurity.domain.dto.TokenDTO;
 import com.xiaoyang.commonsecurity.service.TokenService;
 import com.xiaoyang.commonsecurity.util.JwtUtils;
 import com.xiaoyang.commonsecurity.util.SecurityUtil;
+import com.xiaoyang.portalservice.user.constants.EmailConstants;
 import com.xiaoyang.portalservice.user.domain.dto.AppUserLoginDTO;
 import com.xiaoyang.portalservice.user.domain.dto.LoginDTO;
 import com.xiaoyang.portalservice.user.domain.dto.WechatLoginDTO;
@@ -21,7 +25,12 @@ import com.xiaoyang.portalservice.user.service.IUserService;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
+
+import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
+import java.util.concurrent.TimeUnit;
 
 @Slf4j
 @Service
@@ -32,6 +41,15 @@ public class UserServiceImpl implements IUserService {
 
     @Autowired
     private TokenService tokenService;
+
+    @Autowired
+    private MailService mailService;
+
+    @Autowired
+    private RedisService redisService;
+
+    @Value("${sms.send-limit}")
+    private int sendLimit;
 
     /**
      * 微信登录
@@ -52,6 +70,44 @@ public class UserServiceImpl implements IUserService {
         loginUserDTO.setUserFrom(CommonConstants.USER_FROM_APP);
 
         return tokenService.createToken(loginUserDTO);
+    }
+
+    /**
+     * 发送验证码
+     * @param email
+     * @return
+     */
+    @Override
+    public String sendCode(String email) {
+        // 校验邮箱
+        if (!RegexUtil.checkMail(email)) {
+            throw new ServiceException("邮箱格式不正确", ResultCode.ERROR_EMAIL_FORMAT.getCode());
+        }
+
+        Integer cacheObject = redisService.getCacheObject(EmailConstants.USER_EMAIL_CODE + email, Integer.class);
+        int count = cacheObject == null ? 0 : cacheObject;
+        if (count > sendLimit) {
+            throw new ServiceException("今日发送验证码次数已达到上限", ResultCode.ERROR_SEND_LIMIT.getCode());
+        }
+
+        // 生成验证码
+        String verificationCode = RandomUtil.randomNumbers(EmailConstants.DEFAULT_SMS_LENGTH);
+        String subject = "【XiaoYang】验证码:" + verificationCode
+                + ",您正在使用邮箱验证码登录功能，验证码提供他人可能导致账号被盗，请勿转发或泄露。"; // 内容
+        // 发送邮件
+        mailService.sendSampleMail(email, "验证码", subject);
+
+        // 验证码存入redis
+        redisService.setCacheObject(EmailConstants.USER_EMAIL_KEY + email, verificationCode,
+                EmailConstants.USER_EMAIL_CODE_EXPIRE_TIME, TimeUnit.MINUTES);
+
+        // 获取当前时间到第二天的0点0分0秒的秒数
+        long seconds = ChronoUnit.SECONDS.between(LocalDateTime.now(),
+                LocalDateTime.now().plusDays(1).withHour(0).withMinute(0).withSecond(0).withNano(0));
+        redisService.setCacheObject(EmailConstants.USER_EMAIL_CODE + email, count + 1,
+                seconds, TimeUnit.SECONDS);
+
+        return verificationCode;
     }
 
     /**
