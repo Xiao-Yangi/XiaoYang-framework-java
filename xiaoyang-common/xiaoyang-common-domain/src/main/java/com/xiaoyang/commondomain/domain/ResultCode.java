@@ -165,7 +165,7 @@ public enum ResultCode {
      */
     MAP_REGION_NOT_ENABLED(500009, "地图区划特性未开启,开启方式参考使用手册"),
 
-    PASSWORD_ERROR(500010, "密码错误"),
+    PASSWORD_ERROR(500010, "账号或者密码错误，请重新登录"),
 
     ERROR_SEND_LIMIT(500011, "发送频率过高，请稍后重试"),
 

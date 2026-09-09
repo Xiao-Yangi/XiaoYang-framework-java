@@ -4,7 +4,7 @@ import com.xiaoyang.commondomain.domain.dto.LoginUserDTO;
 import lombok.Data;
 
 @Data
-public class UserLoginDTO extends LoginUserDTO {
+public class SysUserLoginDTO extends LoginUserDTO {
 
     /**
      * 昵称

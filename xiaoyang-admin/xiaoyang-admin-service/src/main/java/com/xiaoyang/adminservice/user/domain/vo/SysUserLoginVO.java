@@ -4,7 +4,7 @@ import com.xiaoyang.commondomain.domain.vo.LoginUserVO;
 import lombok.Data;
 
 @Data
-public class UserLoginVO extends LoginUserVO {
+public class SysUserLoginVO extends LoginUserVO {
 
     /**
      * 昵称

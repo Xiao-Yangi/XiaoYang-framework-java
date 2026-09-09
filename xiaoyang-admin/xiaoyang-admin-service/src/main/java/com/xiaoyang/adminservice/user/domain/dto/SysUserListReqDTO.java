@@ -3,7 +3,7 @@ package com.xiaoyang.adminservice.user.domain.dto;
 import lombok.Data;
 
 @Data
-public class UserListReqDTO {
+public class SysUserListReqDTO {
     /**
      * 用户id
      */

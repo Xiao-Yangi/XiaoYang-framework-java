@@ -1,6 +1,6 @@
 package com.xiaoyang.adminservice.user.mapper;
 
-import com.xiaoyang.adminservice.user.domain.entity.User;
+import com.xiaoyang.adminservice.user.domain.entity.SysUser;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import org.apache.ibatis.annotations.Mapper;
 
@@ -12,7 +12,7 @@ import java.util.List;
  * @since 2026-08-26
  */
 @Mapper
-public interface UserMapper extends BaseMapper<User> {
+public interface SysUserMapper extends BaseMapper<SysUser> {
 
-    List<User> selectUserList(User user);
+    List<SysUser> selectUserList(SysUser user);
 }

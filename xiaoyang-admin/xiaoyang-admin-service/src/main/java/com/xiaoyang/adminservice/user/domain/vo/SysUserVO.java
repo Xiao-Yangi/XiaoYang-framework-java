@@ -3,7 +3,7 @@ package com.xiaoyang.adminservice.user.domain.vo;
 import lombok.Data;
 
 @Data
-public class UserVO {
+public class SysUserVO {
 
     /**
      * 用户id

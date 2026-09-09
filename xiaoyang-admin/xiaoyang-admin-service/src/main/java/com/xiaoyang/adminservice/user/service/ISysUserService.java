@@ -1,9 +1,9 @@
 package com.xiaoyang.adminservice.user.service;
 
 import com.xiaoyang.adminservice.user.domain.dto.PasswordLoginDTO;
-import com.xiaoyang.adminservice.user.domain.dto.UserDTO;
-import com.xiaoyang.adminservice.user.domain.dto.UserListReqDTO;
-import com.xiaoyang.adminservice.user.domain.dto.UserLoginDTO;
+import com.xiaoyang.adminservice.user.domain.dto.SysUserDTO;
+import com.xiaoyang.adminservice.user.domain.dto.SysUserListReqDTO;
+import com.xiaoyang.adminservice.user.domain.dto.SysUserLoginDTO;
 import com.xiaoyang.commonsecurity.domain.dto.TokenDTO;
 
 import java.util.List;
@@ -13,7 +13,7 @@ import java.util.List;
  * @author xiaoyang
  * @since 2026-08-26
  */
-public interface IUserService {
+public interface ISysUserService {
 
     /**
      * 管理员密码登录
@@ -24,21 +24,21 @@ public interface IUserService {
 
     /**
      * 添加或编辑用户
-     * @param userDTO
+     * @param sysUserDTO
      * @return
      */
-    Long addOrEditUser(UserDTO userDTO);
+    Long addOrEditUser(SysUserDTO sysUserDTO);
 
     /**
      * 获取用户列表
-     * @param userListReqDTO
+     * @param sysUserListReqDTO
      * @return
      */
-    List<UserDTO> getUserList(UserListReqDTO userListReqDTO);
+    List<SysUserDTO> getUserList(SysUserListReqDTO sysUserListReqDTO);
 
     /**
      * 获取当前登录用户信息
      * @return
      */
-    UserLoginDTO getLoginUser();
+    SysUserLoginDTO getLoginUser();
 }

@@ -6,7 +6,7 @@ import lombok.Data;
 import org.apache.commons.lang3.StringUtils;
 
 @Data
-public class UserDTO {
+public class SysUserDTO {
 
     /**
      * B端人员id

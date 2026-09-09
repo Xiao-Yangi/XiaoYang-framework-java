@@ -4,12 +4,12 @@ import cn.hutool.crypto.digest.DigestUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.xiaoyang.adminservice.config.service.ISysDictionaryTypeService;
 import com.xiaoyang.adminservice.user.domain.dto.PasswordLoginDTO;
-import com.xiaoyang.adminservice.user.domain.dto.UserDTO;
-import com.xiaoyang.adminservice.user.domain.dto.UserListReqDTO;
-import com.xiaoyang.adminservice.user.domain.dto.UserLoginDTO;
-import com.xiaoyang.adminservice.user.domain.entity.User;
-import com.xiaoyang.adminservice.user.mapper.UserMapper;
-import com.xiaoyang.adminservice.user.service.IUserService;
+import com.xiaoyang.adminservice.user.domain.dto.SysUserDTO;
+import com.xiaoyang.adminservice.user.domain.dto.SysUserListReqDTO;
+import com.xiaoyang.adminservice.user.domain.dto.SysUserLoginDTO;
+import com.xiaoyang.adminservice.user.domain.entity.SysUser;
+import com.xiaoyang.adminservice.user.mapper.SysUserMapper;
+import com.xiaoyang.adminservice.user.service.ISysUserService;
 import com.xiaoyang.commoncore.utils.AESUtil;
 import com.xiaoyang.commoncore.utils.BeanCopyUtil;
 import com.xiaoyang.commondomain.constants.CommonConstants;
@@ -33,10 +33,10 @@ import java.util.List;
  */
 @Slf4j
 @Service
-public class UserServiceImpl implements IUserService {
+public class SysUserServiceImpl implements ISysUserService {
 
     @Autowired
-    private UserMapper userMapper;
+    private SysUserMapper sysUserMapper;
 
     @Autowired
     private TokenService tokenService;
@@ -54,8 +54,8 @@ public class UserServiceImpl implements IUserService {
         LoginUserDTO loginUserDTO = new LoginUserDTO();
 
         // 手机号直接在数据库中查询
-        User user = userMapper.selectOne(new LambdaQueryWrapper<User>()
-                .eq(User::getPhoneNumber, AESUtil.encryptHex(loginDTO.getPhone())));
+        SysUser user = sysUserMapper.selectOne(new LambdaQueryWrapper<SysUser>()
+                .eq(SysUser::getPhoneNumber, AESUtil.encryptHex(loginDTO.getPhone())));
         if (user == null) {
             throw new ServiceException(ResultCode.USER_NOT_FOUND);
         }
@@ -87,46 +87,46 @@ public class UserServiceImpl implements IUserService {
 
     /**
      * 添加或编辑用户
-     * @param userDTO
+     * @param sysUserDTO
      * @return
      */
     @Override
-    public Long addOrEditUser(UserDTO userDTO) {
-        User user = new User();
+    public Long addOrEditUser(SysUserDTO sysUserDTO) {
+        SysUser user = new SysUser();
 
         // id为空时执行新增操作
-        if (null == userDTO.getUserId()) {
+        if (null == sysUserDTO.getUserId()) {
             // 新增用户
-            if (!userDTO.checkPassword()) {
+            if (!sysUserDTO.checkPassword()) {
                 throw new ServiceException("密码为空或者密码长度小于8位", ResultCode.INVALID_PARA.getCode());
             }
 
-            User existUser = userMapper.selectOne(new LambdaQueryWrapper<User>().eq(User::getPhoneNumber,
-                    AESUtil.encryptHex(userDTO.getPhoneNumber())));
+            SysUser existUser = sysUserMapper.selectOne(new LambdaQueryWrapper<SysUser>().eq(SysUser::getPhoneNumber,
+                    AESUtil.encryptHex(sysUserDTO.getPhoneNumber())));
             // 校验手机号是否存在
             if (null != existUser) {
                 throw new ServiceException("手机号已存在", ResultCode.INVALID_PARA.getCode());
             }
 
             // 校验身份是否合法
-            if (StringUtils.isEmpty(userDTO.getIdentity()) || null == dictionaryTypeService.selectDictDataByKey(userDTO.getIdentity())) {
+            if (StringUtils.isEmpty(sysUserDTO.getIdentity()) || null == dictionaryTypeService.selectDictDataByKey(sysUserDTO.getIdentity())) {
                 throw new ServiceException("身份不存在", ResultCode.INVALID_PARA.getCode());
             }
 
-            user.setPassword(DigestUtil.sha256Hex(userDTO.getPassword())); // 设置密码
-            user.setPhoneNumber(AESUtil.encryptHex(userDTO.getPhoneNumber())); // 设置手机号
-            user.setIdentity(userDTO.getIdentity()); // 设置身份
+            user.setPassword(DigestUtil.sha256Hex(sysUserDTO.getPassword())); // 设置密码
+            user.setPhoneNumber(AESUtil.encryptHex(sysUserDTO.getPhoneNumber())); // 设置手机号
+            user.setIdentity(sysUserDTO.getIdentity()); // 设置身份
         }
         // 编辑用户
-        user.setId(userDTO.getUserId());
-        user.setNickName(userDTO.getNickName()); // 修改用户昵称
-        user.setStatus(userDTO.getStatus()); // 修改用户状态
-        user.setRemark(userDTO.getRemark()); // 修改用户备注
-        userMapper.insertOrUpdate(user); // 插入或更新用户
+        user.setId(sysUserDTO.getUserId());
+        user.setNickName(sysUserDTO.getNickName()); // 修改用户昵称
+        user.setStatus(sysUserDTO.getStatus()); // 修改用户状态
+        user.setRemark(sysUserDTO.getRemark()); // 修改用户备注
+        sysUserMapper.insertOrUpdate(user); // 插入或更新用户
 
         // 踢人
-        if (null != userDTO.getUserId() && CommonConstants.USER_STATUS_DISABLE.equalsIgnoreCase(userDTO.getStatus())) {
-            tokenService.delUser(userDTO.getUserId(), CommonConstants.USER_FROM_SYS);
+        if (null != sysUserDTO.getUserId() && CommonConstants.USER_STATUS_DISABLE.equalsIgnoreCase(sysUserDTO.getStatus())) {
+            tokenService.delUser(sysUserDTO.getUserId(), CommonConstants.USER_FROM_SYS);
         }
 
         return user.getId();
@@ -134,27 +134,27 @@ public class UserServiceImpl implements IUserService {
 
     /**
      * 获取用户列表
-     * @param userListReqDTO
+     * @param sysUserListReqDTO
      * @return
      */
     @Override
-    public List<UserDTO> getUserList(UserListReqDTO userListReqDTO) {
-        User userEntity = new User();
-        userEntity.setId(userListReqDTO.getUserId());
-        userEntity.setPhoneNumber(AESUtil.encryptHex(userListReqDTO.getPhoneNumber()));
-        userEntity.setStatus(userListReqDTO.getStatus());
+    public List<SysUserDTO> getUserList(SysUserListReqDTO sysUserListReqDTO) {
+        SysUser userEntity = new SysUser();
+        userEntity.setId(sysUserListReqDTO.getUserId());
+        userEntity.setPhoneNumber(AESUtil.encryptHex(sysUserListReqDTO.getPhoneNumber()));
+        userEntity.setStatus(sysUserListReqDTO.getStatus());
 
-        List<User> list = userMapper.selectUserList(userEntity);
-        List<UserDTO> userDTOList = new ArrayList<>();
+        List<SysUser> list = sysUserMapper.selectUserList(userEntity);
+        List<SysUserDTO> sysUserDTOList = new ArrayList<>();
 
-        for (User user : list) {
-            UserDTO userDTO = new UserDTO();
-            BeanCopyUtil.copyProperties(user, userDTO);
-            userDTO.setUserId(user.getId());
-            userDTO.setPhoneNumber(AESUtil.decryptStr(user.getPhoneNumber()));
-            userDTOList.add(userDTO);
+        for (SysUser user : list) {
+            SysUserDTO sysUserDTO = new SysUserDTO();
+            BeanCopyUtil.copyProperties(user, sysUserDTO);
+            sysUserDTO.setUserId(user.getId());
+            sysUserDTO.setPhoneNumber(AESUtil.decryptStr(user.getPhoneNumber()));
+            sysUserDTOList.add(sysUserDTO);
         }
-        return userDTOList;
+        return sysUserDTOList;
     }
 
     /**
@@ -162,21 +162,21 @@ public class UserServiceImpl implements IUserService {
      * @return
      */
     @Override
-    public UserLoginDTO getLoginUser() {
+    public SysUserLoginDTO getLoginUser() {
         LoginUserDTO loginUser = tokenService.getLoginUser();
         if (null == loginUser && loginUser.getUserId() == null) {
             throw new ServiceException("用户token有误！", ResultCode.INVALID_PARA.getCode());
         }
 
-        User user = userMapper.selectById(loginUser.getUserId());
+        SysUser user = sysUserMapper.selectById(loginUser.getUserId());
         if (null == user) {
             throw new ServiceException("用户不存在！", ResultCode.INVALID_PARA.getCode());
         }
 
-        UserLoginDTO userLoginDTO = new UserLoginDTO();
-        BeanCopyUtil.copyProperties(loginUser, userLoginDTO);
-        BeanCopyUtil.copyProperties(user, userLoginDTO);
+        SysUserLoginDTO sysUserLoginDTO = new SysUserLoginDTO();
+        BeanCopyUtil.copyProperties(loginUser, sysUserLoginDTO);
+        BeanCopyUtil.copyProperties(user, sysUserLoginDTO);
 
-        return userLoginDTO;
+        return sysUserLoginDTO;
     }
 }

@@ -1,9 +1,6 @@
 package com.xiaoyang.adminservice.user.domain.entity;
 
 import com.baomidou.mybatisplus.annotation.TableName;
-import com.baomidou.mybatisplus.annotation.IdType;
-import com.baomidou.mybatisplus.annotation.TableId;
-import java.io.Serializable;
 
 import com.xiaoyang.commoncore.domain.entity.BaseDO;
 import lombok.Data;
@@ -15,7 +12,7 @@ import lombok.Data;
  */
 @Data
 @TableName("sys_user")
-public class User extends BaseDO {
+public class SysUser extends BaseDO {
 
     /**
      * 昵称
