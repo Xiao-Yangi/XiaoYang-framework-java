@@ -1,4 +1,4 @@
-package com.xiaoyang.portalservice.user.constants;
+package com.xiaoyang.commondomain.constants;
 
 public class EmailConstants {
 
@@ -12,4 +12,11 @@ public class EmailConstants {
 
     // 默认短信验证码长度
     public static final int DEFAULT_SMS_LENGTH = 6;
+
+    // 邮件队列名
+    public static final String MAIL_QUEUE = "mail.queue";
+
+    public static final String MAIL_EXCHANGE = "mail.exchange";
+
+    public static final String MAIL_ROUTING_KEY = "mail.send";
 }

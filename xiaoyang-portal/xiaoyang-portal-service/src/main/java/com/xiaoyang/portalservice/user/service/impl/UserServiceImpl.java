@@ -17,14 +17,16 @@ import com.xiaoyang.commonsecurity.domain.dto.TokenDTO;
 import com.xiaoyang.commonsecurity.service.TokenService;
 import com.xiaoyang.commonsecurity.util.JwtUtils;
 import com.xiaoyang.commonsecurity.util.SecurityUtil;
-import com.xiaoyang.portalservice.user.constants.EmailConstants;
+import com.xiaoyang.commondomain.constants.EmailConstants;
 import com.xiaoyang.portalservice.user.domain.dto.AppUserLoginDTO;
+import com.xiaoyang.portalservice.user.domain.dto.EmailMessageDTO;
 import com.xiaoyang.portalservice.user.domain.dto.EmaileLoginDTO;
 import com.xiaoyang.portalservice.user.domain.dto.LoginDTO;
 import com.xiaoyang.portalservice.user.domain.dto.WechatLoginDTO;
 import com.xiaoyang.portalservice.user.service.IUserService;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -36,6 +38,9 @@ import java.util.concurrent.TimeUnit;
 @Slf4j
 @Service
 public class UserServiceImpl implements IUserService {
+
+    @Autowired
+    private RabbitTemplate rabbitTemplate;
 
     @Autowired
     private AppUserFeignClient appUserFeignClient;
@@ -96,9 +101,15 @@ public class UserServiceImpl implements IUserService {
 
         // 生成验证码
         String verificationCode = RandomUtil.randomNumbers(EmailConstants.DEFAULT_SMS_LENGTH);
-        String subject = CommonConstants.EMAIL_TITLE + "-登录验证码";
+//        String subject = CommonConstants.EMAIL_TITLE + "-登录验证码";
         // 发送邮件
-        mailService.sendHtmlMail(email, subject, buildVerificationCodeHtml(CommonConstants.EMAIL_TITLE, verificationCode));
+//        mailService.sendHtmlMail(email, subject, buildVerificationCodeHtml(CommonConstants.EMAIL_TITLE, verificationCode));
+
+        // 生产者发送验证码（携带邮箱与验证码）
+        EmailMessageDTO emailMessage = new EmailMessageDTO();
+        emailMessage.setEmail(email);
+        emailMessage.setCode(verificationCode);
+        rabbitTemplate.convertAndSend(EmailConstants.MAIL_EXCHANGE, EmailConstants.MAIL_ROUTING_KEY, emailMessage);
 
         // 验证码存入redis
         redisService.setCacheObject(EmailConstants.USER_EMAIL_KEY + email, verificationCode,
@@ -247,29 +258,5 @@ public class UserServiceImpl implements IUserService {
             }
         }
         return null == result ? null : result.getData();
-    }
-
-    /**
-     * 构建验证码邮件HTML内容
-     * @param code : 验证码
-     * @return
-     */
-    private String buildVerificationCodeHtml(String title, String code) {
-        return "<div style=\"background:#f4f6fb;padding:32px 16px;font-family:'Microsoft YaHei',Arial,sans-serif;\">"
-                + "<div style=\"max-width:480px;margin:0 auto;background:#ffffff;border-radius:12px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,0.08);\">"
-                + "<div style=\"background:linear-gradient(135deg,#4f8cff,#6c5ce7);padding:28px 24px;text-align:center;\">"
-                + "<div style=\"color:#ffffff;font-size:20px;font-weight:bold;letter-spacing:1px;\">" + title + "</div>"
-                + "<div style=\"color:rgba(255,255,255,0.85);font-size:13px;margin-top:6px;\">邮箱验证码登录</div>"
-                + "</div>"
-                + "<div style=\"padding:32px 24px 8px;text-align:center;\">"
-                + "<div style=\"color:#333333;font-size:15px;\">您的登录验证码为</div>"
-                + "<div style=\"margin:20px 0;font-size:36px;font-weight:bold;letter-spacing:8px;color:#4f8cff;\">" + code + "</div>"
-                + "<div style=\"color:#999999;font-size:12px;line-height:1.8;\">验证码 " + EmailConstants.USER_EMAIL_CODE_EXPIRE_TIME + " 分钟内有效，请勿转发或泄露给他人</div>"
-                + "</div>"
-                + "<div style=\"padding:16px 24px 28px;border-top:1px solid #f0f0f0;margin-top:16px;text-align:center;\">"
-                + "<div style=\"color:#bbbbbb;font-size:12px;\">若非本人操作，请忽略本邮件</div>"
-                + "</div>"
-                + "</div>"
-                + "</div>";
     }
 }

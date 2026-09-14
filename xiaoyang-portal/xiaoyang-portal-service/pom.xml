@@ -120,6 +120,12 @@
             <artifactId>xiaoyang-common-email</artifactId>
             <version>${xiaoyang-common-email.version}</version>
         </dependency>
+
+        <dependency>
+            <groupId>com.xiaoyang</groupId>
+            <artifactId>xiaoyang-common-rabbitmq</artifactId>
+            <version>${xiaoyang-common-rabbitmq.version}</version>
+        </dependency>
     </dependencies>
 
     <build>
