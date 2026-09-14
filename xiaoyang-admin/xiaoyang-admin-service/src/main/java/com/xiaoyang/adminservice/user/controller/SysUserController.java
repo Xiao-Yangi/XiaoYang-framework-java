@@ -63,7 +63,7 @@ public class SysUserController {
      * @param sysUserListReqDTO
      * @return
      */
-    @PostMapping("list")
+    @PostMapping("/list")
     public R<List<SysUserVO>> getUserList(@RequestBody SysUserListReqDTO sysUserListReqDTO) {
         List<SysUserDTO> sysUserDTOList = sysUserService.getUserList(sysUserListReqDTO);
         List<SysUserVO> result = new ArrayList<>();
