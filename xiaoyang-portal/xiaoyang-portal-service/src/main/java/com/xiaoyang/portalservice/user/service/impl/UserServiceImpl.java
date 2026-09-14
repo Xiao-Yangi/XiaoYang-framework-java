@@ -96,10 +96,9 @@ public class UserServiceImpl implements IUserService {
 
         // 生成验证码
         String verificationCode = RandomUtil.randomNumbers(EmailConstants.DEFAULT_SMS_LENGTH);
-        String subject = "【XiaoYang】验证码:" + verificationCode
-                + ",您正在使用邮箱验证码登录功能，验证码提供他人可能导致账号被盗，请勿转发或泄露。"; // 内容
+        String subject = CommonConstants.EMAIL_TITLE + "-登录验证码";
         // 发送邮件
-        mailService.sendSampleMail(email, "验证码", subject);
+        mailService.sendHtmlMail(email, subject, buildVerificationCodeHtml(CommonConstants.EMAIL_TITLE, verificationCode));
 
         // 验证码存入redis
         redisService.setCacheObject(EmailConstants.USER_EMAIL_KEY + email, verificationCode,
@@ -248,5 +247,29 @@ public class UserServiceImpl implements IUserService {
             }
         }
         return null == result ? null : result.getData();
+    }
+
+    /**
+     * 构建验证码邮件HTML内容
+     * @param code : 验证码
+     * @return
+     */
+    private String buildVerificationCodeHtml(String title, String code) {
+        return "<div style=\"background:#f4f6fb;padding:32px 16px;font-family:'Microsoft YaHei',Arial,sans-serif;\">"
+                + "<div style=\"max-width:480px;margin:0 auto;background:#ffffff;border-radius:12px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,0.08);\">"
+                + "<div style=\"background:linear-gradient(135deg,#4f8cff,#6c5ce7);padding:28px 24px;text-align:center;\">"
+                + "<div style=\"color:#ffffff;font-size:20px;font-weight:bold;letter-spacing:1px;\">" + title + "</div>"
+                + "<div style=\"color:rgba(255,255,255,0.85);font-size:13px;margin-top:6px;\">邮箱验证码登录</div>"
+                + "</div>"
+                + "<div style=\"padding:32px 24px 8px;text-align:center;\">"
+                + "<div style=\"color:#333333;font-size:15px;\">您的登录验证码为</div>"
+                + "<div style=\"margin:20px 0;font-size:36px;font-weight:bold;letter-spacing:8px;color:#4f8cff;\">" + code + "</div>"
+                + "<div style=\"color:#999999;font-size:12px;line-height:1.8;\">验证码 " + EmailConstants.USER_EMAIL_CODE_EXPIRE_TIME + " 分钟内有效，请勿转发或泄露给他人</div>"
+                + "</div>"
+                + "<div style=\"padding:16px 24px 28px;border-top:1px solid #f0f0f0;margin-top:16px;text-align:center;\">"
+                + "<div style=\"color:#bbbbbb;font-size:12px;\">若非本人操作，请忽略本邮件</div>"
+                + "</div>"
+                + "</div>"
+                + "</div>";
     }
 }

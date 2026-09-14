@@ -26,4 +26,6 @@ public class CommonConstants {
     public final static String USER_FROM_SYS = "sys";
 
     public final static String USER_FROM_APP = "app";
+
+    public final static String EMAIL_TITLE = "小杨Java脚手架";
 }
