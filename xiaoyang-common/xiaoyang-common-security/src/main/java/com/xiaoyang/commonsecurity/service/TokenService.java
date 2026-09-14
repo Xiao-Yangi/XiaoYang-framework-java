@@ -151,7 +151,7 @@ public class TokenService {
         for (String token : tokens) {
             LoginUserDTO user = redisService.getCacheObject(token, LoginUserDTO.class);
             if (null != user && userId.equals(user.getUserId()) && userFrom.equals(user.getUserFrom())) {
-                delLoginUser(token);
+                redisService.deleteObject(token);
             }
         }
     }

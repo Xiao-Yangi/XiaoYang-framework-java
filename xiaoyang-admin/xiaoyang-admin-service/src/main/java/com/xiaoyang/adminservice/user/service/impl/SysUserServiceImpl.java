@@ -94,18 +94,18 @@ public class SysUserServiceImpl implements ISysUserService {
     public Long addOrEditUser(SysUserDTO sysUserDTO) {
         SysUser user = new SysUser();
 
+        SysUser existUser = sysUserMapper.selectOne(new LambdaQueryWrapper<SysUser>().eq(SysUser::getPhoneNumber,
+                AESUtil.encryptHex(sysUserDTO.getPhoneNumber())));
+        // 校验手机号是否存在
+        if (null != existUser && !existUser.getPhoneNumber().equals(AESUtil.encryptHex(sysUserDTO.getPhoneNumber()))) {
+            throw new ServiceException("手机号已存在", ResultCode.INVALID_PARA.getCode());
+        }
+
         // id为空时执行新增操作
         if (null == sysUserDTO.getUserId()) {
             // 新增用户
             if (!sysUserDTO.checkPassword()) {
                 throw new ServiceException("密码为空或者密码长度小于8位", ResultCode.INVALID_PARA.getCode());
-            }
-
-            SysUser existUser = sysUserMapper.selectOne(new LambdaQueryWrapper<SysUser>().eq(SysUser::getPhoneNumber,
-                    AESUtil.encryptHex(sysUserDTO.getPhoneNumber())));
-            // 校验手机号是否存在
-            if (null != existUser) {
-                throw new ServiceException("手机号已存在", ResultCode.INVALID_PARA.getCode());
             }
 
             // 校验身份是否合法
@@ -119,6 +119,7 @@ public class SysUserServiceImpl implements ISysUserService {
         }
         // 编辑用户
         user.setId(sysUserDTO.getUserId());
+        user.setPhoneNumber(AESUtil.encryptHex(sysUserDTO.getPhoneNumber())); // 修改手机号
         user.setNickName(sysUserDTO.getNickName()); // 修改用户昵称
         user.setStatus(sysUserDTO.getStatus()); // 修改用户状态
         user.setRemark(sysUserDTO.getRemark()); // 修改用户备注
