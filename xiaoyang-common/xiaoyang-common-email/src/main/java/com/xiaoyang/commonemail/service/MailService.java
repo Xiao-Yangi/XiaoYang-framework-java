@@ -59,6 +59,7 @@ public class MailService {
             helper.setSubject(subject);
             helper.setText(html, true);
             mailSender.send(message);
+            log.info("向{}发送HTML邮件成功！", to);
         } catch (Exception e) {
             log.error("向{}发送HTML邮件失败！", to, e);
             return false;
