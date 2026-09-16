@@ -78,7 +78,7 @@ public class SysDictionaryTypeServiceImpl implements ISysDictionaryTypeService {
 
         LambdaQueryWrapper<SysDictionaryType> lambdaQueryWrapper = new LambdaQueryWrapper<>();
         if (StringUtils.isNotBlank(dictionaryTypeListReqDTO.getValue())) {
-            lambdaQueryWrapper.likeRight(SysDictionaryType::getValue, dictionaryTypeListReqDTO.getValue());
+            lambdaQueryWrapper.like(SysDictionaryType::getValue, dictionaryTypeListReqDTO.getValue());
         }
 
         if (StringUtils.isNotBlank(dictionaryTypeListReqDTO.getTypeKey())) {
@@ -187,7 +187,7 @@ public class SysDictionaryTypeServiceImpl implements ISysDictionaryTypeService {
         LambdaQueryWrapper<SysDictionaryData> lambdaQueryWrapper = new LambdaQueryWrapper<>();
         lambdaQueryWrapper.eq(SysDictionaryData::getTypeKey, dictionaryDataListReqDTO.getTypeKey());
         if (StringUtils.isNotBlank(dictionaryDataListReqDTO.getValue())) {
-            lambdaQueryWrapper.likeRight(SysDictionaryData::getValue, dictionaryDataListReqDTO.getValue()); // 根据值查询
+            lambdaQueryWrapper.like(SysDictionaryData::getValue, dictionaryDataListReqDTO.getValue()); // 根据值查询
         }
         lambdaQueryWrapper.orderByAsc(SysDictionaryData::getSort); // 根据排序字段升序排序
         lambdaQueryWrapper.orderByAsc(SysDictionaryData::getId); // 当排序字段相同时 根据id升序排序

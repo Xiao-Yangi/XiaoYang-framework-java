@@ -72,7 +72,7 @@ public class SysArgumentServiceImpl implements ISysArgumentService {
             lambdaQueryWrapper.eq(SysArgument::getConfigKey, argumentListReqDTO.getConfigKey());
         }
         if (StringUtils.isNotBlank(argumentListReqDTO.getName())) {
-            lambdaQueryWrapper.likeRight(SysArgument::getName, argumentListReqDTO.getName());
+            lambdaQueryWrapper.like(SysArgument::getName, argumentListReqDTO.getName());
         }
         Page<SysArgument> page = sysArgumentMapper.selectPage(new Page<>(argumentListReqDTO.getPageNo().longValue(),
                 argumentListReqDTO.getPageSize().longValue()), lambdaQueryWrapper);
