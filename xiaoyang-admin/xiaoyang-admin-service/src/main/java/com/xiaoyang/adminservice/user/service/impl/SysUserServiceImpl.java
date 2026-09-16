@@ -11,6 +11,7 @@ import com.xiaoyang.adminservice.user.domain.entity.SysUser;
 import com.xiaoyang.adminservice.user.mapper.SysUserMapper;
 import com.xiaoyang.adminservice.user.service.ISysUserService;
 import com.xiaoyang.commoncore.utils.AESUtil;
+import com.xiaoyang.commoncore.utils.BCryptUtils;
 import com.xiaoyang.commoncore.utils.BeanCopyUtil;
 import com.xiaoyang.commondomain.constants.CommonConstants;
 import com.xiaoyang.commondomain.domain.ResultCode;
@@ -62,13 +63,17 @@ public class SysUserServiceImpl implements ISysUserService {
 
         // 验证密码
         // 1. 前端传入加密后的密码
-        String password = AESUtil.decryptStr(loginDTO.getPassword());
+        String password = AESUtil.decryptStr(loginDTO.getPassword()); // 解密后的原始密码
         if (StringUtils.isEmpty(password)) {
             throw new ServiceException("密码解析错误");
         }
         // 2. 加密查询密码
-        if (!user.getPassword().equals(DigestUtil.sha256Hex(password))) {
-            // 密码错误
+//        if (!user.getPassword().equals(DigestUtil.sha256Hex(password))) {
+//            // 密码错误
+//            throw new ServiceException(ResultCode.PASSWORD_ERROR);
+//        }
+
+        if (!BCryptUtils.matchesPassword(password, user.getPassword())) {
             throw new ServiceException(ResultCode.PASSWORD_ERROR);
         }
 
@@ -113,7 +118,8 @@ public class SysUserServiceImpl implements ISysUserService {
                 throw new ServiceException("身份不存在", ResultCode.INVALID_PARA.getCode());
             }
 
-            user.setPassword(DigestUtil.sha256Hex(sysUserDTO.getPassword())); // 设置密码
+            user.setPassword(BCryptUtils.encryptPassword(sysUserDTO.getPassword())); // 设置密码
+            // user.setPassword(DigestUtil.sha256Hex(sysUserDTO.getPassword())); // 设置密码
             user.setPhoneNumber(AESUtil.encryptHex(sysUserDTO.getPhoneNumber())); // 设置手机号
             user.setIdentity(sysUserDTO.getIdentity()); // 设置身份
         }
