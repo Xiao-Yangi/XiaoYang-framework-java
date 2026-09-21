@@ -19,6 +19,6 @@ public class LocationDTO {
      * @return
      */
     public String formatInfo() {
-        return lng + "," + lat;
+        return lat + "," + lng;
     }
 }
