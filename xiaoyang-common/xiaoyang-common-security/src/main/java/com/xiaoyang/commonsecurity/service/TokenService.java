@@ -4,6 +4,8 @@ import com.xiaoyang.commoncore.utils.ServletUtil;
 import com.xiaoyang.commondomain.constants.CacheConstants;
 import com.xiaoyang.commondomain.constants.SecurityConstants;
 import com.xiaoyang.commondomain.constants.TokenConstants;
+import com.xiaoyang.commondomain.domain.ResultCode;
+import com.xiaoyang.commondomain.exception.ServiceException;
 import com.xiaoyang.commonredis.service.RedisService;
 import com.xiaoyang.commonsecurity.domain.dto.LoginUserDTO;
 import com.xiaoyang.commonsecurity.domain.dto.TokenDTO;
@@ -89,10 +91,13 @@ public class TokenService {
             if (StringUtils.isNotBlank(token)) {
                 String userKey = JwtUtils.getUserKey(token);
                 user = redisService.getCacheObject(getTokenKey(userKey), LoginUserDTO.class);
+                if (null == user) {
+                    throw new ServiceException(ResultCode.TOKEN_INVALID);
+                }
                 return user;
             }
         } catch (Exception e){
-
+            throw new ServiceException(ResultCode.TOKEN_CHECK_FAILED);
         }
 
         return user;

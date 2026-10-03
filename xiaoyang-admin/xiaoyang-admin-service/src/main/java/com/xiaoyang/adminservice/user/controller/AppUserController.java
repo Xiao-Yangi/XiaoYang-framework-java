@@ -102,6 +102,9 @@ public class AppUserController implements AppUserFeignClient {
     @Override
     public R<AppUserVO> findById(Long userId) {
         AppUserDTO appUserDTO = appUserService.findById(userId);
+        if (null == appUserDTO) {
+            return R.fail("用户不存在");
+        }
         AppUserVO result = new AppUserVO();
         BeanCopyUtil.copyProperties(appUserDTO, result);
 
