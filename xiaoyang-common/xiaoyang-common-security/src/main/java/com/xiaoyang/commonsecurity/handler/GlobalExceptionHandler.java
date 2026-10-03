@@ -128,7 +128,7 @@ public class GlobalExceptionHandler {
                                           HttpServletRequest request,
                                           HttpServletResponse response) {
         String requestURI = request.getRequestURI();
-        log.error("请求地址'{}', 发⽣参数校验异常", requestURI, e);
+        log.error("请求地址'{}', 发生参数校验异常", requestURI, e);
         setResponseCode(response, ResultCode.INVALID_PARA.getCode());
         String message = joinMessage(e); // 核心异常信息
         return R.fail(ResultCode.INVALID_PARA.getCode(), message);
@@ -139,7 +139,7 @@ public class GlobalExceptionHandler {
                                        HttpServletRequest request,
                                        HttpServletResponse response) {
         String requestURI = request.getRequestURI();
-        log.error("请求地址'{}', 发⽣参数校验异常",requestURI, e);
+        log.error("请求地址'{}', 发生参数校验异常",requestURI, e);
         setResponseCode(response,ResultCode.INVALID_PARA.getCode());
         String message = e.getMessage();
         return R.fail(ResultCode.INVALID_PARA.getCode(),message);
