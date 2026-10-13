@@ -48,18 +48,4 @@ public class AESUtil {
 
         return null;
     }
-
-    // todo 删
-    public static void main(String[] args) {
-        String nums = "18888888888";
-        String s = encryptHex(nums);
-        System.out.println(s);
-        String s1 = decryptStr(s);
-        System.out.println(s1);
-
-        String password = "123456";
-        String s2 = encryptHex(password);
-        System.out.println(s2); // 加密传输
-        System.out.println(DigestUtil.sha256Hex(password)); // 加密存储
-    }
 }
