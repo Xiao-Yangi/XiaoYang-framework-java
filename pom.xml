@@ -15,16 +15,17 @@
     <version>1.0-SNAPSHOT</version>
     <packaging>pom</packaging>
     <modules>
+        <!-- 模板服务 -->
         <module>xiaoyang-mstemplate</module>
-        <module>xiaoyang-mstemplate/xiaoyang-mstemplate-api</module>
-        <module>xiaoyang-mstemplate/xiaoyang-mstemplate-service</module>
         <!-- 网关服务 -->
         <module>xiaoyang-gateway</module>
         <!-- 公共组件 -->
         <module>xiaoyang-common</module>
         <!-- 文件服务 -->
         <module>xiaoyang-file</module>
+        <!-- 管理服务 -->
         <module>xiaoyang-admin</module>
+        <!-- 门户服务 -->
         <module>xiaoyang-portal</module>
     </modules>
 
