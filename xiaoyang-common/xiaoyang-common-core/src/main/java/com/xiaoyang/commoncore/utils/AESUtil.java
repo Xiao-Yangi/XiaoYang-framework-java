@@ -48,4 +48,8 @@ public class AESUtil {
 
         return null;
     }
+
+    public static void main(String[] args) {
+        System.out.println(encryptHex("123456"));
+    }
 }

@@ -1,0 +1,1 @@
+import{m as e,t,z as n}from"./_plugin-vue_export-helper-CQupvBJ6.js";var r={name:`401Page`};function i(t,r,i,a,o,s){return n(),e(`div`,null,`401页`)}var a=t(r,[[`render`,i]]);export{a as default};

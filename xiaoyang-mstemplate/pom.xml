@@ -10,6 +10,7 @@
     </parent>
 
     <artifactId>xiaoyang-mstemplate</artifactId>
+    <packaging>pom</packaging>
     <modules>
         <module>xiaoyang-mstemplate-api</module>
         <module>xiaoyang-mstemplate-service</module>
