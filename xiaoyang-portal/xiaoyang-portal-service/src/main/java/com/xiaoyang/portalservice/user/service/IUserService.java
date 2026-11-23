@@ -1,6 +1,6 @@
 package com.xiaoyang.portalservice.user.service;
 
-import com.xiaoyang.adminapi.appuser.domain.dto.UserEditReqDTO;
+import com.xiaoyang.adminapi.appuser.domain.dto.request.UserEditReqDTO;
 import com.xiaoyang.commonsecurity.domain.dto.TokenDTO;
 import com.xiaoyang.portalservice.user.domain.dto.AppUserLoginDTO;
 import com.xiaoyang.portalservice.user.domain.dto.LoginDTO;

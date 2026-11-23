@@ -6,5 +6,5 @@ import lombok.Data;
 public class GeoResultDTO extends QQMapBaseResponseDTO {
 
     // 结果信息
-    private AddrResultDTO result;
+    private AddResultDTO result;
 }

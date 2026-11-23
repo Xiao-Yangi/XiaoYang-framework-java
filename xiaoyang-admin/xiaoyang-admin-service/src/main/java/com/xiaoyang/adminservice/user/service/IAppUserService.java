@@ -1,8 +1,8 @@
 package com.xiaoyang.adminservice.user.service;
 
 import com.xiaoyang.adminapi.appuser.domain.dto.AppUserDTO;
-import com.xiaoyang.adminapi.appuser.domain.dto.AppUserListReqDTO;
-import com.xiaoyang.adminapi.appuser.domain.dto.UserEditReqDTO;
+import com.xiaoyang.adminapi.appuser.domain.dto.request.AppUserListReqDTO;
+import com.xiaoyang.adminapi.appuser.domain.dto.request.UserEditReqDTO;
 import com.xiaoyang.commondomain.domain.vo.BasePageVO;
 
 import java.util.List;

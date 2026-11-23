@@ -1,4 +1,4 @@
-package com.xiaoyang.adminapi.map.domain.dto;
+package com.xiaoyang.adminapi.map.domain.dto.request;
 
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;

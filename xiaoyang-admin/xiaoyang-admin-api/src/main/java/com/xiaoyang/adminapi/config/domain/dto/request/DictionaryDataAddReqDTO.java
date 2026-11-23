@@ -1,4 +1,4 @@
-package com.xiaoyang.adminapi.config.domain.dto;
+package com.xiaoyang.adminapi.config.domain.dto.request;
 
 import jakarta.validation.constraints.NotBlank;
 import lombok.Data;

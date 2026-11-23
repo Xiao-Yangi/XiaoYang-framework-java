@@ -1,6 +1,7 @@
 package com.xiaoyang.adminservice.config.controller;
 
 import com.xiaoyang.adminapi.config.domain.dto.*;
+import com.xiaoyang.adminapi.config.domain.dto.request.*;
 import com.xiaoyang.adminapi.config.domain.vo.DictionaryDataVO;
 import com.xiaoyang.adminapi.config.domain.vo.DictionaryTypeVO;
 import com.xiaoyang.adminapi.config.feign.DictionaryFeignClient;

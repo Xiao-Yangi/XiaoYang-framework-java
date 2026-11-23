@@ -1,14 +1,14 @@
 package com.xiaoyang.portalservice.user.controller;
 
-import com.xiaoyang.adminapi.appuser.domain.dto.UserEditReqDTO;
+import com.xiaoyang.adminapi.appuser.domain.dto.request.UserEditReqDTO;
 import com.xiaoyang.commoncore.utils.BeanCopyUtil;
 import com.xiaoyang.commondomain.domain.R;
 import com.xiaoyang.commondomain.domain.vo.TokenVO;
 import com.xiaoyang.commonsecurity.domain.dto.TokenDTO;
 import com.xiaoyang.portalservice.user.domain.dto.AppUserLoginDTO;
-import com.xiaoyang.portalservice.user.domain.dto.EmaileLoginDTO;
+import com.xiaoyang.portalservice.user.domain.dto.request.EmailLoginReqDTO;
 import com.xiaoyang.portalservice.user.domain.vo.AppUserLoginVO;
-import com.xiaoyang.portalservice.user.domain.dto.WechatLoginDTO;
+import com.xiaoyang.portalservice.user.domain.dto.request.WechatLoginReqDTO;
 import com.xiaoyang.portalservice.user.service.IUserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
@@ -30,7 +30,7 @@ public class UserController {
      * @return
      */
     @PostMapping("/login/wechat")
-    public R<TokenVO> login(@RequestBody @Validated WechatLoginDTO wechatLoginDTO) {
+    public R<TokenVO> login(@RequestBody @Validated WechatLoginReqDTO wechatLoginDTO) {
         TokenDTO tokenDTO = userService.login(wechatLoginDTO);
         TokenVO result = new TokenVO();
         BeanCopyUtil.copyProperties(tokenDTO, result);
@@ -53,7 +53,7 @@ public class UserController {
      * @return
      */
     @PostMapping("/login/email")
-    public R<TokenVO> login(@RequestBody @Validated EmaileLoginDTO emaileLoginDTO) {
+    public R<TokenVO> login(@RequestBody @Validated EmailLoginReqDTO emaileLoginDTO) {
         TokenDTO tokenDTO = userService.login(emaileLoginDTO);
         TokenVO result = new TokenVO();
         BeanCopyUtil.copyProperties(tokenDTO, result);

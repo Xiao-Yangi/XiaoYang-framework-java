@@ -1,7 +1,7 @@
 package com.xiaoyang.adminservice.map.controller;
 
-import com.xiaoyang.adminapi.map.domain.dto.LocationReqDTO;
-import com.xiaoyang.adminapi.map.domain.dto.PlaceSearchReqDTO;
+import com.xiaoyang.adminapi.map.domain.dto.request.LocationReqDTO;
+import com.xiaoyang.adminapi.map.domain.dto.request.PlaceSearchReqDTO;
 import com.xiaoyang.adminapi.map.domain.vo.RegionCityVO;
 import com.xiaoyang.adminapi.map.domain.vo.RegionVO;
 import com.xiaoyang.adminapi.map.domain.vo.SearchPoiVO;
@@ -13,13 +13,11 @@ import com.xiaoyang.adminservice.map.service.IMapService;
 import com.xiaoyang.commoncore.domain.dto.BasePageDTO;
 import com.xiaoyang.commoncore.utils.BeanCopyUtil;
 import com.xiaoyang.commondomain.domain.R;
-import com.xiaoyang.commondomain.domain.dto.BasePageReqDTO;
 import com.xiaoyang.commondomain.domain.vo.BasePageVO;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;

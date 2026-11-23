@@ -2,8 +2,8 @@ package com.xiaoyang.adminservice.user.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.xiaoyang.adminapi.appuser.domain.dto.AppUserDTO;
-import com.xiaoyang.adminapi.appuser.domain.dto.AppUserListReqDTO;
-import com.xiaoyang.adminapi.appuser.domain.dto.UserEditReqDTO;
+import com.xiaoyang.adminapi.appuser.domain.dto.request.AppUserListReqDTO;
+import com.xiaoyang.adminapi.appuser.domain.dto.request.UserEditReqDTO;
 import com.xiaoyang.adminservice.user.config.RabbitConfig;
 import com.xiaoyang.adminservice.user.domain.entity.AppUser;
 import com.xiaoyang.adminservice.user.mapper.AppUserMapper;
@@ -12,7 +12,6 @@ import com.xiaoyang.commoncore.domain.dto.BasePageDTO;
 import com.xiaoyang.commoncore.utils.AESUtil;
 import com.xiaoyang.commoncore.utils.BeanCopyUtil;
 import com.xiaoyang.commondomain.domain.ResultCode;
-import com.xiaoyang.commondomain.domain.dto.BasePageReqDTO;
 import com.xiaoyang.commondomain.domain.vo.BasePageVO;
 import com.xiaoyang.commondomain.exception.ServiceException;
 import lombok.extern.slf4j.Slf4j;

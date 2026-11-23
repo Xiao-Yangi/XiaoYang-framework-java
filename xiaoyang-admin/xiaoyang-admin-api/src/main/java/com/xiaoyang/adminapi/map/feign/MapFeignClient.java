@@ -1,7 +1,7 @@
 package com.xiaoyang.adminapi.map.feign;
 
-import com.xiaoyang.adminapi.map.domain.dto.LocationReqDTO;
-import com.xiaoyang.adminapi.map.domain.dto.PlaceSearchReqDTO;
+import com.xiaoyang.adminapi.map.domain.dto.request.LocationReqDTO;
+import com.xiaoyang.adminapi.map.domain.dto.request.PlaceSearchReqDTO;
 import com.xiaoyang.adminapi.map.domain.vo.RegionCityVO;
 import com.xiaoyang.adminapi.map.domain.vo.RegionVO;
 import com.xiaoyang.adminapi.map.domain.vo.SearchPoiVO;

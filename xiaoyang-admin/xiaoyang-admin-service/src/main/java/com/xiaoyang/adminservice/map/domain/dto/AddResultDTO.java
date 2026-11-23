@@ -3,7 +3,7 @@ package com.xiaoyang.adminservice.map.domain.dto;
 import lombok.Data;
 
 @Data
-public class AddrResultDTO {
+public class AddResultDTO {
 
     // 具体的详细地址
     private String address;

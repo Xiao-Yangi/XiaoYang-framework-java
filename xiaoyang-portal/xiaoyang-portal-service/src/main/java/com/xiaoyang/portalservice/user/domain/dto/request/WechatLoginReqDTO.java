@@ -1,10 +1,11 @@
-package com.xiaoyang.portalservice.user.domain.dto;
+package com.xiaoyang.portalservice.user.domain.dto.request;
 
+import com.xiaoyang.portalservice.user.domain.dto.LoginDTO;
 import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
 
 @Data
-public class WechatLoginDTO extends LoginDTO {
+public class WechatLoginReqDTO extends LoginDTO {
 
     /**
      * 微信openID

@@ -1,8 +1,8 @@
 package com.xiaoyang.adminservice.user.controller;
 
 import com.xiaoyang.adminapi.appuser.domain.dto.AppUserDTO;
-import com.xiaoyang.adminapi.appuser.domain.dto.AppUserListReqDTO;
-import com.xiaoyang.adminapi.appuser.domain.dto.UserEditReqDTO;
+import com.xiaoyang.adminapi.appuser.domain.dto.request.AppUserListReqDTO;
+import com.xiaoyang.adminapi.appuser.domain.dto.request.UserEditReqDTO;
 import com.xiaoyang.adminapi.appuser.domain.vo.AppUserVO;
 import com.xiaoyang.adminapi.appuser.feign.AppUserFeignClient;
 import com.xiaoyang.adminservice.user.service.IAppUserService;
@@ -12,7 +12,6 @@ import com.xiaoyang.commondomain.domain.vo.BasePageVO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.ArrayList;
 import java.util.List;
 
 /**

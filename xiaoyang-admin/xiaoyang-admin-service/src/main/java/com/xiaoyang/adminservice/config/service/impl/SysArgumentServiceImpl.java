@@ -2,10 +2,10 @@ package com.xiaoyang.adminservice.config.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.xiaoyang.adminapi.config.domain.dto.ArgumentAddReqDTO;
+import com.xiaoyang.adminapi.config.domain.dto.request.ArgumentAddReqDTO;
 import com.xiaoyang.adminapi.config.domain.dto.ArgumentDTO;
-import com.xiaoyang.adminapi.config.domain.dto.ArgumentEditReqDTO;
-import com.xiaoyang.adminapi.config.domain.dto.ArgumentListReqDTO;
+import com.xiaoyang.adminapi.config.domain.dto.request.ArgumentEditReqDTO;
+import com.xiaoyang.adminapi.config.domain.dto.request.ArgumentListReqDTO;
 import com.xiaoyang.adminapi.config.domain.vo.ArgumentVO;
 import com.xiaoyang.adminservice.config.domain.entity.SysArgument;
 import com.xiaoyang.adminservice.config.mapper.SysArgumentMapper;

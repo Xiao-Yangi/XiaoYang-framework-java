@@ -1,11 +1,10 @@
-package com.xiaoyang.adminapi.config.domain.dto;
+package com.xiaoyang.adminapi.config.domain.dto.request;
 
 import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
 
 @Data
-public class ArgumentEditReqDTO {
-
+public class ArgumentAddReqDTO {
     /**
      * 参数名称
      */

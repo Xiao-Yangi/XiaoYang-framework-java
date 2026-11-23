@@ -1,7 +1,7 @@
 package com.xiaoyang.portalservice.user.service.impl;
 
 import cn.hutool.core.util.RandomUtil;
-import com.xiaoyang.adminapi.appuser.domain.dto.UserEditReqDTO;
+import com.xiaoyang.adminapi.appuser.domain.dto.request.UserEditReqDTO;
 import com.xiaoyang.adminapi.appuser.domain.vo.AppUserVO;
 import com.xiaoyang.adminapi.appuser.feign.AppUserFeignClient;
 import com.xiaoyang.commoncore.utils.BeanCopyUtil;
@@ -20,9 +20,9 @@ import com.xiaoyang.commonsecurity.util.SecurityUtil;
 import com.xiaoyang.commondomain.constants.EmailConstants;
 import com.xiaoyang.portalservice.user.domain.dto.AppUserLoginDTO;
 import com.xiaoyang.portalservice.user.domain.dto.EmailMessageDTO;
-import com.xiaoyang.portalservice.user.domain.dto.EmaileLoginDTO;
+import com.xiaoyang.portalservice.user.domain.dto.request.EmailLoginReqDTO;
 import com.xiaoyang.portalservice.user.domain.dto.LoginDTO;
-import com.xiaoyang.portalservice.user.domain.dto.WechatLoginDTO;
+import com.xiaoyang.portalservice.user.domain.dto.request.WechatLoginReqDTO;
 import com.xiaoyang.portalservice.user.service.IUserService;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
@@ -67,10 +67,10 @@ public class UserServiceImpl implements IUserService {
         LoginUserDTO loginUserDTO = new LoginUserDTO();
 
         // 判断登录类型
-        if (loginDTO instanceof WechatLoginDTO wechatLoginDTO) {
+        if (loginDTO instanceof WechatLoginReqDTO wechatLoginDTO) {
             // 微信登录
             loginByWechat(wechatLoginDTO, loginUserDTO);
-        } else if (loginDTO instanceof EmaileLoginDTO emaileLoginDTO) {
+        } else if (loginDTO instanceof EmailLoginReqDTO emaileLoginDTO) {
             // 邮箱验证码登录
             loginByEmail(emaileLoginDTO, loginUserDTO);
         }
@@ -184,7 +184,7 @@ public class UserServiceImpl implements IUserService {
      * @param wechatLoginDTO
      * @param loginUserDTO
      */
-    private void loginByWechat(WechatLoginDTO wechatLoginDTO, LoginUserDTO loginUserDTO) {
+    private void loginByWechat(WechatLoginReqDTO wechatLoginDTO, LoginUserDTO loginUserDTO) {
         log.info("微信登录, openId: {}", wechatLoginDTO.getOpenId());
         // 根据openId查询用户信息
         AppUserVO appUserVO = null;
@@ -205,7 +205,7 @@ public class UserServiceImpl implements IUserService {
      * @param emaileLoginDTO
      * @param loginUserDTO
      */
-    private void loginByEmail(EmaileLoginDTO emaileLoginDTO, LoginUserDTO loginUserDTO) {
+    private void loginByEmail(EmailLoginReqDTO emaileLoginDTO, LoginUserDTO loginUserDTO) {
         log.info("邮箱验证码登录, email: {}", emaileLoginDTO.getEmail());
         // 根据邮箱查询用户信息
         AppUserVO appUserVO = null;
@@ -242,14 +242,14 @@ public class UserServiceImpl implements IUserService {
      */
     private AppUserVO register(LoginDTO loginDTO) {
         R<AppUserVO> result = null;
-        if (loginDTO instanceof WechatLoginDTO wechatLoginDTO) {
+        if (loginDTO instanceof WechatLoginReqDTO wechatLoginDTO) {
             // 微信注册逻辑
             result = appUserFeignClient.registerByOpenId(wechatLoginDTO.getOpenId());
             if (result == null || result.getCode() != ResultCode.SUCCESS.getCode() || result.getData() == null) {
                 log.info("微信注册失败");
                 return null;
             }
-        } else if (loginDTO instanceof EmaileLoginDTO emaileLoginDTO) {
+        } else if (loginDTO instanceof EmailLoginReqDTO emaileLoginDTO) {
             // 邮箱注册逻辑
             result = appUserFeignClient.registerByEmail(emaileLoginDTO.getEmail());
             if (result == null || result.getCode() != ResultCode.SUCCESS.getCode() || result.getData() == null) {

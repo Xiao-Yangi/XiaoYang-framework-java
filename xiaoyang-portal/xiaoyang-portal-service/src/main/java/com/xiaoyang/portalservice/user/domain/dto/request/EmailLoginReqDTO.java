@@ -1,11 +1,12 @@
-package com.xiaoyang.portalservice.user.domain.dto;
+package com.xiaoyang.portalservice.user.domain.dto.request;
 
+import com.xiaoyang.portalservice.user.domain.dto.LoginDTO;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
 
 @Data
-public class EmaileLoginDTO extends LoginDTO {
+public class EmailLoginReqDTO extends LoginDTO {
 
     @NotBlank(message = "邮箱不能为空")
     @Email(message = "邮箱格式不正确")

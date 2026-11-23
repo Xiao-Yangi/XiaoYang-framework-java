@@ -1,6 +1,6 @@
 package com.xiaoyang.adminapi.appuser.feign;
 
-import com.xiaoyang.adminapi.appuser.domain.dto.UserEditReqDTO;
+import com.xiaoyang.adminapi.appuser.domain.dto.request.UserEditReqDTO;
 import com.xiaoyang.adminapi.appuser.domain.vo.AppUserVO;
 import com.xiaoyang.commondomain.domain.R;
 import org.springframework.cloud.openfeign.FeignClient;

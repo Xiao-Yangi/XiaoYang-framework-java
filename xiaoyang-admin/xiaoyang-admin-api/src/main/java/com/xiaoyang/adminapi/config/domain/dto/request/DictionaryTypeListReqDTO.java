@@ -1,4 +1,4 @@
-package com.xiaoyang.adminapi.config.domain.dto;
+package com.xiaoyang.adminapi.config.domain.dto.request;
 
 import com.xiaoyang.commondomain.domain.dto.BasePageReqDTO;
 import lombok.Data;

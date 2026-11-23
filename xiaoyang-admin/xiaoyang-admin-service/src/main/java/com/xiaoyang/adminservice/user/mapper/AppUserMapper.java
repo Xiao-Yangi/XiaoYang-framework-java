@@ -1,6 +1,6 @@
 package com.xiaoyang.adminservice.user.mapper;
 
-import com.xiaoyang.adminapi.appuser.domain.dto.AppUserListReqDTO;
+import com.xiaoyang.adminapi.appuser.domain.dto.request.AppUserListReqDTO;
 import com.xiaoyang.adminservice.user.domain.entity.AppUser;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import org.apache.ibatis.annotations.Mapper;
