@@ -1,0 +1,7 @@
+server:
+  port: 18083
+  
+# 默认头像
+appuser:
+  info:
+    defaultAvatar: 你的默认头像地址

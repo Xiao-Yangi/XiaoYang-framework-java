@@ -1,0 +1,6 @@
+map:
+  type: qqmap
+
+qqmap:
+  key: 你的腾讯地图API_KEY
+  apiServer: https://apis.map.qq.com
