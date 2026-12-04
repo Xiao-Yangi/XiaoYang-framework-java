@@ -49,12 +49,12 @@ public class UserController {
 
     /**
      * 邮箱注册登录
-     * @param emaileLoginDTO
+     * @param emailLoginDTO
      * @return
      */
     @PostMapping("/login/email")
-    public R<TokenVO> login(@RequestBody @Validated EmailLoginReqDTO emaileLoginDTO) {
-        TokenDTO tokenDTO = userService.login(emaileLoginDTO);
+    public R<TokenVO> login(@RequestBody @Validated EmailLoginReqDTO emailLoginDTO) {
+        TokenDTO tokenDTO = userService.login(emailLoginDTO);
         TokenVO result = new TokenVO();
         BeanCopyUtil.copyProperties(tokenDTO, result);
         return R.ok(result);

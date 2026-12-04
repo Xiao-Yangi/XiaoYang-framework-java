@@ -1,0 +1,8 @@
+caffeine:
+  build:
+    # 初始化量 
+    initial-capacity: 128
+    # 最大容量
+    maximum-size: 1024
+    # 过期时间(秒)
+    expire: 600

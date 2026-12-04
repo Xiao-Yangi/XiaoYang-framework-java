@@ -1,0 +1,47 @@
+server:
+  port: 18080
+
+spring:
+  cloud:
+    gateway:
+      routes:
+        # 管理模块
+        - id: xiaoyang-mstemplate
+          uri: lb://xiaoyang-mstemplate
+          predicates:
+            - Path=/mstemplate/**
+          filters:
+            - StripPrefix= 1
+        - id: xiaoyang-file
+          uri: lb://xiaoyang-file
+          predicates:
+            - Path=/file/**
+          filters:
+            - StripPrefix= 1
+        - id: xiaoyang-admin
+          uri: lb://xiaoyang-admin
+          predicates:
+            - Path=/admin/**
+          filters:
+            - StripPrefix= 1
+        - id: xiaoyang-portal
+          uri: lb://xiaoyang-portal
+          predicates:
+            - Path=/portal/**
+          filters:
+            - StripPrefix= 1
+
+
+security:
+  # 不校验白名单（免登录接口）
+  ignore:
+    whites:
+      - /**/login/**
+      - /**/register/**
+      - /admin/logout
+      - /admin/register
+      - /admin/codeLogin
+      - /**/send_code
+      - /**/send_code/**
+      - /**/nologin/**
+      - /test/**

@@ -53,7 +53,7 @@ public class SysUserController {
      * @param sysUserDTO
      * @return
      */
-    @PostMapping("/add_enit")
+    @PostMapping("/add_edit")
     public R<Long> addOrEditUser(@RequestBody @Validated SysUserDTO sysUserDTO) {
         return R.ok(sysUserService.addOrEditUser(sysUserDTO));
     }

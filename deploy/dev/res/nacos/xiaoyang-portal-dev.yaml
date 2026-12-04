@@ -1,0 +1,21 @@
+server:
+  port: 18084
+  
+sms:
+  send-limit: 5
+
+# 线程池配置
+thread:
+  pool-executor:
+    # 核心线程数
+    corePoolSize: 10
+    # 最大线程数
+    maxPoolSize: 50
+    # 队列容量
+    queueCapacity: 80
+    # 线程空闲时间
+    keepAliveSeconds: 60
+    # 线程名称前缀
+    prefixName: thread-service-
+    # 拒绝策略
+    rejectHandler: 2

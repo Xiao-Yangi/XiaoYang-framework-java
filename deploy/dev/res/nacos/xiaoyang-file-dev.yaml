@@ -1,0 +1,24 @@
+server:
+  port: 18082
+
+storage:
+  type: oss
+
+oss:
+  internal: false
+  endpoint: 你的OSS 地区的公网访问域名
+  intEndpoint: 你的OSS 地区的内网访问域名
+  region: 你的OSS 存储桶所在的地域
+  accessKeyId: 你的阿里云AK
+  accessKeySecret: 你的阿里云SK
+  bucketName: 你的阿里云OSS桶名称
+  pathPrefix: 你的阿里云OSS路径前缀/
+  expre: 600
+  minLen: 0
+  maxLen: 1073741824
+
+spring:
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB

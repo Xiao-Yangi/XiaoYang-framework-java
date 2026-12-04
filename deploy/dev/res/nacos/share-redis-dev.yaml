@@ -1,0 +1,6 @@
+spring:
+  data:
+    redis:
+      host: 你的服务器IP
+      port: 6379
+      password: ysk@123
